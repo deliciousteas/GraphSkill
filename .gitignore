@@ -73,8 +73,10 @@ chroma_db*
 data/
 data
 data/faliwang
+data/faliwang/ComplexGraph
 
 # Results and logs
+*.log
 *.log
 logs/
 log/
@@ -97,6 +99,7 @@ Thumbs.db
 .coverage
 htmlcov/
 .tox/
+test_top_K/
 
 # Type checking
 .mypy_cache/
@@ -109,3 +112,5 @@ dmypy.json
 
 # Documentation
 docs/_build/
+top_k敏感性分析实验笔记.md
+AGENTS.md
