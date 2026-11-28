@@ -1,137 +1,29 @@
-# GraphSkill
+# Do graph understanding task has retrieve requirement？
+GraphSkills论文 采用固定的 top_k(k = 3) 参数进行文档检索。
+然而，不同复杂度的图推理任务可能具有不同的算法知识需求。
+- 对于简单任务，较大的 top_k 可能增加词元消耗成本。
+- 对于复杂任务，较小的top_k 可能遗漏关键算法知识块，降低检索质量。
 
-GraphSkill is a Python research framework for evaluating LLMs on graph reasoning tasks through both code generation and text reasoning pipelines.
+因此，我们提出以下问题：
 
-It currently supports two benchmarks:
-- `complexgraph`
-- `gtools`
+RQ1： top_k 的取值大小是否影响图理解任务的准确率？
+RQ2： 如何根据图推理任务的算法知识需求，选择合适的检索策略，在保持生成准确率的同时降低词元消耗？
+## 实验设计
+top_K 取值：{1、2、3、4、5}
+数据集：complexGraph数据集。根据完成图推理任务所需的图算法数量，将任务划分为简单任务和复杂任务。
+- 简单任务： 仅需一种图算法即可完成的任务。
+- 复杂任务： 需要组合使用两种及以上图算法才能完成的任务。
+评价指标：
 
-The repository includes multiple runner scripts for zero-shot, few-shot, chain-of-thought, retrieval-assisted, and agentic baselines, with standardized result outputs and evaluation metrics.
-
-## Repository Structure
-
-- `runners/` - experiment entry points (`run_*.py`)
-- `utils/` - shared utilities (dataset loading, LLM wrappers, evaluation, code execution)
-- `prompts/` - benchmark test cases and prompting assets
-- `data/` - retrieval/documentation data and supporting JSON resources
-- `LLM_generation_results/` - generated outputs and evaluation artifacts
-- `.env.example` - environment variable template for API keys
-
-## Prerequisites
-
-- Python 3
-- API keys for whichever model providers you plan to use (for example OpenAI, DeepSeek, Together, Hugging Face)
-
-## Installation
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-For development tooling (tests, linting, formatting):
-
-```bash
-pip install -r requirements-dev.txt
-```
-
-## Environment Setup
-
-Create a local `.env` file and populate it with your API keys:
-
-```bash
-cp .env.example .env
-```
-
-Then load variables into your shell:
-
-```bash
-source load_env.sh
-```
-
-## Quick Start
-
-Run zero-shot code generation baseline:
-
-```bash
-python runners/run_zs_coding.py --benchmark complexgraph --model deepseek-chat --dataset small --max_instances 10
-```
-
-Run CodeGraph baseline (code generation with retrieved examples):
-
-```bash
-python runners/run_codegraph.py --benchmark gtools --model deepseek-chat --dataset small --max_instances 10
-```
-
-Evaluate an existing results file without re-running generation:
-
-```bash
-python runners/run_zs_coding.py --benchmark complexgraph --evaluate_only --results_file ./LLM_generation_results/complexgraph/code_generation/zero_shot/small/<model>/all_results.json
-```
-
-## Benchmark and Dataset Options
-
-- `--benchmark`: `complexgraph` or `gtools`
-- `--dataset`:
-  - `complexgraph`: `small`, `large`, `composite`
-  - `gtools`: `small`, `large`
-
-Use each runner's built-in help for full arguments:
-
-```bash
-python runners/run_zs_coding.py --help
-python runners/run_codegraph.py --help
-```
-
-## Output Artifacts
-
-Runners save outputs under `LLM_generation_results/...`, typically including:
-- per-task `*_results.json`
-- `all_results.json`
-- `all_results_with_eval.json`
-- `evaluation_metrics.json`
-
-## Available Runner Scripts
-
-The repo contains several baselines under `runners/`, including:
-- `run_zs_textReason.py` zero-shot
-- `run_fs_textReason.py` few - shot
-- `run_cot_textReason.py` cot 
-- `run_bag_textReason.py` Bag-cot
-- `run_zs_coding.py` zero shot - coding
-- `run_fs_coding.py` few shot - coding
-
-- `run_graphteam_coding.py`  Retrive(LlamaIndex) + coding 
-- `run_zs_tfidf_codingagent.py` Retrieval(tfidef) + coding agent
-- `run_zs_sentbert_codingagent.py` Retrieval (Sentence-BERT) + Coding Agent
-
-- `run_codegraph.py`   预定义代码+  Coding Agent
-- `run_pie_coding.py`  伪代码提示词+Coding Agent
-- `run_zs_retagent_codingagent.py` Retrieval Agent + Coding Agent
-
-- `run_zs_retrieval_textReason.py` 测试外部算法知识支持下，能够提高大模型直接推理图问题的准确率。
-
-- `retrieval_evaluation.py` 评估检索质量，从答案和检索质量2个维度评估，分别是正确率、精确率、召回率、F1。
->  networkx_doc来自于data/networkx_graph_functions_docs.json,存储为离线文档,retrieve的top_k为3，max_round = 3
-## Notes
-
-- Keep `.env` local and never commit secrets.
-- Large datasets can require longer runtime due to code execution and evaluation.
-
-## 📃 Citation
-```
-@misc{wang2026graphskill,
-      title={GraphSkill: Documentation-Guided Hierarchical Retrieval-Augmented Coding for Complex Graph Reasoning}, 
-      author={Fali Wang and Chenglin Weng and Xianren Zhang and Siyuan Hong and Hui Liu and Suhang Wang},
-      year={2026},
-      eprint={2603.06620},
-      archivePrefix={arXiv},
-      primaryClass={cs.SE},
-      url={https://arxiv.org/abs/2603.06620}, 
-}
-```
-
-## License
-
-This project is distributed under the terms in `LICENSE`.
+检索准确性：
+- 召回率：正确检索内容占任务所需文档总数（Ground Truth）的比例。
+- 准确率：正确检索文档数占实际检索文档总数（Retrieved Documents）的比例。
+- F1指标：综合衡量文档检索的覆盖率与精确率。
+生成质量：
+- 准确率：图推理结果与标准答案是否一致。
+效率：
+- 检索时间(retrieval_time)：
+- 代码生成时间(code_generation_time)：
+- 总时间(total_time)：
+成本：
+- 词元消耗量：输入词元消耗量(estimated_input_tokens)、输出词元消耗量(estimated_output_tokens)
