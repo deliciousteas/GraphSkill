@@ -1,0 +1,4755 @@
+{
+  "task_name": "connected_components",
+  "weighted": false,
+  "directed": false,
+  "question_text": "You are given an undirected, unweighted graph represented by an edge list, where each edge is a pair of nodes (u, v) indicating a bidirectional connection between u and v. Compute the number of connected components in the graph. A connected component is a maximal set of nodes such that every pair of nodes is connected by a path. Return the result as an integer.",
+  "generated_code": "import networkx as nx\n\ndef count_connected_components(edge_list):\n    try:\n        G = nx.Graph()\n        if edge_list is not None:\n            G.add_edges_from(edge_list)\n        return nx.number_connected_components(G)\n    except Exception:\n        return None",
+  "top_k": 1,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42,
+  "sampled_instance_count": 674,
+  "retrieved_docs": [
+    "Returns the number of connected components.\n\nParameters:\n\nGNetworkX graphAn undirected graph.\n\n\n\nReturns:\n\nnintegerNumber of connected components\n\n\n\nRaises:\n\nNetworkXNotImplementedIf G is directed.\n\n\n\n\n\nSee also\n\nconnected_components\nnumber_weakly_connected_components\nnumber_strongly_connected_components\n\n\nNotes\nFor undirected graphs only.\nExamples\n>>> G = nx.Graph([(0, 1), (1, 2), (5, 6), (3, 4)])\n>>> nx.number_connected_components(G)\n3\n----\n\n\n\nAdditional backends implement this function\ncugraph : GPU-accelerated backend.\n\n"
+  ],
+  "retrieved_docs_count": 1,
+  "retrieval_time": 2.1182937429998674,
+  "retrieval_evaluation": {
+    "required": 1,
+    "predicted": 1,
+    "hit": 0,
+    "all_hit": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+  },
+  "estimated_input_tokens": 3132,
+  "estimated_output_tokens": 350,
+  "code_generation_time": 0.9284860299999309,
+  "total_time": 3.0467797729997983,
+  "predictions": [
+    {
+      "instance_id": 0,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 1,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 2,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 3,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 4,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 5,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 6,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 7,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_7",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 8,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_8",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 9,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 10,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 11,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 12,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 13,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_13",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 14,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 15,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 16,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 17,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_17",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 18,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_18",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 19,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_19",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 20,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_20",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 21,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_21",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 22,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_22",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 23,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 24,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 25,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_25",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 26,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 27,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_27",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 28,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_28",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 29,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_29",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 30,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 31,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_31",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 32,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 33,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 34,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_34",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 35,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 36,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 37,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_37",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 38,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 39,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_39",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 40,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 41,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_41",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 42,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 43,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_43",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 44,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_44",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 45,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_45",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 46,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_46",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 47,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_47",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 48,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_48",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 49,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_cy_49",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 50,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_0",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 51,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_1",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 52,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_2",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 53,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_3",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 54,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_4",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 55,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_5",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 56,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_6",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 57,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_7",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 58,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_8",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 59,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_9",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 60,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_10",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 61,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_11",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 62,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_12",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 63,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_13",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 64,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_14",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 65,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_15",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 66,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_16",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 67,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_17",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 68,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_18",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 69,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_19",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 70,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_20",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 71,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_21",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 72,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_22",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 73,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_23",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 74,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_24",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 75,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_25",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 76,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_26",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 77,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_27",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 78,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_28",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 79,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_29",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 80,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_30",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 81,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_31",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 82,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_32",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 83,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_33",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 84,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_34",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 85,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_35",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 86,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_36",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 87,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_37",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 88,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_38",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 89,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_39",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 90,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_40",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 91,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_41",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 92,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_42",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 93,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_43",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 94,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_44",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 95,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_45",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 96,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_46",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 97,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_47",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 98,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_48",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 99,
+      "graph_id": "small_connected_components_ud_uw_regulargraph_acy_49",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 100,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 101,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 102,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 103,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 104,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 105,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 106,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 107,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_7",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 108,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_8",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 109,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 110,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 111,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 112,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 113,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_13",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 114,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 115,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 116,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 117,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_17",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 118,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_18",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 119,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_19",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 120,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_20",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 121,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_21",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 122,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_22",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 123,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 124,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 125,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_25",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 126,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 127,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_27",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 128,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_28",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 129,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_29",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 130,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 131,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_31",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 132,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 133,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 134,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_34",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 135,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 136,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 137,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_37",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 138,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 139,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_39",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 140,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 141,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_41",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 142,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 143,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_43",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 144,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_44",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 145,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_45",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 146,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_46",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 147,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_47",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 148,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_48",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 149,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_c_49",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 150,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 151,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 152,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 153,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 154,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 155,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 156,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 157,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_7",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 158,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_8",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 159,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 160,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 161,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 162,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 163,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_13",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 164,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 165,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 166,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 167,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_17",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 168,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_18",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 169,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_19",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 170,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_20",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 171,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_21",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 172,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_22",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 173,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 174,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 175,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_25",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 176,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 177,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_27",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 178,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_28",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 179,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_29",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 180,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 181,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_31",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 182,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 183,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 184,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_34",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 185,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 186,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 187,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_37",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 188,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 189,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_39",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 190,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 191,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_41",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 192,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 193,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_43",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 194,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_44",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 195,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_45",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 196,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_46",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 197,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_47",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 198,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_48",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 199,
+      "graph_id": "small_connected_components_ud_uw_powerlawgraph_cy_49",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 200,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 201,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 202,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 203,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 204,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 205,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 206,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 207,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_7",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 208,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_8",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 209,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 210,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 211,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 212,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 213,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_13",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 214,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 215,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 216,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 217,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_17",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 218,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_18",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 219,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_19",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 220,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_20",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 221,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_21",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 222,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_22",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 223,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 224,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 225,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_25",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 226,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 227,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_27",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 228,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_28",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 229,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_29",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 230,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 231,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_31",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 232,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 233,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 234,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_34",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 235,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 236,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 237,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_37",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 238,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 239,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_39",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 240,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 241,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_41",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 242,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 243,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_43",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 244,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_44",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 245,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_45",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 246,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_46",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 247,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_47",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 248,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_48",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 249,
+      "graph_id": "small_connected_components_ud_uw_completegraph_cy_49",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 250,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_0",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 251,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_1",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 252,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_2",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 253,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_3",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 254,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_4",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 255,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_5",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 256,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_6",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 257,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_7",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 258,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_8",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 259,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_9",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 260,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_10",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 261,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_11",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 262,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_12",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 263,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_13",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 264,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_14",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 265,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_15",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 266,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_dc_16",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 267,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 268,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 269,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 270,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 271,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 272,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 273,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 274,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_7",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 275,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_8",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 276,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 277,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 278,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 279,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 280,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_13",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 281,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 282,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 283,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 284,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_17",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 285,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_18",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 286,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_19",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 287,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_20",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 288,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_21",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 289,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_22",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 290,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 291,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 292,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_25",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 293,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 294,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_27",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 295,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_28",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 296,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_29",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 297,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 298,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_31",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 299,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 300,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 301,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_34",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 302,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 303,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 304,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_37",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 305,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 306,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_39",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 307,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 308,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_41",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 309,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 310,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_43",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 311,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_44",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 312,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_45",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 313,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_46",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 314,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_47",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 315,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_48",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 316,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_cy_49",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 317,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_0",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 318,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_1",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 319,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_2",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 320,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_3",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 321,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_4",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 322,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_5",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 323,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_6",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 324,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_7",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 325,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_8",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 326,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_9",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 327,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_10",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 328,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_11",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 329,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_12",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 330,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_13",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 331,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_14",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 332,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_15",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 333,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_16",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 334,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_17",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 335,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_18",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 336,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_19",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 337,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_20",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 338,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_21",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 339,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_22",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 340,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_23",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 341,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_24",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 342,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_25",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 343,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_26",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 344,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_27",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 345,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_28",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 346,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_29",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 347,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_30",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 348,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_31",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 349,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_32",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 350,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_33",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 351,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_34",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 352,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_35",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 353,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_36",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 354,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_37",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 355,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_38",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 356,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_39",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 357,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_40",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 358,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_41",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 359,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_42",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 360,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_43",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 361,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_44",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 362,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_45",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 363,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_46",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 364,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_47",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 365,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_48",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 366,
+      "graph_id": "small_connected_components_ud_uw_erdosrenyigraph_acy_49",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 367,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_c_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 368,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_c_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 369,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_c_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 370,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_c_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 371,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_c_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 372,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_c_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 373,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_c_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 374,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_0",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 375,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_1",
+      "ground_truth": 10,
+      "extracted_answer": 10,
+      "is_correct": true
+    },
+    {
+      "instance_id": 376,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_2",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 377,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_3",
+      "ground_truth": 10,
+      "extracted_answer": 10,
+      "is_correct": true
+    },
+    {
+      "instance_id": 378,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_4",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 379,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_5",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 380,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_6",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 381,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_7",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 382,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_8",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 383,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_9",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 384,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_10",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 385,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_11",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 386,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_12",
+      "ground_truth": 10,
+      "extracted_answer": 10,
+      "is_correct": true
+    },
+    {
+      "instance_id": 387,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_13",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 388,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_14",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 389,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_15",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 390,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_16",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 391,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_17",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 392,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_18",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 393,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_19",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 394,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_20",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 395,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_21",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 396,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_22",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 397,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_23",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 398,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_24",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 399,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_25",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 400,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_26",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 401,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_27",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 402,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_28",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 403,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_29",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 404,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_30",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 405,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_31",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 406,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_32",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 407,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_33",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 408,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_34",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 409,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_35",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 410,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_36",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 411,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_37",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 412,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_38",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 413,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_39",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 414,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_40",
+      "ground_truth": 10,
+      "extracted_answer": 10,
+      "is_correct": true
+    },
+    {
+      "instance_id": 415,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_41",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 416,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_42",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 417,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_43",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 418,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_44",
+      "ground_truth": 8,
+      "extracted_answer": 8,
+      "is_correct": true
+    },
+    {
+      "instance_id": 419,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_45",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 420,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_46",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 421,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_47",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 422,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_48",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 423,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_dc_49",
+      "ground_truth": 8,
+      "extracted_answer": 8,
+      "is_correct": true
+    },
+    {
+      "instance_id": 424,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 425,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 426,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 427,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 428,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 429,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 430,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 431,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_7",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 432,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_8",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 433,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 434,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 435,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 436,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 437,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_13",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 438,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 439,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 440,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 441,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_17",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 442,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_18",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 443,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_19",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 444,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_20",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 445,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_21",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 446,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_22",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 447,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 448,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 449,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_25",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 450,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 451,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_27",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 452,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_28",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 453,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_29",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 454,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 455,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_31",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 456,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 457,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 458,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_34",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 459,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 460,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 461,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_37",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 462,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 463,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_39",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 464,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 465,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_41",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 466,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 467,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_43",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 468,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_44",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 469,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_45",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 470,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_46",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 471,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_47",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 472,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_48",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 473,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_cy_49",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 474,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_0",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 475,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_1",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 476,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_2",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 477,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_3",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 478,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_4",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 479,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_5",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 480,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_6",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 481,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_7",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 482,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_8",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 483,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_9",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 484,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_10",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 485,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_11",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 486,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_12",
+      "ground_truth": 8,
+      "extracted_answer": 8,
+      "is_correct": true
+    },
+    {
+      "instance_id": 487,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_13",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 488,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_14",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 489,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_15",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 490,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_16",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 491,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_17",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 492,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_18",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 493,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_19",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 494,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_20",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 495,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_21",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 496,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_22",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 497,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_23",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 498,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_24",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 499,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_25",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 500,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_26",
+      "ground_truth": 13,
+      "extracted_answer": 13,
+      "is_correct": true
+    },
+    {
+      "instance_id": 501,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_27",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 502,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_28",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 503,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_29",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 504,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_30",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 505,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_31",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 506,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_32",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 507,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_33",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 508,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_34",
+      "ground_truth": 13,
+      "extracted_answer": 13,
+      "is_correct": true
+    },
+    {
+      "instance_id": 509,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_35",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 510,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_36",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 511,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_37",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 512,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_38",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 513,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_39",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 514,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_40",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 515,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_41",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 516,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_42",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 517,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_43",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 518,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_44",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 519,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_45",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 520,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_46",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 521,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_47",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 522,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_48",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 523,
+      "graph_id": "small_connected_components_ud_uw_sparsegraph_acy_49",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 524,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 525,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 526,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 527,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 528,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 529,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 530,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 531,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_7",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 532,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_8",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 533,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 534,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 535,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 536,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 537,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_13",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 538,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 539,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 540,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 541,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_17",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 542,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_18",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 543,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_19",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 544,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_20",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 545,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_21",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 546,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_22",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 547,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 548,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 549,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_25",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 550,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 551,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_27",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 552,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_28",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 553,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_29",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 554,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 555,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_31",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 556,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 557,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 558,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_34",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 559,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 560,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 561,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_37",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 562,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 563,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_39",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 564,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 565,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_41",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 566,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 567,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_43",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 568,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_44",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 569,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_45",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 570,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_46",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 571,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_47",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 572,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_48",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 573,
+      "graph_id": "small_connected_components_ud_uw_smallworldgraph_cy_49",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 574,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 575,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 576,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 577,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 578,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 579,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 580,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 581,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_7",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 582,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_8",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 583,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 584,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 585,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 586,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 587,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_13",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 588,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 589,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 590,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 591,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_17",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 592,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_18",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 593,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_19",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 594,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_20",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 595,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_21",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 596,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_22",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 597,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 598,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 599,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_25",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 600,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 601,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_27",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 602,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_28",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 603,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_29",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 604,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 605,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_31",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 606,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 607,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 608,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_34",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 609,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 610,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 611,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_37",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 612,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 613,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_39",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 614,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 615,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_41",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 616,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 617,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_43",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 618,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_44",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 619,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_45",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 620,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_46",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 621,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_47",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 622,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_48",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 623,
+      "graph_id": "small_connected_components_ud_uw_planargraph_cy_49",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 624,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 625,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 626,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 627,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 628,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 629,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 630,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 631,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_7",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 632,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_8",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 633,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 634,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 635,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 636,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 637,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_13",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 638,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 639,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 640,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 641,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_17",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 642,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_18",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 643,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_19",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 644,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_20",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 645,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_21",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 646,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_22",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 647,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 648,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 649,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_25",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 650,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 651,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_27",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 652,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_28",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 653,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_29",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 654,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 655,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_31",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 656,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 657,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 658,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_34",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 659,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 660,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 661,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_37",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 662,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 663,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_39",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 664,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 665,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_41",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 666,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 667,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_43",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 668,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_44",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 669,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_45",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 670,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_46",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 671,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_47",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 672,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_48",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 673,
+      "graph_id": "small_connected_components_ud_uw_densegraph_cy_49",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    }
+  ],
+  "statistics": {
+    "total_instances": 674,
+    "correct_count": 674,
+    "correct_rate": 1.0,
+    "error_count": 0
+  }
+}

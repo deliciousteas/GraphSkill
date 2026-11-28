@@ -1,0 +1,2880 @@
+{
+  "results": [
+    {
+      "task_name": "clustering",
+      "weighted": true,
+      "directed": true,
+      "question_text": "You are given a directed, weighted graph represented by an edge list, where each edge is a triple (u, v, w) indicating a directed connection from u to v with weight w. Given an input node (argument name: node), compute the clustering coefficient of that node, which measures the tendency of the node to form tightly connected groups in the graph. You should only return the coefficient value as a float type.",
+      "generated_code": "import networkx as nx\n\ndef solve(edge_list, node=7154):\n    try:\n        G = nx.DiGraph()\n        for edge in edge_list:\n            if len(edge) == 3:\n                u, v, w = edge\n                G.add_edge(u, v, weight=w)\n            else:\n                u, v = edge\n                G.add_edge(u, v)\n        \n        result = nx.clustering(G, node, weight='weight')\n        return float(result)\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 27,
+      "retrieved_docs": [
+        "clustering ( G , nodes = None , weight = None ) [source] # Compute the clustering coefficient for nodes. For unweighted graphs, the clustering of a node \\(u\\) is the fraction of possible triangles through that node that exist, \\[c_u = \\frac{2 T(u)}{deg(u)(deg(u)-1)},\\] where \\(T(u)\\) is the number of triangles through node \\(u\\) and \\(deg(u)\\) is the degree of \\(u\\) . For weighted graphs, there are several ways to define clustering [1] .\nthe one used here is defined\nas the geometric average of the subgraph edge weights [2] , \\[c_u = \\frac{1}{deg(u)(deg(u)-1))}\n      \\sum_{vw} (\\hat{w}_{uv} \\hat{w}_{uw} \\hat{w}_{vw})^{1/3}.\\] The edge weights \\(\\hat{w}_{uv}\\) are normalized by the maximum weight\nin the network \\(\\hat{w}_{uv} = w_{uv}/\\max(w)\\) . The value of \\(c_u\\) is assigned to 0 if \\(deg(u) < 2\\) . Additionally, this weighted definition has been generalized to support negative edge weights [3] . For directed graphs, the clustering is similarly defined as the fraction\nof all possible directed triangles or geometric average of the subgraph\nedge weights for unweighted and weighted directed graph respectively [4] . \\[c_u = \\frac{T(u)}{2(deg^{tot}(u)(deg^{tot}(u)-1) - 2deg^{\\leftrightarrow}(u))},\\] where \\(T(u)\\) is the number of directed triangles through node \\(u\\) , \\(deg^{tot}(u)\\) is the sum of in degree and out degree of \\(u\\) and \\(deg^{\\leftrightarrow}(u)\\) is the reciprocal degree of \\(u\\) . Parameters : G graph nodes node, iterable of nodes, or None (default=None) If a singleton node, return the number of triangles for that node.\nIf an iterable, compute the number of triangles for each of those nodes.\nIf None (the default) compute the number of triangles for all nodes in G . weight string or None, optional (default=None) The edge attribute that holds the numerical value used as a weight.\nIf None, then each edge has weight 1. Returns : out float, or dictionary Clustering coefficient at specified nodes Notes Self loops are ignored. References [ 1 ] Generalizations of the clustering coefficient to weighted\ncomplex networks by J. Saramäki, M. Kivelä, J.-P. Onnela,\nK. Kaski, and J. Kertész, Physical Review E, 75 027105 (2007). http://jponnela.com/web_documents/a9.pdf [ 2 ] Intensity and coherence of motifs in weighted complex\nnetworks by J. P. Onnela, J. Saramäki, J. Kertész, and K. Kaski,\nPhysical Review E, 71(6), 065103 (2005). [ 3 ] Generalization of Clustering Coefficients to Signed Correlation Networks\nby G. Costantini and M. Perugini, PloS one, 9(2), e88669 (2014). [ 4 ] Clustering in complex directed networks by G. Fagiolo,\nPhysical Review E, 76(2), 026107 (2007). Examples >>> G = nx . complete_graph ( 5 ) >>> print ( nx . clustering ( G , 0 )) 1.0 >>> print ( nx . clustering ( G )) {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0} ---- Additional backends implement this function cugraph GPU-accelerated backend. Directed graphs and weight parameter are not yet supported. graphblas : OpenMP-enabled sparse linear algebra backend."
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 24.442737727999884,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 1,
+        "all_hit": true,
+        "recall": 1.0,
+        "precision": 1.0,
+        "f1": 1.0
+      },
+      "estimated_input_tokens": 9638,
+      "estimated_output_tokens": 600,
+      "code_generation_time": 1.1068211530000553,
+      "total_time": 25.54955888099994,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_clustering_d_w_powerlawgraph_cy_0",
+          "ground_truth": 0.010306808997187323,
+          "extracted_answer": 0.010306808997187323,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_clustering_d_w_powerlawgraph_cy_4",
+          "ground_truth": 0.0222303025857841,
+          "extracted_answer": 0.0222303025857841,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_clustering_d_w_completegraph_cy_0",
+          "ground_truth": 0.2576389237553898,
+          "extracted_answer": 0.2576389237553898,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_clustering_d_w_completegraph_cy_1",
+          "ground_truth": 0.23830432045141234,
+          "extracted_answer": 0.23830432045141234,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_clustering_d_w_completegraph_cy_2",
+          "ground_truth": 0.2530243413981482,
+          "extracted_answer": 0.2530243413981482,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_clustering_d_w_completegraph_cy_3",
+          "ground_truth": 0.242021163867754,
+          "extracted_answer": 0.242021163867754,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_clustering_d_w_completegraph_cy_4",
+          "ground_truth": 0.2525836249102905,
+          "extracted_answer": 0.2525836249102905,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_clustering_d_w_erdosrenyigraph_cy_0",
+          "ground_truth": 0.03329727910458605,
+          "extracted_answer": 0.03329727910458605,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_clustering_d_w_erdosrenyigraph_cy_1",
+          "ground_truth": 0.017946675857722468,
+          "extracted_answer": 0.017946675857722468,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_clustering_d_w_erdosrenyigraph_cy_2",
+          "ground_truth": 0.02573926561508752,
+          "extracted_answer": 0.02573926561508752,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_clustering_d_w_erdosrenyigraph_cy_3",
+          "ground_truth": 0.02865561764402516,
+          "extracted_answer": 0.02865561764402516,
+          "is_correct": true
+        },
+        {
+          "instance_id": 11,
+          "graph_id": "large_clustering_d_w_erdosrenyigraph_cy_4",
+          "ground_truth": 0.013428972793780398,
+          "extracted_answer": 0.013428972793780398,
+          "is_correct": true
+        },
+        {
+          "instance_id": 12,
+          "graph_id": "large_clustering_d_w_sparsegraph_cy_0",
+          "ground_truth": 0.005574193921253683,
+          "extracted_answer": 0.005574193921253683,
+          "is_correct": true
+        },
+        {
+          "instance_id": 13,
+          "graph_id": "large_clustering_d_w_sparsegraph_cy_1",
+          "ground_truth": 0.010011355419044524,
+          "extracted_answer": 0.010011355419044524,
+          "is_correct": true
+        },
+        {
+          "instance_id": 14,
+          "graph_id": "large_clustering_d_w_sparsegraph_cy_2",
+          "ground_truth": 0.009263828073680595,
+          "extracted_answer": 0.009263828073680595,
+          "is_correct": true
+        },
+        {
+          "instance_id": 15,
+          "graph_id": "large_clustering_d_w_sparsegraph_cy_3",
+          "ground_truth": 0.006326446068070534,
+          "extracted_answer": 0.006326446068070534,
+          "is_correct": true
+        },
+        {
+          "instance_id": 16,
+          "graph_id": "large_clustering_d_w_sparsegraph_cy_4",
+          "ground_truth": 0.0083036897960367,
+          "extracted_answer": 0.0083036897960367,
+          "is_correct": true
+        },
+        {
+          "instance_id": 17,
+          "graph_id": "large_clustering_d_w_smallworldgraph_cy_0",
+          "ground_truth": 0.05502206718930409,
+          "extracted_answer": 0.05502206718930409,
+          "is_correct": true
+        },
+        {
+          "instance_id": 18,
+          "graph_id": "large_clustering_d_w_smallworldgraph_cy_1",
+          "ground_truth": 0.06335115251083735,
+          "extracted_answer": 0.06335115251083735,
+          "is_correct": true
+        },
+        {
+          "instance_id": 19,
+          "graph_id": "large_clustering_d_w_smallworldgraph_cy_2",
+          "ground_truth": 0.14880372191827326,
+          "extracted_answer": 0.14880372191827326,
+          "is_correct": true
+        },
+        {
+          "instance_id": 20,
+          "graph_id": "large_clustering_d_w_smallworldgraph_cy_3",
+          "ground_truth": 0.1259407288490744,
+          "extracted_answer": 0.1259407288490744,
+          "is_correct": true
+        },
+        {
+          "instance_id": 21,
+          "graph_id": "large_clustering_d_w_smallworldgraph_cy_4",
+          "ground_truth": 0.05091601856565949,
+          "extracted_answer": 0.05091601856565949,
+          "is_correct": true
+        },
+        {
+          "instance_id": 22,
+          "graph_id": "large_clustering_d_w_densegraph_cy_0",
+          "ground_truth": 0.18092811292541697,
+          "extracted_answer": 0.18092811292541697,
+          "is_correct": true
+        },
+        {
+          "instance_id": 23,
+          "graph_id": "large_clustering_d_w_densegraph_cy_1",
+          "ground_truth": 0.17852988209011317,
+          "extracted_answer": 0.17852988209011317,
+          "is_correct": true
+        },
+        {
+          "instance_id": 24,
+          "graph_id": "large_clustering_d_w_densegraph_cy_2",
+          "ground_truth": 0.17628046117232635,
+          "extracted_answer": 0.17628046117232635,
+          "is_correct": true
+        },
+        {
+          "instance_id": 25,
+          "graph_id": "large_clustering_d_w_densegraph_cy_3",
+          "ground_truth": 0.17334314249282295,
+          "extracted_answer": 0.17334314249282295,
+          "is_correct": true
+        },
+        {
+          "instance_id": 26,
+          "graph_id": "large_clustering_d_w_densegraph_cy_4",
+          "ground_truth": 0.1817245400122977,
+          "extracted_answer": 0.1817245400122977,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 27,
+        "correct_count": 27,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "maximum_flow",
+      "weighted": true,
+      "directed": true,
+      "question_text": "You are given a directed, weighted graph represented by an edge list, where each edge is a triplet (u, v, c) indicating a directed connection from u to v with positive capacity c. Compute the maximum flow from _snode to _tnode. The maximum flow problem seeks the largest feasible flow from a source to a sink under capacity constraints. Return only the flow value as a float.",
+      "generated_code": "import networkx as nx\n\ndef solve(edge_list, _snode=62, _tnode=106):\n    try:\n        G = nx.DiGraph()\n        for edge in edge_list:\n            u, v, c = edge[0], edge[1], edge[2]\n            G.add_edge(u, v, capacity=float(c))\n        \n        flow_value = nx.maximum_flow_value(G, _snode, _tnode)\n        return float(flow_value)\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 11,
+      "retrieved_docs": [
+        "Error in retrieval"
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 4.123322954999821,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 0,
+        "all_hit": false,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      },
+      "estimated_input_tokens": 2924,
+      "estimated_output_tokens": 200,
+      "code_generation_time": 1.168612442000267,
+      "total_time": 5.291935397000088,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_maximum_flow_d_w_completegraph_cy_4",
+          "ground_truth": 229.13120540833754,
+          "extracted_answer": 229.13120540833754,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_maximum_flow_d_w_erdosrenyigraph_cy_0",
+          "ground_truth": 221.06385402944395,
+          "extracted_answer": 221.06385402944395,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_maximum_flow_d_w_erdosrenyigraph_cy_2",
+          "ground_truth": 89.4931871422159,
+          "extracted_answer": 89.4931871422159,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_maximum_flow_d_w_sparsegraph_cy_0",
+          "ground_truth": 69.3100827156226,
+          "extracted_answer": 69.3100827156226,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_maximum_flow_d_w_smallworldgraph_cy_2",
+          "ground_truth": 7.839132180572449,
+          "extracted_answer": 7.839132180572449,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_maximum_flow_d_w_planargraph_cy_0",
+          "ground_truth": 10.722820599496629,
+          "extracted_answer": 10.722820599496629,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_maximum_flow_d_w_densegraph_cy_0",
+          "ground_truth": 778.6123891186728,
+          "extracted_answer": 778.6123891186728,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_maximum_flow_d_w_densegraph_cy_1",
+          "ground_truth": 121.58070539100513,
+          "extracted_answer": 121.58070539100513,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_maximum_flow_d_w_densegraph_cy_2",
+          "ground_truth": 390.24774312052614,
+          "extracted_answer": 390.24774312052614,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_maximum_flow_d_w_densegraph_cy_3",
+          "ground_truth": 43.39277733945836,
+          "extracted_answer": 43.39277733945836,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_maximum_flow_d_w_densegraph_cy_4",
+          "ground_truth": 9.127445591444761,
+          "extracted_answer": 9.127445591444761,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 11,
+        "correct_count": 11,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "shortest_path_length",
+      "weighted": true,
+      "directed": true,
+      "question_text": "You are given a directed, weighted graph represented by an edge list, where each edge is a triple (u, v, w) indicating a directed connection from u to v with weight w. Given a source node source and a target node target, find a shortest path between them. Shortest path computation determines the smallest possible sum of edge weights along any path connecting two nodes in a weighted graph. Return only the path length as a float.",
+      "generated_code": "import networkx as nx\n\ndef shortest_path_length_from_edges(edge_list, source, target):\n    try:\n        G = nx.DiGraph()\n        for edge in edge_list:\n            if len(edge) == 3:\n                u, v, w = edge\n                G.add_edge(u, v, weight=w)\n            else:\n                u, v = edge\n                G.add_edge(u, v, weight=1.0)\n        \n        length = nx.shortest_path_length(G, source=source, target=target, weight='weight')\n        return float(length)\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 11,
+      "retrieved_docs": [
+        "shortest_path_length ( G , source = None , target = None , weight = None , method = 'dijkstra' ) [source] # Compute shortest path lengths in the graph. Parameters : G NetworkX graph source node, optional Starting node for path.\nIf not specified, compute shortest path lengths using all nodes as\nsource nodes. target node, optional Ending node for path.\nIf not specified, compute shortest path lengths using all nodes as\ntarget nodes. weight None, string or function, optional (default = None) If None, every edge has weight/distance/cost 1.\nIf a string, use this edge attribute as the edge weight.\nAny edge attribute not present defaults to 1.\nIf this is a function, the weight of an edge is the value\nreturned by the function. The function must accept exactly\nthree positional arguments: the two endpoints of an edge and\nthe dictionary of edge attributes for that edge.\nThe function must return a number. method string, optional (default = ‘dijkstra’) The algorithm to use to compute the path length.\nSupported options: ‘dijkstra’, ‘bellman-ford’.\nOther inputs produce a ValueError.\nIf weight is None, unweighted graph methods are used, and this\nsuggestion is ignored. Returns : length: number or iterator If the source and target are both specified, return the length of\nthe shortest path from the source to the target. If only the source is specified, return a dict keyed by target\nto the shortest path length from the source to that target. If only the target is specified, return a dict keyed by source\nto the shortest path length from that source to the target. If neither the source nor target are specified, return an iterator\nover (source, dictionary) where dictionary is keyed by target to\nshortest path length from source to that target. Raises : NodeNotFound If source is not in G . NetworkXNoPath If no path exists between source and target. ValueError If method is not among the supported options. See also all_pairs_shortest_path_length all_pairs_dijkstra_path_length all_pairs_bellman_ford_path_length single_source_shortest_path_length single_source_dijkstra_path_length single_source_bellman_ford_path_length Notes The length of the path is always 1 less than the number of nodes involved\nin the path since the length measures the number of edges followed. For digraphs this returns the shortest directed path length. To find path\nlengths in the reverse direction use G.reverse(copy=False) first to flip\nthe edge orientation. Examples >>> G = nx . path_graph ( 5 ) >>> nx . shortest_path_length ( G , source = 0 , target = 4 ) 4 >>> p = nx . shortest_path_length ( G , source = 0 ) # target not specified >>> p [ 4 ] 4 >>> p = nx . shortest_path_length ( G , target = 4 ) # source not specified >>> p [ 0 ] 4 >>> p = dict ( nx . shortest_path_length ( G )) # source,target not specified >>> p [ 0 ][ 4 ] 4 ---- Additional backends implement this function cugraph GPU-accelerated backend. Negative weights are not yet supported. Additional parameters: dtype dtype or None, optional The data type (np.float32, np.float64, or None) to use for the edge weights in the algorithm. If None, then dtype is determined by the edge values."
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 19.538409474999753,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 1,
+        "all_hit": true,
+        "recall": 1.0,
+        "precision": 1.0,
+        "f1": 1.0
+      },
+      "estimated_input_tokens": 11746,
+      "estimated_output_tokens": 450,
+      "code_generation_time": 0.8636040460005461,
+      "total_time": 20.4020135210003,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_shortest_path_length_d_w_powerlawgraph_cy_4",
+          "ground_truth": 14.8152403649948,
+          "extracted_answer": 14.8152403649948,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_shortest_path_length_d_w_completegraph_cy_0",
+          "ground_truth": 5.989262353522909,
+          "extracted_answer": 5.989262353522909,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_shortest_path_length_d_w_completegraph_cy_1",
+          "ground_truth": 4.787725333893142,
+          "extracted_answer": 4.787725333893142,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_shortest_path_length_d_w_completegraph_cy_3",
+          "ground_truth": 2.699444617113689,
+          "extracted_answer": 2.699444617113689,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_shortest_path_length_d_w_erdosrenyigraph_cy_1",
+          "ground_truth": 8.674548292319354,
+          "extracted_answer": 8.674548292319354,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_shortest_path_length_d_w_erdosrenyigraph_cy_2",
+          "ground_truth": 5.694848469682292,
+          "extracted_answer": 5.694848469682292,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_shortest_path_length_d_w_sparsegraph_cy_3",
+          "ground_truth": 10.708939818406147,
+          "extracted_answer": 10.708939818406147,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_shortest_path_length_d_w_smallworldgraph_cy_1",
+          "ground_truth": 134.5026903300671,
+          "extracted_answer": 134.5026903300671,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_shortest_path_length_d_w_densegraph_cy_0",
+          "ground_truth": 3.166523222286581,
+          "extracted_answer": 3.166523222286581,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_shortest_path_length_d_w_densegraph_cy_2",
+          "ground_truth": 4.372908098057645,
+          "extracted_answer": 4.372908098057645,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_shortest_path_length_d_w_densegraph_cy_4",
+          "ground_truth": 4.280147616356583,
+          "extracted_answer": 4.280147616356583,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 11,
+        "correct_count": 11,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "clustering",
+      "weighted": false,
+      "directed": true,
+      "question_text": "You are given a directed, unweighted graph represented by an edge list, where each edge is an ordered pair (u, v) indicating a directed connection from u to v. Given a node node, compute the clustering coefficient of node, which measures how densely its neighbors are interconnected. Return only the coefficient value as a float.",
+      "generated_code": "import networkx as nx\n\ndef solve(edge_list, node=487):\n    try:\n        G = nx.DiGraph()\n        G.add_edges_from(edge_list)\n        return nx.clustering(G, node)\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 27,
+      "retrieved_docs": [
+        "Error in retrieval"
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 7.986121621000166,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 0,
+        "all_hit": false,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      },
+      "estimated_input_tokens": 4493,
+      "estimated_output_tokens": 400,
+      "code_generation_time": 0.7682190559999071,
+      "total_time": 8.754340677000073,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_clustering_d_uw_powerlawgraph_cy_1",
+          "ground_truth": 0.0034482758620689655,
+          "extracted_answer": 0.0034482758620689655,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_clustering_d_uw_powerlawgraph_cy_3",
+          "ground_truth": 0.05,
+          "extracted_answer": 0.05,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_clustering_d_uw_completegraph_cy_0",
+          "ground_truth": 0.5,
+          "extracted_answer": 0.5,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_clustering_d_uw_completegraph_cy_1",
+          "ground_truth": 0.5,
+          "extracted_answer": 0.5,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_clustering_d_uw_completegraph_cy_2",
+          "ground_truth": 0.5,
+          "extracted_answer": 0.5,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_clustering_d_uw_completegraph_cy_3",
+          "ground_truth": 0.5,
+          "extracted_answer": 0.5,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_clustering_d_uw_completegraph_cy_4",
+          "ground_truth": 0.5,
+          "extracted_answer": 0.5,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_clustering_d_uw_erdosrenyigraph_cy_0",
+          "ground_truth": 0.0504571329998275,
+          "extracted_answer": 0.0504571329998275,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_clustering_d_uw_erdosrenyigraph_cy_1",
+          "ground_truth": 0.030673655600854204,
+          "extracted_answer": 0.030673655600854204,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_clustering_d_uw_erdosrenyigraph_cy_2",
+          "ground_truth": 0.09743498078469925,
+          "extracted_answer": 0.09743498078469925,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_clustering_d_uw_erdosrenyigraph_cy_3",
+          "ground_truth": 0.028613861386138615,
+          "extracted_answer": 0.028613861386138615,
+          "is_correct": true
+        },
+        {
+          "instance_id": 11,
+          "graph_id": "large_clustering_d_uw_erdosrenyigraph_cy_4",
+          "ground_truth": 0.05431432973805855,
+          "extracted_answer": 0.05431432973805855,
+          "is_correct": true
+        },
+        {
+          "instance_id": 12,
+          "graph_id": "large_clustering_d_uw_sparsegraph_cy_0",
+          "ground_truth": 0.0310391363022942,
+          "extracted_answer": 0.0310391363022942,
+          "is_correct": true
+        },
+        {
+          "instance_id": 13,
+          "graph_id": "large_clustering_d_uw_sparsegraph_cy_1",
+          "ground_truth": 0.015966386554621848,
+          "extracted_answer": 0.015966386554621848,
+          "is_correct": true
+        },
+        {
+          "instance_id": 14,
+          "graph_id": "large_clustering_d_uw_sparsegraph_cy_2",
+          "ground_truth": 0.020833333333333332,
+          "extracted_answer": 0.020833333333333332,
+          "is_correct": true
+        },
+        {
+          "instance_id": 15,
+          "graph_id": "large_clustering_d_uw_sparsegraph_cy_3",
+          "ground_truth": 0.020935960591133004,
+          "extracted_answer": 0.020935960591133004,
+          "is_correct": true
+        },
+        {
+          "instance_id": 16,
+          "graph_id": "large_clustering_d_uw_sparsegraph_cy_4",
+          "ground_truth": 0.021645021645021644,
+          "extracted_answer": 0.021645021645021644,
+          "is_correct": true
+        },
+        {
+          "instance_id": 17,
+          "graph_id": "large_clustering_d_uw_smallworldgraph_cy_0",
+          "ground_truth": 0.1,
+          "extracted_answer": 0.1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 18,
+          "graph_id": "large_clustering_d_uw_smallworldgraph_cy_1",
+          "ground_truth": 0.07142857142857142,
+          "extracted_answer": 0.07142857142857142,
+          "is_correct": true
+        },
+        {
+          "instance_id": 19,
+          "graph_id": "large_clustering_d_uw_smallworldgraph_cy_2",
+          "ground_truth": 0.3,
+          "extracted_answer": 0.3,
+          "is_correct": true
+        },
+        {
+          "instance_id": 20,
+          "graph_id": "large_clustering_d_uw_smallworldgraph_cy_3",
+          "ground_truth": 0.2,
+          "extracted_answer": 0.2,
+          "is_correct": true
+        },
+        {
+          "instance_id": 21,
+          "graph_id": "large_clustering_d_uw_smallworldgraph_cy_4",
+          "ground_truth": 0.14285714285714285,
+          "extracted_answer": 0.14285714285714285,
+          "is_correct": true
+        },
+        {
+          "instance_id": 22,
+          "graph_id": "large_clustering_d_uw_densegraph_cy_0",
+          "ground_truth": 0.35140343527440304,
+          "extracted_answer": 0.35140343527440304,
+          "is_correct": true
+        },
+        {
+          "instance_id": 23,
+          "graph_id": "large_clustering_d_uw_densegraph_cy_1",
+          "ground_truth": 0.35288248337028827,
+          "extracted_answer": 0.35288248337028827,
+          "is_correct": true
+        },
+        {
+          "instance_id": 24,
+          "graph_id": "large_clustering_d_uw_densegraph_cy_2",
+          "ground_truth": 0.34780578898225956,
+          "extracted_answer": 0.34780578898225956,
+          "is_correct": true
+        },
+        {
+          "instance_id": 25,
+          "graph_id": "large_clustering_d_uw_densegraph_cy_3",
+          "ground_truth": 0.3470108695652174,
+          "extracted_answer": 0.3470108695652174,
+          "is_correct": true
+        },
+        {
+          "instance_id": 26,
+          "graph_id": "large_clustering_d_uw_densegraph_cy_4",
+          "ground_truth": 0.35015511146381934,
+          "extracted_answer": 0.35015511146381934,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 27,
+        "correct_count": 27,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "is_bipartite",
+      "weighted": false,
+      "directed": true,
+      "question_text": "You are given an undirected, unweighted graph represented by an edge list, where each edge is a pair of nodes (u, v) indicating a bidirectional connection between u and v. Determine whether the graph is bipartite; return a boolean value.",
+      "generated_code": "import networkx as nx\n\ndef is_bipartite(edge_list):\n    try:\n        G = nx.DiGraph()\n        if edge_list is not None:\n            for edge in edge_list:\n                if len(edge) >= 2:\n                    G.add_edge(edge[0], edge[1])\n        # For bipartiteness, treat the graph as undirected\n        return nx.is_bipartite(G.to_undirected())\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 45,
+      "retrieved_docs": [
+        "Error in retrieval"
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 10.281094030000531,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 0,
+        "all_hit": false,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      },
+      "estimated_input_tokens": 7664,
+      "estimated_output_tokens": 650,
+      "code_generation_time": 1.049646034000034,
+      "total_time": 11.330740064000565,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_acy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_acy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_acy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_acy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_is_bipartite_d_uw_regulargraph_acy_4",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_is_bipartite_d_uw_powerlawgraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 11,
+          "graph_id": "large_is_bipartite_d_uw_powerlawgraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 12,
+          "graph_id": "large_is_bipartite_d_uw_powerlawgraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 13,
+          "graph_id": "large_is_bipartite_d_uw_powerlawgraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 14,
+          "graph_id": "large_is_bipartite_d_uw_powerlawgraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 15,
+          "graph_id": "large_is_bipartite_d_uw_completegraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 16,
+          "graph_id": "large_is_bipartite_d_uw_completegraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 17,
+          "graph_id": "large_is_bipartite_d_uw_completegraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 18,
+          "graph_id": "large_is_bipartite_d_uw_completegraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 19,
+          "graph_id": "large_is_bipartite_d_uw_completegraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 20,
+          "graph_id": "large_is_bipartite_d_uw_erdosrenyigraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 21,
+          "graph_id": "large_is_bipartite_d_uw_erdosrenyigraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 22,
+          "graph_id": "large_is_bipartite_d_uw_erdosrenyigraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 23,
+          "graph_id": "large_is_bipartite_d_uw_erdosrenyigraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 24,
+          "graph_id": "large_is_bipartite_d_uw_erdosrenyigraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 25,
+          "graph_id": "large_is_bipartite_d_uw_sparsegraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 26,
+          "graph_id": "large_is_bipartite_d_uw_sparsegraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 27,
+          "graph_id": "large_is_bipartite_d_uw_sparsegraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 28,
+          "graph_id": "large_is_bipartite_d_uw_sparsegraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 29,
+          "graph_id": "large_is_bipartite_d_uw_sparsegraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 30,
+          "graph_id": "large_is_bipartite_d_uw_smallworldgraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 31,
+          "graph_id": "large_is_bipartite_d_uw_smallworldgraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 32,
+          "graph_id": "large_is_bipartite_d_uw_smallworldgraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 33,
+          "graph_id": "large_is_bipartite_d_uw_smallworldgraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 34,
+          "graph_id": "large_is_bipartite_d_uw_smallworldgraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 35,
+          "graph_id": "large_is_bipartite_d_uw_planargraph_cy_0",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 36,
+          "graph_id": "large_is_bipartite_d_uw_planargraph_cy_1",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 37,
+          "graph_id": "large_is_bipartite_d_uw_planargraph_cy_2",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 38,
+          "graph_id": "large_is_bipartite_d_uw_planargraph_cy_3",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 39,
+          "graph_id": "large_is_bipartite_d_uw_planargraph_cy_4",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 40,
+          "graph_id": "large_is_bipartite_d_uw_densegraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 41,
+          "graph_id": "large_is_bipartite_d_uw_densegraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 42,
+          "graph_id": "large_is_bipartite_d_uw_densegraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 43,
+          "graph_id": "large_is_bipartite_d_uw_densegraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 44,
+          "graph_id": "large_is_bipartite_d_uw_densegraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 45,
+        "correct_count": 45,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "clustering",
+      "weighted": true,
+      "directed": false,
+      "question_text": "You are given an undirected, weighted graph represented by an edge list, where each edge is a triple (u, v, w) indicating a bidirectional connection between u and v with weight w. Given a specific node identifier node, compute the local clustering coefficient of node, measuring how tightly its neighbors are interconnected while taking edge weights into account. You should only return the coefficient value as a float.",
+      "generated_code": "import networkx as nx\n\ndef solve(edge_list, node):\n    try:\n        G = nx.Graph()\n        for edge in edge_list:\n            if len(edge) == 3:\n                u, v, w = edge\n                G.add_edge(u, v, weight=w)\n            else:\n                u, v = edge\n                G.add_edge(u, v)\n        \n        if node not in G:\n            return None\n        \n        result = nx.clustering(G, nodes=node, weight='weight')\n        return float(result)\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 27,
+      "retrieved_docs": [
+        "clustering ( G , nodes = None , weight = None ) [source] # Compute the clustering coefficient for nodes. For unweighted graphs, the clustering of a node \\(u\\) is the fraction of possible triangles through that node that exist, \\[c_u = \\frac{2 T(u)}{deg(u)(deg(u)-1)},\\] where \\(T(u)\\) is the number of triangles through node \\(u\\) and \\(deg(u)\\) is the degree of \\(u\\) . For weighted graphs, there are several ways to define clustering [1] .\nthe one used here is defined\nas the geometric average of the subgraph edge weights [2] , \\[c_u = \\frac{1}{deg(u)(deg(u)-1))}\n      \\sum_{vw} (\\hat{w}_{uv} \\hat{w}_{uw} \\hat{w}_{vw})^{1/3}.\\] The edge weights \\(\\hat{w}_{uv}\\) are normalized by the maximum weight\nin the network \\(\\hat{w}_{uv} = w_{uv}/\\max(w)\\) . The value of \\(c_u\\) is assigned to 0 if \\(deg(u) < 2\\) . Additionally, this weighted definition has been generalized to support negative edge weights [3] . For directed graphs, the clustering is similarly defined as the fraction\nof all possible directed triangles or geometric average of the subgraph\nedge weights for unweighted and weighted directed graph respectively [4] . \\[c_u = \\frac{T(u)}{2(deg^{tot}(u)(deg^{tot}(u)-1) - 2deg^{\\leftrightarrow}(u))},\\] where \\(T(u)\\) is the number of directed triangles through node \\(u\\) , \\(deg^{tot}(u)\\) is the sum of in degree and out degree of \\(u\\) and \\(deg^{\\leftrightarrow}(u)\\) is the reciprocal degree of \\(u\\) . Parameters : G graph nodes node, iterable of nodes, or None (default=None) If a singleton node, return the number of triangles for that node.\nIf an iterable, compute the number of triangles for each of those nodes.\nIf None (the default) compute the number of triangles for all nodes in G . weight string or None, optional (default=None) The edge attribute that holds the numerical value used as a weight.\nIf None, then each edge has weight 1. Returns : out float, or dictionary Clustering coefficient at specified nodes Notes Self loops are ignored. References [ 1 ] Generalizations of the clustering coefficient to weighted\ncomplex networks by J. Saramäki, M. Kivelä, J.-P. Onnela,\nK. Kaski, and J. Kertész, Physical Review E, 75 027105 (2007). http://jponnela.com/web_documents/a9.pdf [ 2 ] Intensity and coherence of motifs in weighted complex\nnetworks by J. P. Onnela, J. Saramäki, J. Kertész, and K. Kaski,\nPhysical Review E, 71(6), 065103 (2005). [ 3 ] Generalization of Clustering Coefficients to Signed Correlation Networks\nby G. Costantini and M. Perugini, PloS one, 9(2), e88669 (2014). [ 4 ] Clustering in complex directed networks by G. Fagiolo,\nPhysical Review E, 76(2), 026107 (2007). Examples >>> G = nx . complete_graph ( 5 ) >>> print ( nx . clustering ( G , 0 )) 1.0 >>> print ( nx . clustering ( G )) {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0} ---- Additional backends implement this function cugraph GPU-accelerated backend. Directed graphs and weight parameter are not yet supported. graphblas : OpenMP-enabled sparse linear algebra backend."
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 21.604869666000013,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 1,
+        "all_hit": true,
+        "recall": 1.0,
+        "precision": 1.0,
+        "f1": 1.0
+      },
+      "estimated_input_tokens": 9888,
+      "estimated_output_tokens": 650,
+      "code_generation_time": 1.1980305699999008,
+      "total_time": 22.802900235999914,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_clustering_ud_w_powerlawgraph_cy_3",
+          "ground_truth": 0.009288769343643529,
+          "extracted_answer": 0.009288769343643529,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_clustering_ud_w_powerlawgraph_cy_4",
+          "ground_truth": 0.006450610208347951,
+          "extracted_answer": 0.006450610208347951,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_clustering_ud_w_completegraph_cy_0",
+          "ground_truth": 0.5033069978717587,
+          "extracted_answer": 0.5033069978717587,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_clustering_ud_w_completegraph_cy_1",
+          "ground_truth": 0.4870067724135718,
+          "extracted_answer": 0.4870067724135718,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_clustering_ud_w_completegraph_cy_2",
+          "ground_truth": 0.5004532118632302,
+          "extracted_answer": 0.5004532118632302,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_clustering_ud_w_completegraph_cy_3",
+          "ground_truth": 0.49977589580226855,
+          "extracted_answer": 0.49977589580226855,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_clustering_ud_w_completegraph_cy_4",
+          "ground_truth": 0.5008522985516881,
+          "extracted_answer": 0.5008522985516881,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_clustering_ud_w_erdosrenyigraph_cy_0",
+          "ground_truth": 0.045854236262462024,
+          "extracted_answer": 0.045854236262462024,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_clustering_ud_w_erdosrenyigraph_cy_1",
+          "ground_truth": 0.08702474671086478,
+          "extracted_answer": 0.08702474671086478,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_clustering_ud_w_erdosrenyigraph_cy_2",
+          "ground_truth": 0.050770664695923576,
+          "extracted_answer": 0.050770664695923576,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_clustering_ud_w_erdosrenyigraph_cy_3",
+          "ground_truth": 0.05354579232624125,
+          "extracted_answer": 0.05354579232624125,
+          "is_correct": true
+        },
+        {
+          "instance_id": 11,
+          "graph_id": "large_clustering_ud_w_erdosrenyigraph_cy_4",
+          "ground_truth": 0.03180540218859909,
+          "extracted_answer": 0.03180540218859909,
+          "is_correct": true
+        },
+        {
+          "instance_id": 12,
+          "graph_id": "large_clustering_ud_w_sparsegraph_cy_0",
+          "ground_truth": 0.011464636477860508,
+          "extracted_answer": 0.011464636477860508,
+          "is_correct": true
+        },
+        {
+          "instance_id": 13,
+          "graph_id": "large_clustering_ud_w_sparsegraph_cy_1",
+          "ground_truth": 0.011624638933681259,
+          "extracted_answer": 0.011624638933681259,
+          "is_correct": true
+        },
+        {
+          "instance_id": 14,
+          "graph_id": "large_clustering_ud_w_sparsegraph_cy_2",
+          "ground_truth": 0.02327551048497661,
+          "extracted_answer": 0.02327551048497661,
+          "is_correct": true
+        },
+        {
+          "instance_id": 15,
+          "graph_id": "large_clustering_ud_w_sparsegraph_cy_3",
+          "ground_truth": 0.018173434147203446,
+          "extracted_answer": 0.018173434147203446,
+          "is_correct": true
+        },
+        {
+          "instance_id": 16,
+          "graph_id": "large_clustering_ud_w_sparsegraph_cy_4",
+          "ground_truth": 0.033228015611701016,
+          "extracted_answer": 0.033228015611701016,
+          "is_correct": true
+        },
+        {
+          "instance_id": 17,
+          "graph_id": "large_clustering_ud_w_smallworldgraph_cy_0",
+          "ground_truth": 0.09420135281031622,
+          "extracted_answer": 0.09420135281031622,
+          "is_correct": true
+        },
+        {
+          "instance_id": 18,
+          "graph_id": "large_clustering_ud_w_smallworldgraph_cy_1",
+          "ground_truth": 0.3240767236295137,
+          "extracted_answer": 0.3240767236295137,
+          "is_correct": true
+        },
+        {
+          "instance_id": 19,
+          "graph_id": "large_clustering_ud_w_smallworldgraph_cy_2",
+          "ground_truth": 0.3973020024110629,
+          "extracted_answer": 0.3973020024110629,
+          "is_correct": true
+        },
+        {
+          "instance_id": 20,
+          "graph_id": "large_clustering_ud_w_smallworldgraph_cy_3",
+          "ground_truth": 0.15512376214867882,
+          "extracted_answer": 0.15512376214867882,
+          "is_correct": true
+        },
+        {
+          "instance_id": 21,
+          "graph_id": "large_clustering_ud_w_smallworldgraph_cy_4",
+          "ground_truth": 0.11288112459153729,
+          "extracted_answer": 0.11288112459153729,
+          "is_correct": true
+        },
+        {
+          "instance_id": 22,
+          "graph_id": "large_clustering_ud_w_densegraph_cy_0",
+          "ground_truth": 0.3215222873484255,
+          "extracted_answer": 0.3215222873484255,
+          "is_correct": true
+        },
+        {
+          "instance_id": 23,
+          "graph_id": "large_clustering_ud_w_densegraph_cy_1",
+          "ground_truth": 0.3660449944161935,
+          "extracted_answer": 0.3660449944161935,
+          "is_correct": true
+        },
+        {
+          "instance_id": 24,
+          "graph_id": "large_clustering_ud_w_densegraph_cy_2",
+          "ground_truth": 0.3471006634402364,
+          "extracted_answer": 0.3471006634402364,
+          "is_correct": true
+        },
+        {
+          "instance_id": 25,
+          "graph_id": "large_clustering_ud_w_densegraph_cy_3",
+          "ground_truth": 0.35022449123051985,
+          "extracted_answer": 0.35022449123051985,
+          "is_correct": true
+        },
+        {
+          "instance_id": 26,
+          "graph_id": "large_clustering_ud_w_densegraph_cy_4",
+          "ground_truth": 0.3402653231899756,
+          "extracted_answer": 0.3402653231899756,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 27,
+        "correct_count": 27,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "maximum_flow",
+      "weighted": true,
+      "directed": false,
+      "question_text": "You are given an undirected, weighted graph represented by an edge list, where each edge is a triplet (u, v, c) indicating a bidirectional connection between u and v with positive capacity c. Given a source node _snode and a sink node _tnode, compute the maximum flow from _snode to _tnode (treat each undirected edge as two directed edges with the same capacity). The maximum flow problem seeks the largest feasible flow from a source to a sink under capacity constraints. Return only the flow value as a float.",
+      "generated_code": "import networkx as nx\n\ndef solve(edge_list, _snode, _tnode):\n    try:\n        # Build undirected weighted graph\n        G = nx.Graph()\n        for edge in edge_list:\n            u, v, c = edge[0], edge[1], edge[2]\n            G.add_edge(u, v, capacity=float(c))\n\n        # Convert to directed graph: each undirected edge becomes two directed edges\n        D = nx.DiGraph()\n        for u, v, data in G.edges(data=True):\n            cap = data.get('capacity', 0.0)\n            # Add both directions with same capacity\n            if D.has_edge(u, v):\n                D[u][v]['capacity'] += cap\n            else:\n                D.add_edge(u, v, capacity=cap)\n            if D.has_edge(v, u):\n                D[v][u]['capacity'] += cap\n            else:\n                D.add_edge(v, u, capacity=cap)\n\n        # Compute maximum flow\n        flow_value = nx.maximum_flow_value(D, _snode, _tnode)\n        return float(flow_value)\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 44,
+      "retrieved_docs": [
+        "Error in retrieval"
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 4.721363485000438,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 0,
+        "all_hit": false,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      },
+      "estimated_input_tokens": 3620,
+      "estimated_output_tokens": 250,
+      "code_generation_time": 1.165405622000435,
+      "total_time": 5.886769107000873,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_0",
+          "ground_truth": 18.47222748151829,
+          "extracted_answer": 18.47222748151829,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_1",
+          "ground_truth": 36.65428603417527,
+          "extracted_answer": 36.65428603417527,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_2",
+          "ground_truth": 30.132516080976135,
+          "extracted_answer": 30.13251608097614,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_3",
+          "ground_truth": 24.27980543359814,
+          "extracted_answer": 24.27980543359814,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_4",
+          "ground_truth": 12.12781695907854,
+          "extracted_answer": 12.12781695907854,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_0",
+          "ground_truth": 2.032469076426707,
+          "extracted_answer": 2.032469076426707,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_1",
+          "ground_truth": 2.013752624193056,
+          "extracted_answer": 2.013752624193056,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_2",
+          "ground_truth": 2.0054233029629347,
+          "extracted_answer": 2.0054233029629347,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_3",
+          "ground_truth": 2.009171888116991,
+          "extracted_answer": 2.009171888116991,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_0",
+          "ground_truth": 49.652239825272424,
+          "extracted_answer": 49.65223982527243,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_1",
+          "ground_truth": 19.65605165338646,
+          "extracted_answer": 19.65605165338646,
+          "is_correct": true
+        },
+        {
+          "instance_id": 11,
+          "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_2",
+          "ground_truth": 39.331229821900465,
+          "extracted_answer": 39.331229821900465,
+          "is_correct": true
+        },
+        {
+          "instance_id": 12,
+          "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_3",
+          "ground_truth": 42.284057647771846,
+          "extracted_answer": 42.284057647771846,
+          "is_correct": true
+        },
+        {
+          "instance_id": 13,
+          "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_4",
+          "ground_truth": 55.57827199045374,
+          "extracted_answer": 55.57827199045374,
+          "is_correct": true
+        },
+        {
+          "instance_id": 14,
+          "graph_id": "large_maximum_flow_ud_w_completegraph_cy_0",
+          "ground_truth": 1041.8298181982848,
+          "extracted_answer": 1041.8298181982848,
+          "is_correct": true
+        },
+        {
+          "instance_id": 15,
+          "graph_id": "large_maximum_flow_ud_w_completegraph_cy_1",
+          "ground_truth": 1047.3689620903037,
+          "extracted_answer": 1047.3689620903037,
+          "is_correct": true
+        },
+        {
+          "instance_id": 16,
+          "graph_id": "large_maximum_flow_ud_w_completegraph_cy_2",
+          "ground_truth": 1092.0685594977665,
+          "extracted_answer": 1092.0685594977665,
+          "is_correct": true
+        },
+        {
+          "instance_id": 17,
+          "graph_id": "large_maximum_flow_ud_w_completegraph_cy_3",
+          "ground_truth": 1064.4340024938606,
+          "extracted_answer": 1064.4340024938606,
+          "is_correct": true
+        },
+        {
+          "instance_id": 18,
+          "graph_id": "large_maximum_flow_ud_w_completegraph_cy_4",
+          "ground_truth": 1091.5012953715766,
+          "extracted_answer": 1091.5012953715766,
+          "is_correct": true
+        },
+        {
+          "instance_id": 19,
+          "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_0",
+          "ground_truth": 717.7420447709807,
+          "extracted_answer": 717.7420447709806,
+          "is_correct": true
+        },
+        {
+          "instance_id": 20,
+          "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_1",
+          "ground_truth": 1468.7496543471302,
+          "extracted_answer": 1468.7496543471293,
+          "is_correct": true
+        },
+        {
+          "instance_id": 21,
+          "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_2",
+          "ground_truth": 871.3403084465015,
+          "extracted_answer": 871.3403084465017,
+          "is_correct": true
+        },
+        {
+          "instance_id": 22,
+          "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_3",
+          "ground_truth": 978.9637012982023,
+          "extracted_answer": 978.9637012982025,
+          "is_correct": true
+        },
+        {
+          "instance_id": 23,
+          "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_4",
+          "ground_truth": 576.3304673368102,
+          "extracted_answer": 576.3304673368099,
+          "is_correct": true
+        },
+        {
+          "instance_id": 24,
+          "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_0",
+          "ground_truth": 139.8577698098329,
+          "extracted_answer": 139.85776980983286,
+          "is_correct": true
+        },
+        {
+          "instance_id": 25,
+          "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_1",
+          "ground_truth": 115.60242813811702,
+          "extracted_answer": 115.602428138117,
+          "is_correct": true
+        },
+        {
+          "instance_id": 26,
+          "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_2",
+          "ground_truth": 130.21703162344363,
+          "extracted_answer": 130.21703162344363,
+          "is_correct": true
+        },
+        {
+          "instance_id": 27,
+          "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_3",
+          "ground_truth": 184.919773037441,
+          "extracted_answer": 184.91977303744108,
+          "is_correct": true
+        },
+        {
+          "instance_id": 28,
+          "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_4",
+          "ground_truth": 165.44391839384718,
+          "extracted_answer": 165.4439183938472,
+          "is_correct": true
+        },
+        {
+          "instance_id": 29,
+          "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_0",
+          "ground_truth": 40.1564940896763,
+          "extracted_answer": 40.1564940896763,
+          "is_correct": true
+        },
+        {
+          "instance_id": 30,
+          "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_1",
+          "ground_truth": 22.603150945624886,
+          "extracted_answer": 22.603150945624883,
+          "is_correct": true
+        },
+        {
+          "instance_id": 31,
+          "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_2",
+          "ground_truth": 35.24118499381553,
+          "extracted_answer": 35.24118499381553,
+          "is_correct": true
+        },
+        {
+          "instance_id": 32,
+          "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_3",
+          "ground_truth": 28.473335118217953,
+          "extracted_answer": 28.47333511821795,
+          "is_correct": true
+        },
+        {
+          "instance_id": 33,
+          "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_4",
+          "ground_truth": 33.85330904108484,
+          "extracted_answer": 33.85330904108485,
+          "is_correct": true
+        },
+        {
+          "instance_id": 34,
+          "graph_id": "large_maximum_flow_ud_w_planargraph_cy_0",
+          "ground_truth": 25.095413966437427,
+          "extracted_answer": 25.095413966437427,
+          "is_correct": true
+        },
+        {
+          "instance_id": 35,
+          "graph_id": "large_maximum_flow_ud_w_planargraph_cy_1",
+          "ground_truth": 12.298302941795757,
+          "extracted_answer": 12.298302941795757,
+          "is_correct": true
+        },
+        {
+          "instance_id": 36,
+          "graph_id": "large_maximum_flow_ud_w_planargraph_cy_2",
+          "ground_truth": 23.652285249876307,
+          "extracted_answer": 23.652285249876307,
+          "is_correct": true
+        },
+        {
+          "instance_id": 37,
+          "graph_id": "large_maximum_flow_ud_w_planargraph_cy_3",
+          "ground_truth": 20.871565700119888,
+          "extracted_answer": 20.871565700119888,
+          "is_correct": true
+        },
+        {
+          "instance_id": 38,
+          "graph_id": "large_maximum_flow_ud_w_planargraph_cy_4",
+          "ground_truth": 19.41387739456987,
+          "extracted_answer": 19.41387739456987,
+          "is_correct": true
+        },
+        {
+          "instance_id": 39,
+          "graph_id": "large_maximum_flow_ud_w_densegraph_cy_0",
+          "ground_truth": 835.6729044050685,
+          "extracted_answer": 835.6729044050685,
+          "is_correct": true
+        },
+        {
+          "instance_id": 40,
+          "graph_id": "large_maximum_flow_ud_w_densegraph_cy_1",
+          "ground_truth": 820.8588838510215,
+          "extracted_answer": 820.8588838510215,
+          "is_correct": true
+        },
+        {
+          "instance_id": 41,
+          "graph_id": "large_maximum_flow_ud_w_densegraph_cy_2",
+          "ground_truth": 850.4574248508886,
+          "extracted_answer": 850.4574248508886,
+          "is_correct": true
+        },
+        {
+          "instance_id": 42,
+          "graph_id": "large_maximum_flow_ud_w_densegraph_cy_3",
+          "ground_truth": 801.4204825889394,
+          "extracted_answer": 801.4204825889394,
+          "is_correct": true
+        },
+        {
+          "instance_id": 43,
+          "graph_id": "large_maximum_flow_ud_w_densegraph_cy_4",
+          "ground_truth": 853.4495468800367,
+          "extracted_answer": 853.4495468800367,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 44,
+        "correct_count": 44,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "shortest_path_length",
+      "weighted": true,
+      "directed": false,
+      "question_text": "You are given an undirected, weighted graph represented by an edge list, where each edge is a triplet (u, v, w) indicating a bidirectional connection between u and v with weight w. Given two nodes, source and target, find a shortest path between source and target. Shortest path computation determines the smallest possible sum of edge weights along any path connecting two nodes in a weighted graph. Return only the path length as a float.",
+      "generated_code": "import networkx as nx\n\ndef shortest_path_length_from_edges(edge_list, source, target):\n    try:\n        G = nx.Graph()\n        for edge in edge_list:\n            if len(edge) == 3:\n                u, v, w = edge\n                G.add_edge(u, v, weight=w)\n            else:\n                u, v = edge\n                G.add_edge(u, v)\n        \n        length = nx.shortest_path_length(G, source=source, target=target, weight='weight')\n        return float(length)\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 43,
+      "retrieved_docs": [
+        "shortest_path_length ( G , source = None , target = None , weight = None , method = 'dijkstra' ) [source] # Compute shortest path lengths in the graph. Parameters : G NetworkX graph source node, optional Starting node for path.\nIf not specified, compute shortest path lengths using all nodes as\nsource nodes. target node, optional Ending node for path.\nIf not specified, compute shortest path lengths using all nodes as\ntarget nodes. weight None, string or function, optional (default = None) If None, every edge has weight/distance/cost 1.\nIf a string, use this edge attribute as the edge weight.\nAny edge attribute not present defaults to 1.\nIf this is a function, the weight of an edge is the value\nreturned by the function. The function must accept exactly\nthree positional arguments: the two endpoints of an edge and\nthe dictionary of edge attributes for that edge.\nThe function must return a number. method string, optional (default = ‘dijkstra’) The algorithm to use to compute the path length.\nSupported options: ‘dijkstra’, ‘bellman-ford’.\nOther inputs produce a ValueError.\nIf weight is None, unweighted graph methods are used, and this\nsuggestion is ignored. Returns : length: number or iterator If the source and target are both specified, return the length of\nthe shortest path from the source to the target. If only the source is specified, return a dict keyed by target\nto the shortest path length from the source to that target. If only the target is specified, return a dict keyed by source\nto the shortest path length from that source to the target. If neither the source nor target are specified, return an iterator\nover (source, dictionary) where dictionary is keyed by target to\nshortest path length from source to that target. Raises : NodeNotFound If source is not in G . NetworkXNoPath If no path exists between source and target. ValueError If method is not among the supported options. See also all_pairs_shortest_path_length all_pairs_dijkstra_path_length all_pairs_bellman_ford_path_length single_source_shortest_path_length single_source_dijkstra_path_length single_source_bellman_ford_path_length Notes The length of the path is always 1 less than the number of nodes involved\nin the path since the length measures the number of edges followed. For digraphs this returns the shortest directed path length. To find path\nlengths in the reverse direction use G.reverse(copy=False) first to flip\nthe edge orientation. Examples >>> G = nx . path_graph ( 5 ) >>> nx . shortest_path_length ( G , source = 0 , target = 4 ) 4 >>> p = nx . shortest_path_length ( G , source = 0 ) # target not specified >>> p [ 4 ] 4 >>> p = nx . shortest_path_length ( G , target = 4 ) # source not specified >>> p [ 0 ] 4 >>> p = dict ( nx . shortest_path_length ( G )) # source,target not specified >>> p [ 0 ][ 4 ] 4 ---- Additional backends implement this function cugraph GPU-accelerated backend. Negative weights are not yet supported. Additional parameters: dtype dtype or None, optional The data type (np.float32, np.float64, or None) to use for the edge weights in the algorithm. If None, then dtype is determined by the edge values."
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 32.01314976100002,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 1,
+        "all_hit": true,
+        "recall": 1.0,
+        "precision": 1.0,
+        "f1": 1.0
+      },
+      "estimated_input_tokens": 14962,
+      "estimated_output_tokens": 600,
+      "code_generation_time": 1.1504144070004259,
+      "total_time": 33.16356416800045,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_shortest_path_length_ud_w_regulargraph_cy_0",
+          "ground_truth": 54.22531155510633,
+          "extracted_answer": 54.22531155510633,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_shortest_path_length_ud_w_regulargraph_cy_1",
+          "ground_truth": 25.497822180009717,
+          "extracted_answer": 25.497822180009717,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_shortest_path_length_ud_w_regulargraph_cy_2",
+          "ground_truth": 11.970553897316073,
+          "extracted_answer": 11.970553897316073,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_shortest_path_length_ud_w_regulargraph_cy_3",
+          "ground_truth": 37.61732786776902,
+          "extracted_answer": 37.61732786776902,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_shortest_path_length_ud_w_regulargraph_cy_4",
+          "ground_truth": 63.89940371682732,
+          "extracted_answer": 63.89940371682732,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_shortest_path_length_ud_w_regulargraph_acy_1",
+          "ground_truth": 6808.19338437673,
+          "extracted_answer": 6808.19338437673,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_shortest_path_length_ud_w_regulargraph_acy_3",
+          "ground_truth": 6823.221537613293,
+          "extracted_answer": 6823.221537613293,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_shortest_path_length_ud_w_regulargraph_acy_4",
+          "ground_truth": 4386.042146318341,
+          "extracted_answer": 4386.042146318341,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_shortest_path_length_ud_w_powerlawgraph_cy_0",
+          "ground_truth": 12.266883976360946,
+          "extracted_answer": 12.266883976360946,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_shortest_path_length_ud_w_powerlawgraph_cy_1",
+          "ground_truth": 16.276321569708372,
+          "extracted_answer": 16.276321569708372,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_shortest_path_length_ud_w_powerlawgraph_cy_2",
+          "ground_truth": 8.396182556677259,
+          "extracted_answer": 8.396182556677259,
+          "is_correct": true
+        },
+        {
+          "instance_id": 11,
+          "graph_id": "large_shortest_path_length_ud_w_powerlawgraph_cy_3",
+          "ground_truth": 7.2666887687659765,
+          "extracted_answer": 7.2666887687659765,
+          "is_correct": true
+        },
+        {
+          "instance_id": 12,
+          "graph_id": "large_shortest_path_length_ud_w_powerlawgraph_cy_4",
+          "ground_truth": 12.150674334349807,
+          "extracted_answer": 12.150674334349807,
+          "is_correct": true
+        },
+        {
+          "instance_id": 13,
+          "graph_id": "large_shortest_path_length_ud_w_completegraph_cy_0",
+          "ground_truth": 2.675506498327163,
+          "extracted_answer": 2.675506498327163,
+          "is_correct": true
+        },
+        {
+          "instance_id": 14,
+          "graph_id": "large_shortest_path_length_ud_w_completegraph_cy_1",
+          "ground_truth": 2.278281779386296,
+          "extracted_answer": 2.278281779386296,
+          "is_correct": true
+        },
+        {
+          "instance_id": 15,
+          "graph_id": "large_shortest_path_length_ud_w_completegraph_cy_2",
+          "ground_truth": 3.002430062271622,
+          "extracted_answer": 3.002430062271622,
+          "is_correct": true
+        },
+        {
+          "instance_id": 16,
+          "graph_id": "large_shortest_path_length_ud_w_completegraph_cy_3",
+          "ground_truth": 2.505272650180623,
+          "extracted_answer": 2.505272650180623,
+          "is_correct": true
+        },
+        {
+          "instance_id": 17,
+          "graph_id": "large_shortest_path_length_ud_w_completegraph_cy_4",
+          "ground_truth": 3.417635740070922,
+          "extracted_answer": 3.417635740070922,
+          "is_correct": true
+        },
+        {
+          "instance_id": 18,
+          "graph_id": "large_shortest_path_length_ud_w_erdosrenyigraph_cy_0",
+          "ground_truth": 4.018362694179813,
+          "extracted_answer": 4.018362694179813,
+          "is_correct": true
+        },
+        {
+          "instance_id": 19,
+          "graph_id": "large_shortest_path_length_ud_w_erdosrenyigraph_cy_1",
+          "ground_truth": 3.217207537340257,
+          "extracted_answer": 3.217207537340257,
+          "is_correct": true
+        },
+        {
+          "instance_id": 20,
+          "graph_id": "large_shortest_path_length_ud_w_erdosrenyigraph_cy_2",
+          "ground_truth": 3.716448858652029,
+          "extracted_answer": 3.716448858652029,
+          "is_correct": true
+        },
+        {
+          "instance_id": 21,
+          "graph_id": "large_shortest_path_length_ud_w_erdosrenyigraph_cy_3",
+          "ground_truth": 2.6975816335517107,
+          "extracted_answer": 2.6975816335517107,
+          "is_correct": true
+        },
+        {
+          "instance_id": 22,
+          "graph_id": "large_shortest_path_length_ud_w_erdosrenyigraph_cy_4",
+          "ground_truth": 4.02095774841262,
+          "extracted_answer": 4.02095774841262,
+          "is_correct": true
+        },
+        {
+          "instance_id": 23,
+          "graph_id": "large_shortest_path_length_ud_w_sparsegraph_cy_0",
+          "ground_truth": 4.9009363186828745,
+          "extracted_answer": 4.9009363186828745,
+          "is_correct": true
+        },
+        {
+          "instance_id": 24,
+          "graph_id": "large_shortest_path_length_ud_w_sparsegraph_cy_1",
+          "ground_truth": 4.626673943109672,
+          "extracted_answer": 4.626673943109672,
+          "is_correct": true
+        },
+        {
+          "instance_id": 25,
+          "graph_id": "large_shortest_path_length_ud_w_sparsegraph_cy_2",
+          "ground_truth": 7.595666130382025,
+          "extracted_answer": 7.595666130382025,
+          "is_correct": true
+        },
+        {
+          "instance_id": 26,
+          "graph_id": "large_shortest_path_length_ud_w_sparsegraph_cy_3",
+          "ground_truth": 6.326148099901425,
+          "extracted_answer": 6.326148099901425,
+          "is_correct": true
+        },
+        {
+          "instance_id": 27,
+          "graph_id": "large_shortest_path_length_ud_w_sparsegraph_cy_4",
+          "ground_truth": 4.884040969007939,
+          "extracted_answer": 4.884040969007939,
+          "is_correct": true
+        },
+        {
+          "instance_id": 28,
+          "graph_id": "large_shortest_path_length_ud_w_smallworldgraph_cy_0",
+          "ground_truth": 26.6906082174824,
+          "extracted_answer": 26.6906082174824,
+          "is_correct": true
+        },
+        {
+          "instance_id": 29,
+          "graph_id": "large_shortest_path_length_ud_w_smallworldgraph_cy_1",
+          "ground_truth": 33.94714869487434,
+          "extracted_answer": 33.94714869487434,
+          "is_correct": true
+        },
+        {
+          "instance_id": 30,
+          "graph_id": "large_shortest_path_length_ud_w_smallworldgraph_cy_2",
+          "ground_truth": 29.157459757971537,
+          "extracted_answer": 29.157459757971537,
+          "is_correct": true
+        },
+        {
+          "instance_id": 31,
+          "graph_id": "large_shortest_path_length_ud_w_smallworldgraph_cy_3",
+          "ground_truth": 25.174931104060217,
+          "extracted_answer": 25.174931104060217,
+          "is_correct": true
+        },
+        {
+          "instance_id": 32,
+          "graph_id": "large_shortest_path_length_ud_w_smallworldgraph_cy_4",
+          "ground_truth": 34.6580804457669,
+          "extracted_answer": 34.6580804457669,
+          "is_correct": true
+        },
+        {
+          "instance_id": 33,
+          "graph_id": "large_shortest_path_length_ud_w_planargraph_cy_0",
+          "ground_truth": 87.04792077987697,
+          "extracted_answer": 87.04792077987697,
+          "is_correct": true
+        },
+        {
+          "instance_id": 34,
+          "graph_id": "large_shortest_path_length_ud_w_planargraph_cy_1",
+          "ground_truth": 171.382852162598,
+          "extracted_answer": 171.382852162598,
+          "is_correct": true
+        },
+        {
+          "instance_id": 35,
+          "graph_id": "large_shortest_path_length_ud_w_planargraph_cy_2",
+          "ground_truth": 167.05470310373363,
+          "extracted_answer": 167.05470310373363,
+          "is_correct": true
+        },
+        {
+          "instance_id": 36,
+          "graph_id": "large_shortest_path_length_ud_w_planargraph_cy_3",
+          "ground_truth": 188.03486361422856,
+          "extracted_answer": 188.03486361422856,
+          "is_correct": true
+        },
+        {
+          "instance_id": 37,
+          "graph_id": "large_shortest_path_length_ud_w_planargraph_cy_4",
+          "ground_truth": 185.01477758550712,
+          "extracted_answer": 185.01477758550712,
+          "is_correct": true
+        },
+        {
+          "instance_id": 38,
+          "graph_id": "large_shortest_path_length_ud_w_densegraph_cy_0",
+          "ground_truth": 3.605051203187241,
+          "extracted_answer": 3.605051203187241,
+          "is_correct": true
+        },
+        {
+          "instance_id": 39,
+          "graph_id": "large_shortest_path_length_ud_w_densegraph_cy_1",
+          "ground_truth": 2.9159684912606574,
+          "extracted_answer": 2.9159684912606574,
+          "is_correct": true
+        },
+        {
+          "instance_id": 40,
+          "graph_id": "large_shortest_path_length_ud_w_densegraph_cy_2",
+          "ground_truth": 3.0533045695093937,
+          "extracted_answer": 3.0533045695093937,
+          "is_correct": true
+        },
+        {
+          "instance_id": 41,
+          "graph_id": "large_shortest_path_length_ud_w_densegraph_cy_3",
+          "ground_truth": 2.1269123593117234,
+          "extracted_answer": 2.1269123593117234,
+          "is_correct": true
+        },
+        {
+          "instance_id": 42,
+          "graph_id": "large_shortest_path_length_ud_w_densegraph_cy_4",
+          "ground_truth": 3.5517520663037203,
+          "extracted_answer": 3.5517520663037203,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 43,
+        "correct_count": 43,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "clustering",
+      "weighted": false,
+      "directed": false,
+      "question_text": "You are given an undirected, unweighted graph represented by an edge list, where each edge is a pair of nodes (u, v) indicating a bidirectional connection between u and v. Given a node (node), compute its local clustering coefficient: the number of edges that exist between the neighbors of node divided by the total possible number of edges between those neighbors, i.e., m / (k*(k-1)/2), where k is the degree of node and m is the number of edges among its neighbors. If k < 2, return 0.0. You should only return the coefficient value as a float.",
+      "generated_code": "import networkx as nx\n\ndef solve(edge_list, node=1251):\n    try:\n        G = nx.Graph()\n        G.add_edges_from(edge_list)\n        return float(nx.clustering(G, node))\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 27,
+      "retrieved_docs": [
+        "clustering ( G , nodes = None , weight = None ) [source] # Compute the clustering coefficient for nodes. For unweighted graphs, the clustering of a node \\(u\\) is the fraction of possible triangles through that node that exist, \\[c_u = \\frac{2 T(u)}{deg(u)(deg(u)-1)},\\] where \\(T(u)\\) is the number of triangles through node \\(u\\) and \\(deg(u)\\) is the degree of \\(u\\) . For weighted graphs, there are several ways to define clustering [1] .\nthe one used here is defined\nas the geometric average of the subgraph edge weights [2] , \\[c_u = \\frac{1}{deg(u)(deg(u)-1))}\n      \\sum_{vw} (\\hat{w}_{uv} \\hat{w}_{uw} \\hat{w}_{vw})^{1/3}.\\] The edge weights \\(\\hat{w}_{uv}\\) are normalized by the maximum weight\nin the network \\(\\hat{w}_{uv} = w_{uv}/\\max(w)\\) . The value of \\(c_u\\) is assigned to 0 if \\(deg(u) < 2\\) . Additionally, this weighted definition has been generalized to support negative edge weights [3] . For directed graphs, the clustering is similarly defined as the fraction\nof all possible directed triangles or geometric average of the subgraph\nedge weights for unweighted and weighted directed graph respectively [4] . \\[c_u = \\frac{T(u)}{2(deg^{tot}(u)(deg^{tot}(u)-1) - 2deg^{\\leftrightarrow}(u))},\\] where \\(T(u)\\) is the number of directed triangles through node \\(u\\) , \\(deg^{tot}(u)\\) is the sum of in degree and out degree of \\(u\\) and \\(deg^{\\leftrightarrow}(u)\\) is the reciprocal degree of \\(u\\) . Parameters : G graph nodes node, iterable of nodes, or None (default=None) If a singleton node, return the number of triangles for that node.\nIf an iterable, compute the number of triangles for each of those nodes.\nIf None (the default) compute the number of triangles for all nodes in G . weight string or None, optional (default=None) The edge attribute that holds the numerical value used as a weight.\nIf None, then each edge has weight 1. Returns : out float, or dictionary Clustering coefficient at specified nodes Notes Self loops are ignored. References [ 1 ] Generalizations of the clustering coefficient to weighted\ncomplex networks by J. Saramäki, M. Kivelä, J.-P. Onnela,\nK. Kaski, and J. Kertész, Physical Review E, 75 027105 (2007). http://jponnela.com/web_documents/a9.pdf [ 2 ] Intensity and coherence of motifs in weighted complex\nnetworks by J. P. Onnela, J. Saramäki, J. Kertész, and K. Kaski,\nPhysical Review E, 71(6), 065103 (2005). [ 3 ] Generalization of Clustering Coefficients to Signed Correlation Networks\nby G. Costantini and M. Perugini, PloS one, 9(2), e88669 (2014). [ 4 ] Clustering in complex directed networks by G. Fagiolo,\nPhysical Review E, 76(2), 026107 (2007). Examples >>> G = nx . complete_graph ( 5 ) >>> print ( nx . clustering ( G , 0 )) 1.0 >>> print ( nx . clustering ( G )) {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0} ---- Additional backends implement this function cugraph GPU-accelerated backend. Directed graphs and weight parameter are not yet supported. graphblas : OpenMP-enabled sparse linear algebra backend."
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 25.891517408000254,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 1,
+        "all_hit": true,
+        "recall": 1.0,
+        "precision": 1.0,
+        "f1": 1.0
+      },
+      "estimated_input_tokens": 8913,
+      "estimated_output_tokens": 550,
+      "code_generation_time": 0.749799100999553,
+      "total_time": 26.641316508999807,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_clustering_ud_uw_powerlawgraph_cy_0",
+          "ground_truth": 0.0036231884057971015,
+          "extracted_answer": 0.0036231884057971015,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_clustering_ud_uw_powerlawgraph_cy_2",
+          "ground_truth": 0.027777777777777776,
+          "extracted_answer": 0.027777777777777776,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_clustering_ud_uw_completegraph_cy_0",
+          "ground_truth": 1.0,
+          "extracted_answer": 1.0,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_clustering_ud_uw_completegraph_cy_1",
+          "ground_truth": 1.0,
+          "extracted_answer": 1.0,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_clustering_ud_uw_completegraph_cy_2",
+          "ground_truth": 1.0,
+          "extracted_answer": 1.0,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_clustering_ud_uw_completegraph_cy_3",
+          "ground_truth": 1.0,
+          "extracted_answer": 1.0,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_clustering_ud_uw_completegraph_cy_4",
+          "ground_truth": 1.0,
+          "extracted_answer": 1.0,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_clustering_ud_uw_erdosrenyigraph_cy_0",
+          "ground_truth": 0.11842845885399077,
+          "extracted_answer": 0.11842845885399077,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_clustering_ud_uw_erdosrenyigraph_cy_1",
+          "ground_truth": 0.1536822603056971,
+          "extracted_answer": 0.1536822603056971,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_clustering_ud_uw_erdosrenyigraph_cy_2",
+          "ground_truth": 0.1597490874915306,
+          "extracted_answer": 0.1597490874915306,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_clustering_ud_uw_erdosrenyigraph_cy_3",
+          "ground_truth": 0.05347985347985348,
+          "extracted_answer": 0.05347985347985348,
+          "is_correct": true
+        },
+        {
+          "instance_id": 11,
+          "graph_id": "large_clustering_ud_uw_erdosrenyigraph_cy_4",
+          "ground_truth": 0.18708408687865433,
+          "extracted_answer": 0.18708408687865433,
+          "is_correct": true
+        },
+        {
+          "instance_id": 12,
+          "graph_id": "large_clustering_ud_uw_sparsegraph_cy_0",
+          "ground_truth": 0.05714285714285714,
+          "extracted_answer": 0.05714285714285714,
+          "is_correct": true
+        },
+        {
+          "instance_id": 13,
+          "graph_id": "large_clustering_ud_uw_sparsegraph_cy_1",
+          "ground_truth": 0.03698435277382646,
+          "extracted_answer": 0.03698435277382646,
+          "is_correct": true
+        },
+        {
+          "instance_id": 14,
+          "graph_id": "large_clustering_ud_uw_sparsegraph_cy_2",
+          "ground_truth": 0.04329004329004329,
+          "extracted_answer": 0.04329004329004329,
+          "is_correct": true
+        },
+        {
+          "instance_id": 15,
+          "graph_id": "large_clustering_ud_uw_sparsegraph_cy_3",
+          "ground_truth": 0.023333333333333334,
+          "extracted_answer": 0.023333333333333334,
+          "is_correct": true
+        },
+        {
+          "instance_id": 16,
+          "graph_id": "large_clustering_ud_uw_sparsegraph_cy_4",
+          "ground_truth": 0.045454545454545456,
+          "extracted_answer": 0.045454545454545456,
+          "is_correct": true
+        },
+        {
+          "instance_id": 17,
+          "graph_id": "large_clustering_ud_uw_smallworldgraph_cy_0",
+          "ground_truth": 0.6,
+          "extracted_answer": 0.6,
+          "is_correct": true
+        },
+        {
+          "instance_id": 18,
+          "graph_id": "large_clustering_ud_uw_smallworldgraph_cy_1",
+          "ground_truth": 0.6,
+          "extracted_answer": 0.6,
+          "is_correct": true
+        },
+        {
+          "instance_id": 19,
+          "graph_id": "large_clustering_ud_uw_smallworldgraph_cy_2",
+          "ground_truth": 0.6,
+          "extracted_answer": 0.6,
+          "is_correct": true
+        },
+        {
+          "instance_id": 20,
+          "graph_id": "large_clustering_ud_uw_smallworldgraph_cy_3",
+          "ground_truth": 0.2857142857142857,
+          "extracted_answer": 0.2857142857142857,
+          "is_correct": true
+        },
+        {
+          "instance_id": 21,
+          "graph_id": "large_clustering_ud_uw_smallworldgraph_cy_4",
+          "ground_truth": 0.2,
+          "extracted_answer": 0.2,
+          "is_correct": true
+        },
+        {
+          "instance_id": 22,
+          "graph_id": "large_clustering_ud_uw_densegraph_cy_0",
+          "ground_truth": 0.6971964224286206,
+          "extracted_answer": 0.6971964224286206,
+          "is_correct": true
+        },
+        {
+          "instance_id": 23,
+          "graph_id": "large_clustering_ud_uw_densegraph_cy_1",
+          "ground_truth": 0.6978759297599877,
+          "extracted_answer": 0.6978759297599877,
+          "is_correct": true
+        },
+        {
+          "instance_id": 24,
+          "graph_id": "large_clustering_ud_uw_densegraph_cy_2",
+          "ground_truth": 0.7058726220016542,
+          "extracted_answer": 0.7058726220016542,
+          "is_correct": true
+        },
+        {
+          "instance_id": 25,
+          "graph_id": "large_clustering_ud_uw_densegraph_cy_3",
+          "ground_truth": 0.7096263162799367,
+          "extracted_answer": 0.7096263162799367,
+          "is_correct": true
+        },
+        {
+          "instance_id": 26,
+          "graph_id": "large_clustering_ud_uw_densegraph_cy_4",
+          "ground_truth": 0.6991174848317705,
+          "extracted_answer": 0.6991174848317705,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 27,
+        "correct_count": 27,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "connected_components",
+      "weighted": false,
+      "directed": false,
+      "question_text": "You are given an undirected, unweighted graph represented by an edge list, where each edge is a pair of nodes (u, v) indicating a bidirectional connection between u and v. Compute the number of connected components in the graph. A connected component is a maximal set of nodes such that every pair of nodes is connected by a path. Return the result as an integer.",
+      "generated_code": "import networkx as nx\n\ndef count_connected_components(edge_list):\n    try:\n        G = nx.Graph()\n        if edge_list is not None:\n            G.add_edges_from(edge_list)\n        return nx.number_connected_components(G)\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 45,
+      "retrieved_docs": [
+        "Returns the number of connected components.\n\nParameters:\n\nGNetworkX graphAn undirected graph.\n\n\n\nReturns:\n\nnintegerNumber of connected components\n\n\n\nRaises:\n\nNetworkXNotImplementedIf G is directed.\n\n\n\n\n\nSee also\n\nconnected_components\nnumber_weakly_connected_components\nnumber_strongly_connected_components\n\n\nNotes\nFor undirected graphs only.\nExamples\n>>> G = nx.Graph([(0, 1), (1, 2), (5, 6), (3, 4)])\n>>> nx.number_connected_components(G)\n3\n----\n\n\n\nAdditional backends implement this function\ncugraph : GPU-accelerated backend.\n\n"
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 40.51716582999961,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 0,
+        "all_hit": false,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      },
+      "estimated_input_tokens": 22529,
+      "estimated_output_tokens": 1000,
+      "code_generation_time": 0.7904546619993198,
+      "total_time": 41.30762049199893,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_cy_0",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_cy_1",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_cy_2",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_cy_3",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_cy_4",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_acy_0",
+          "ground_truth": 6,
+          "extracted_answer": 6,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_acy_1",
+          "ground_truth": 6,
+          "extracted_answer": 6,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_acy_2",
+          "ground_truth": 5,
+          "extracted_answer": 5,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_acy_3",
+          "ground_truth": 5,
+          "extracted_answer": 5,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_connected_components_ud_uw_regulargraph_acy_4",
+          "ground_truth": 7,
+          "extracted_answer": 7,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_0",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 11,
+          "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_1",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 12,
+          "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_2",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 13,
+          "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_3",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 14,
+          "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_4",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 15,
+          "graph_id": "large_connected_components_ud_uw_completegraph_cy_0",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 16,
+          "graph_id": "large_connected_components_ud_uw_completegraph_cy_1",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 17,
+          "graph_id": "large_connected_components_ud_uw_completegraph_cy_2",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 18,
+          "graph_id": "large_connected_components_ud_uw_completegraph_cy_3",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 19,
+          "graph_id": "large_connected_components_ud_uw_completegraph_cy_4",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 20,
+          "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_0",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 21,
+          "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_1",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 22,
+          "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_2",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 23,
+          "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_3",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 24,
+          "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_4",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 25,
+          "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_0",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 26,
+          "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_1",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 27,
+          "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_2",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 28,
+          "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_3",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 29,
+          "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_4",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 30,
+          "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_0",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 31,
+          "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_1",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 32,
+          "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_2",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 33,
+          "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_3",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 34,
+          "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_4",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 35,
+          "graph_id": "large_connected_components_ud_uw_planargraph_cy_0",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 36,
+          "graph_id": "large_connected_components_ud_uw_planargraph_cy_1",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 37,
+          "graph_id": "large_connected_components_ud_uw_planargraph_cy_2",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 38,
+          "graph_id": "large_connected_components_ud_uw_planargraph_cy_3",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 39,
+          "graph_id": "large_connected_components_ud_uw_planargraph_cy_4",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 40,
+          "graph_id": "large_connected_components_ud_uw_densegraph_cy_0",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 41,
+          "graph_id": "large_connected_components_ud_uw_densegraph_cy_1",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 42,
+          "graph_id": "large_connected_components_ud_uw_densegraph_cy_2",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 43,
+          "graph_id": "large_connected_components_ud_uw_densegraph_cy_3",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        },
+        {
+          "instance_id": 44,
+          "graph_id": "large_connected_components_ud_uw_densegraph_cy_4",
+          "ground_truth": 1,
+          "extracted_answer": 1,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 45,
+        "correct_count": 45,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    },
+    {
+      "task_name": "is_bipartite",
+      "weighted": false,
+      "directed": false,
+      "question_text": "You are given an undirected, unweighted graph represented by an edge list, where each edge is a pair of nodes (u, v) indicating a bidirectional connection between u and v. Determine whether the graph is bipartite, meaning its nodes can be partitioned into two disjoint sets such that no edge connects two nodes within the same set. Return a boolean value.",
+      "generated_code": "import networkx as nx\n\ndef is_bipartite(edge_list):\n    try:\n        G = nx.Graph()\n        G.add_edges_from(edge_list)\n        return nx.is_bipartite(G)\n    except Exception:\n        return None",
+      "top_k": 4,
+      "task_instance_percentage": 100,
+      "sampling_seed": 42,
+      "sampled_instance_count": 45,
+      "retrieved_docs": [
+        "Error in retrieval"
+      ],
+      "retrieved_docs_count": 1,
+      "retrieval_time": 7.030950110000049,
+      "retrieval_evaluation": {
+        "required": 1,
+        "predicted": 1,
+        "hit": 0,
+        "all_hit": false,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      },
+      "estimated_input_tokens": 5767,
+      "estimated_output_tokens": 400,
+      "code_generation_time": 0.6893614479995449,
+      "total_time": 7.720311557999594,
+      "predictions": [
+        {
+          "instance_id": 0,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 1,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 2,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 3,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 4,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 5,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_acy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 6,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_acy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 7,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_acy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 8,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_acy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 9,
+          "graph_id": "large_is_bipartite_ud_uw_regulargraph_acy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 10,
+          "graph_id": "large_is_bipartite_ud_uw_powerlawgraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 11,
+          "graph_id": "large_is_bipartite_ud_uw_powerlawgraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 12,
+          "graph_id": "large_is_bipartite_ud_uw_powerlawgraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 13,
+          "graph_id": "large_is_bipartite_ud_uw_powerlawgraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 14,
+          "graph_id": "large_is_bipartite_ud_uw_powerlawgraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 15,
+          "graph_id": "large_is_bipartite_ud_uw_completegraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 16,
+          "graph_id": "large_is_bipartite_ud_uw_completegraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 17,
+          "graph_id": "large_is_bipartite_ud_uw_completegraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 18,
+          "graph_id": "large_is_bipartite_ud_uw_completegraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 19,
+          "graph_id": "large_is_bipartite_ud_uw_completegraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 20,
+          "graph_id": "large_is_bipartite_ud_uw_erdosrenyigraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 21,
+          "graph_id": "large_is_bipartite_ud_uw_erdosrenyigraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 22,
+          "graph_id": "large_is_bipartite_ud_uw_erdosrenyigraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 23,
+          "graph_id": "large_is_bipartite_ud_uw_erdosrenyigraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 24,
+          "graph_id": "large_is_bipartite_ud_uw_erdosrenyigraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 25,
+          "graph_id": "large_is_bipartite_ud_uw_sparsegraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 26,
+          "graph_id": "large_is_bipartite_ud_uw_sparsegraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 27,
+          "graph_id": "large_is_bipartite_ud_uw_sparsegraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 28,
+          "graph_id": "large_is_bipartite_ud_uw_sparsegraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 29,
+          "graph_id": "large_is_bipartite_ud_uw_sparsegraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 30,
+          "graph_id": "large_is_bipartite_ud_uw_smallworldgraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 31,
+          "graph_id": "large_is_bipartite_ud_uw_smallworldgraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 32,
+          "graph_id": "large_is_bipartite_ud_uw_smallworldgraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 33,
+          "graph_id": "large_is_bipartite_ud_uw_smallworldgraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 34,
+          "graph_id": "large_is_bipartite_ud_uw_smallworldgraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 35,
+          "graph_id": "large_is_bipartite_ud_uw_planargraph_cy_0",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 36,
+          "graph_id": "large_is_bipartite_ud_uw_planargraph_cy_1",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 37,
+          "graph_id": "large_is_bipartite_ud_uw_planargraph_cy_2",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 38,
+          "graph_id": "large_is_bipartite_ud_uw_planargraph_cy_3",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 39,
+          "graph_id": "large_is_bipartite_ud_uw_planargraph_cy_4",
+          "ground_truth": true,
+          "extracted_answer": true,
+          "is_correct": true
+        },
+        {
+          "instance_id": 40,
+          "graph_id": "large_is_bipartite_ud_uw_densegraph_cy_0",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 41,
+          "graph_id": "large_is_bipartite_ud_uw_densegraph_cy_1",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 42,
+          "graph_id": "large_is_bipartite_ud_uw_densegraph_cy_2",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 43,
+          "graph_id": "large_is_bipartite_ud_uw_densegraph_cy_3",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        },
+        {
+          "instance_id": 44,
+          "graph_id": "large_is_bipartite_ud_uw_densegraph_cy_4",
+          "ground_truth": false,
+          "extracted_answer": false,
+          "is_correct": true
+        }
+      ],
+      "statistics": {
+        "total_instances": 45,
+        "correct_count": 45,
+        "correct_rate": 1.0,
+        "error_count": 0
+      }
+    }
+  ],
+  "model": "deepseek-chat",
+  "dataset": "large",
+  "top_k": 4,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42
+}

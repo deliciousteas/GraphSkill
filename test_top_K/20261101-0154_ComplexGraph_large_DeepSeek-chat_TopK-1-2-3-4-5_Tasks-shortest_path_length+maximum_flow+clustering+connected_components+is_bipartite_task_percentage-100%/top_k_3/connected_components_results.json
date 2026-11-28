@@ -1,0 +1,352 @@
+{
+  "task_name": "connected_components",
+  "weighted": false,
+  "directed": false,
+  "question_text": "You are given an undirected, unweighted graph represented by an edge list, where each edge is a pair of nodes (u, v) indicating a bidirectional connection between u and v. Compute the number of connected components in the graph. A connected component is a maximal set of nodes such that every pair of nodes is connected by a path. Return the result as an integer.",
+  "generated_code": "import networkx as nx\n\ndef count_connected_components(edge_list):\n    try:\n        G = nx.Graph()\n        G.add_edges_from(edge_list)\n        return nx.number_connected_components(G)\n    except Exception:\n        return None",
+  "top_k": 3,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42,
+  "sampled_instance_count": 45,
+  "retrieved_docs": [
+    "Error in retrieval"
+  ],
+  "retrieved_docs_count": 1,
+  "retrieval_time": 6.824659429001258,
+  "retrieval_evaluation": {
+    "required": 1,
+    "predicted": 1,
+    "hit": 0,
+    "all_hit": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+  },
+  "estimated_input_tokens": 5177,
+  "estimated_output_tokens": 450,
+  "code_generation_time": 0.9359589499999856,
+  "total_time": 7.760618379001244,
+  "predictions": [
+    {
+      "instance_id": 0,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 1,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 2,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 3,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 4,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 5,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_acy_0",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 6,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_acy_1",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 7,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_acy_2",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 8,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_acy_3",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 9,
+      "graph_id": "large_connected_components_ud_uw_regulargraph_acy_4",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 10,
+      "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 11,
+      "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 12,
+      "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 13,
+      "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 14,
+      "graph_id": "large_connected_components_ud_uw_powerlawgraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 15,
+      "graph_id": "large_connected_components_ud_uw_completegraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 16,
+      "graph_id": "large_connected_components_ud_uw_completegraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 17,
+      "graph_id": "large_connected_components_ud_uw_completegraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 18,
+      "graph_id": "large_connected_components_ud_uw_completegraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 19,
+      "graph_id": "large_connected_components_ud_uw_completegraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 20,
+      "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 21,
+      "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 22,
+      "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 23,
+      "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 24,
+      "graph_id": "large_connected_components_ud_uw_erdosrenyigraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 25,
+      "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 26,
+      "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 27,
+      "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 28,
+      "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 29,
+      "graph_id": "large_connected_components_ud_uw_sparsegraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 30,
+      "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 31,
+      "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 32,
+      "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 33,
+      "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 34,
+      "graph_id": "large_connected_components_ud_uw_smallworldgraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 35,
+      "graph_id": "large_connected_components_ud_uw_planargraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 36,
+      "graph_id": "large_connected_components_ud_uw_planargraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 37,
+      "graph_id": "large_connected_components_ud_uw_planargraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 38,
+      "graph_id": "large_connected_components_ud_uw_planargraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 39,
+      "graph_id": "large_connected_components_ud_uw_planargraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 40,
+      "graph_id": "large_connected_components_ud_uw_densegraph_cy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 41,
+      "graph_id": "large_connected_components_ud_uw_densegraph_cy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 42,
+      "graph_id": "large_connected_components_ud_uw_densegraph_cy_2",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 43,
+      "graph_id": "large_connected_components_ud_uw_densegraph_cy_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 44,
+      "graph_id": "large_connected_components_ud_uw_densegraph_cy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    }
+  ],
+  "statistics": {
+    "total_instances": 45,
+    "correct_count": 45,
+    "correct_rate": 1.0,
+    "error_count": 0
+  }
+}

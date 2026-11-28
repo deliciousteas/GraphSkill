@@ -1,0 +1,4167 @@
+{
+  "task_name": "shortest_path_length",
+  "weighted": true,
+  "directed": false,
+  "question_text": "You are given an undirected, weighted graph represented by an edge list, where each edge is a triplet (u, v, w) indicating a bidirectional connection between u and v with weight w. Given two nodes, source and target, find a shortest path between source and target. Shortest path computation determines the smallest possible sum of edge weights along any path connecting two nodes in a weighted graph. Return only the path length as a float.",
+  "generated_code": "import networkx as nx\n\ndef shortest_path_length_from_edges(edge_list, source, target):\n    try:\n        G = nx.Graph()\n        for edge in edge_list:\n            if len(edge) == 3:\n                u, v, w = edge\n                G.add_edge(u, v, weight=w)\n            else:\n                u, v = edge\n                G.add_edge(u, v)\n        \n        length = nx.shortest_path_length(G, source=source, target=target, weight='weight')\n        return float(length)\n    except Exception:\n        return None",
+  "top_k": 2,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42,
+  "sampled_instance_count": 590,
+  "retrieved_docs": [
+    "shortest_path_length ( G , source = None , target = None , weight = None , method = 'dijkstra' ) [source] # Compute shortest path lengths in the graph. Parameters : G NetworkX graph source node, optional Starting node for path.\nIf not specified, compute shortest path lengths using all nodes as\nsource nodes. target node, optional Ending node for path.\nIf not specified, compute shortest path lengths using all nodes as\ntarget nodes. weight None, string or function, optional (default = None) If None, every edge has weight/distance/cost 1.\nIf a string, use this edge attribute as the edge weight.\nAny edge attribute not present defaults to 1.\nIf this is a function, the weight of an edge is the value\nreturned by the function. The function must accept exactly\nthree positional arguments: the two endpoints of an edge and\nthe dictionary of edge attributes for that edge.\nThe function must return a number. method string, optional (default = ‘dijkstra’) The algorithm to use to compute the path length.\nSupported options: ‘dijkstra’, ‘bellman-ford’.\nOther inputs produce a ValueError.\nIf weight is None, unweighted graph methods are used, and this\nsuggestion is ignored. Returns : length: number or iterator If the source and target are both specified, return the length of\nthe shortest path from the source to the target. If only the source is specified, return a dict keyed by target\nto the shortest path length from the source to that target. If only the target is specified, return a dict keyed by source\nto the shortest path length from that source to the target. If neither the source nor target are specified, return an iterator\nover (source, dictionary) where dictionary is keyed by target to\nshortest path length from source to that target. Raises : NodeNotFound If source is not in G . NetworkXNoPath If no path exists between source and target. ValueError If method is not among the supported options. See also all_pairs_shortest_path_length all_pairs_dijkstra_path_length all_pairs_bellman_ford_path_length single_source_shortest_path_length single_source_dijkstra_path_length single_source_bellman_ford_path_length Notes The length of the path is always 1 less than the number of nodes involved\nin the path since the length measures the number of edges followed. For digraphs this returns the shortest directed path length. To find path\nlengths in the reverse direction use G.reverse(copy=False) first to flip\nthe edge orientation. Examples >>> G = nx . path_graph ( 5 ) >>> nx . shortest_path_length ( G , source = 0 , target = 4 ) 4 >>> p = nx . shortest_path_length ( G , source = 0 ) # target not specified >>> p [ 4 ] 4 >>> p = nx . shortest_path_length ( G , target = 4 ) # source not specified >>> p [ 0 ] 4 >>> p = dict ( nx . shortest_path_length ( G )) # source,target not specified >>> p [ 0 ][ 4 ] 4 ---- Additional backends implement this function cugraph GPU-accelerated backend. Negative weights are not yet supported. Additional parameters: dtype dtype or None, optional The data type (np.float32, np.float64, or None) to use for the edge weights in the algorithm. If None, then dtype is determined by the edge values."
+  ],
+  "retrieved_docs_count": 1,
+  "retrieval_time": 11.005800719000035,
+  "retrieval_evaluation": {
+    "required": 1,
+    "predicted": 1,
+    "hit": 1,
+    "all_hit": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0
+  },
+  "estimated_input_tokens": 5905,
+  "estimated_output_tokens": 450,
+  "code_generation_time": 0.8212562469998375,
+  "total_time": 11.827056965999873,
+  "predictions": [
+    {
+      "instance_id": 0,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_0",
+      "ground_truth": 20.819766822302004,
+      "extracted_answer": 20.819766822302004,
+      "is_correct": true
+    },
+    {
+      "instance_id": 1,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_1",
+      "ground_truth": 9.34503154160991,
+      "extracted_answer": 9.34503154160991,
+      "is_correct": true
+    },
+    {
+      "instance_id": 2,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_2",
+      "ground_truth": 18.682671222519193,
+      "extracted_answer": 18.682671222519193,
+      "is_correct": true
+    },
+    {
+      "instance_id": 3,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_3",
+      "ground_truth": 21.134238220635737,
+      "extracted_answer": 21.134238220635737,
+      "is_correct": true
+    },
+    {
+      "instance_id": 4,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_4",
+      "ground_truth": 18.450528919013166,
+      "extracted_answer": 18.450528919013166,
+      "is_correct": true
+    },
+    {
+      "instance_id": 5,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_5",
+      "ground_truth": 270.6618612240441,
+      "extracted_answer": 270.6618612240441,
+      "is_correct": true
+    },
+    {
+      "instance_id": 6,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_6",
+      "ground_truth": 21.00016820767589,
+      "extracted_answer": 21.00016820767589,
+      "is_correct": true
+    },
+    {
+      "instance_id": 7,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_7",
+      "ground_truth": 19.753625603238152,
+      "extracted_answer": 19.753625603238152,
+      "is_correct": true
+    },
+    {
+      "instance_id": 8,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_8",
+      "ground_truth": 16.50262759673782,
+      "extracted_answer": 16.50262759673782,
+      "is_correct": true
+    },
+    {
+      "instance_id": 9,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_9",
+      "ground_truth": 31.789519747019025,
+      "extracted_answer": 31.789519747019025,
+      "is_correct": true
+    },
+    {
+      "instance_id": 10,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_10",
+      "ground_truth": 12.898382040980284,
+      "extracted_answer": 12.898382040980284,
+      "is_correct": true
+    },
+    {
+      "instance_id": 11,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_11",
+      "ground_truth": 10.028302850046432,
+      "extracted_answer": 10.028302850046432,
+      "is_correct": true
+    },
+    {
+      "instance_id": 12,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_12",
+      "ground_truth": 31.660808205579926,
+      "extracted_answer": 31.660808205579926,
+      "is_correct": true
+    },
+    {
+      "instance_id": 13,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_13",
+      "ground_truth": 13.838673132522334,
+      "extracted_answer": 13.838673132522334,
+      "is_correct": true
+    },
+    {
+      "instance_id": 14,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_14",
+      "ground_truth": 14.13692724179423,
+      "extracted_answer": 14.13692724179423,
+      "is_correct": true
+    },
+    {
+      "instance_id": 15,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_15",
+      "ground_truth": 12.02790054871965,
+      "extracted_answer": 12.02790054871965,
+      "is_correct": true
+    },
+    {
+      "instance_id": 16,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_16",
+      "ground_truth": 7.2126719801854495,
+      "extracted_answer": 7.2126719801854495,
+      "is_correct": true
+    },
+    {
+      "instance_id": 17,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_17",
+      "ground_truth": 18.988446430396117,
+      "extracted_answer": 18.988446430396117,
+      "is_correct": true
+    },
+    {
+      "instance_id": 18,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_18",
+      "ground_truth": 25.029779345815847,
+      "extracted_answer": 25.029779345815847,
+      "is_correct": true
+    },
+    {
+      "instance_id": 19,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_19",
+      "ground_truth": 24.078681075277927,
+      "extracted_answer": 24.078681075277927,
+      "is_correct": true
+    },
+    {
+      "instance_id": 20,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_20",
+      "ground_truth": 22.625824007452387,
+      "extracted_answer": 22.625824007452387,
+      "is_correct": true
+    },
+    {
+      "instance_id": 21,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_21",
+      "ground_truth": 4.658184346903863,
+      "extracted_answer": 4.658184346903863,
+      "is_correct": true
+    },
+    {
+      "instance_id": 22,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_22",
+      "ground_truth": 16.066076558207218,
+      "extracted_answer": 16.066076558207218,
+      "is_correct": true
+    },
+    {
+      "instance_id": 23,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_23",
+      "ground_truth": 25.90546660951366,
+      "extracted_answer": 25.90546660951366,
+      "is_correct": true
+    },
+    {
+      "instance_id": 24,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_24",
+      "ground_truth": 21.45005967770093,
+      "extracted_answer": 21.45005967770093,
+      "is_correct": true
+    },
+    {
+      "instance_id": 25,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_25",
+      "ground_truth": 13.582686806581025,
+      "extracted_answer": 13.582686806581025,
+      "is_correct": true
+    },
+    {
+      "instance_id": 26,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_26",
+      "ground_truth": 12.075911946739527,
+      "extracted_answer": 12.075911946739527,
+      "is_correct": true
+    },
+    {
+      "instance_id": 27,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_27",
+      "ground_truth": 12.585609395271002,
+      "extracted_answer": 12.585609395271002,
+      "is_correct": true
+    },
+    {
+      "instance_id": 28,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_28",
+      "ground_truth": 17.209096010850075,
+      "extracted_answer": 17.209096010850075,
+      "is_correct": true
+    },
+    {
+      "instance_id": 29,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_29",
+      "ground_truth": 14.340525745373785,
+      "extracted_answer": 14.340525745373785,
+      "is_correct": true
+    },
+    {
+      "instance_id": 30,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_30",
+      "ground_truth": 8.873391473157348,
+      "extracted_answer": 8.873391473157348,
+      "is_correct": true
+    },
+    {
+      "instance_id": 31,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_31",
+      "ground_truth": 14.956687499185648,
+      "extracted_answer": 14.956687499185648,
+      "is_correct": true
+    },
+    {
+      "instance_id": 32,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_32",
+      "ground_truth": 21.627286514846183,
+      "extracted_answer": 21.627286514846183,
+      "is_correct": true
+    },
+    {
+      "instance_id": 33,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_33",
+      "ground_truth": 10.397119542184623,
+      "extracted_answer": 10.397119542184623,
+      "is_correct": true
+    },
+    {
+      "instance_id": 34,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_34",
+      "ground_truth": 6.106867496604496,
+      "extracted_answer": 6.106867496604496,
+      "is_correct": true
+    },
+    {
+      "instance_id": 35,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_35",
+      "ground_truth": 20.223368518341825,
+      "extracted_answer": 20.223368518341825,
+      "is_correct": true
+    },
+    {
+      "instance_id": 36,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_36",
+      "ground_truth": 28.659281374908797,
+      "extracted_answer": 28.659281374908797,
+      "is_correct": true
+    },
+    {
+      "instance_id": 37,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_37",
+      "ground_truth": 16.530023067517554,
+      "extracted_answer": 16.530023067517554,
+      "is_correct": true
+    },
+    {
+      "instance_id": 38,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_38",
+      "ground_truth": 2.403311526169007,
+      "extracted_answer": 2.403311526169007,
+      "is_correct": true
+    },
+    {
+      "instance_id": 39,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_39",
+      "ground_truth": 13.18135704038426,
+      "extracted_answer": 13.18135704038426,
+      "is_correct": true
+    },
+    {
+      "instance_id": 40,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_40",
+      "ground_truth": 12.518654612093929,
+      "extracted_answer": 12.518654612093929,
+      "is_correct": true
+    },
+    {
+      "instance_id": 41,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_41",
+      "ground_truth": 17.599342855487176,
+      "extracted_answer": 17.599342855487176,
+      "is_correct": true
+    },
+    {
+      "instance_id": 42,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_42",
+      "ground_truth": 13.263397529616313,
+      "extracted_answer": 13.263397529616313,
+      "is_correct": true
+    },
+    {
+      "instance_id": 43,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_43",
+      "ground_truth": 20.44610330251366,
+      "extracted_answer": 20.44610330251366,
+      "is_correct": true
+    },
+    {
+      "instance_id": 44,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_44",
+      "ground_truth": 8.220779241556261,
+      "extracted_answer": 8.220779241556261,
+      "is_correct": true
+    },
+    {
+      "instance_id": 45,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_45",
+      "ground_truth": 3.183041419875817,
+      "extracted_answer": 3.183041419875817,
+      "is_correct": true
+    },
+    {
+      "instance_id": 46,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_46",
+      "ground_truth": 3.0796185759292585,
+      "extracted_answer": 3.0796185759292585,
+      "is_correct": true
+    },
+    {
+      "instance_id": 47,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_47",
+      "ground_truth": 16.288702077530814,
+      "extracted_answer": 16.288702077530814,
+      "is_correct": true
+    },
+    {
+      "instance_id": 48,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_48",
+      "ground_truth": 19.677802560480522,
+      "extracted_answer": 19.677802560480522,
+      "is_correct": true
+    },
+    {
+      "instance_id": 49,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_cy_49",
+      "ground_truth": 6.265860282309398,
+      "extracted_answer": 6.265860282309398,
+      "is_correct": true
+    },
+    {
+      "instance_id": 50,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_0",
+      "ground_truth": 84.50581048292493,
+      "extracted_answer": 84.50581048292493,
+      "is_correct": true
+    },
+    {
+      "instance_id": 51,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_1",
+      "ground_truth": 162.26953480167515,
+      "extracted_answer": 162.26953480167515,
+      "is_correct": true
+    },
+    {
+      "instance_id": 52,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_4",
+      "ground_truth": 66.2452166989395,
+      "extracted_answer": 66.2452166989395,
+      "is_correct": true
+    },
+    {
+      "instance_id": 53,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_5",
+      "ground_truth": 463.63756166218155,
+      "extracted_answer": 463.63756166218155,
+      "is_correct": true
+    },
+    {
+      "instance_id": 54,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_9",
+      "ground_truth": 27.474573704983623,
+      "extracted_answer": 27.474573704983623,
+      "is_correct": true
+    },
+    {
+      "instance_id": 55,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_10",
+      "ground_truth": 26.721882666605005,
+      "extracted_answer": 26.721882666605005,
+      "is_correct": true
+    },
+    {
+      "instance_id": 56,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_11",
+      "ground_truth": 113.0865579625421,
+      "extracted_answer": 113.0865579625421,
+      "is_correct": true
+    },
+    {
+      "instance_id": 57,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_12",
+      "ground_truth": 58.42124497686319,
+      "extracted_answer": 58.42124497686319,
+      "is_correct": true
+    },
+    {
+      "instance_id": 58,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_13",
+      "ground_truth": 52.44879425034051,
+      "extracted_answer": 52.44879425034051,
+      "is_correct": true
+    },
+    {
+      "instance_id": 59,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_15",
+      "ground_truth": 216.08360602429138,
+      "extracted_answer": 216.08360602429138,
+      "is_correct": true
+    },
+    {
+      "instance_id": 60,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_16",
+      "ground_truth": 242.6476974711064,
+      "extracted_answer": 242.6476974711064,
+      "is_correct": true
+    },
+    {
+      "instance_id": 61,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_20",
+      "ground_truth": 9.52912343009488,
+      "extracted_answer": 9.52912343009488,
+      "is_correct": true
+    },
+    {
+      "instance_id": 62,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_23",
+      "ground_truth": 18.43676176992937,
+      "extracted_answer": 18.43676176992937,
+      "is_correct": true
+    },
+    {
+      "instance_id": 63,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_25",
+      "ground_truth": 85.74027743461048,
+      "extracted_answer": 85.74027743461048,
+      "is_correct": true
+    },
+    {
+      "instance_id": 64,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_29",
+      "ground_truth": 16.627499903391318,
+      "extracted_answer": 16.627499903391318,
+      "is_correct": true
+    },
+    {
+      "instance_id": 65,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_31",
+      "ground_truth": 18.091921196178447,
+      "extracted_answer": 18.091921196178447,
+      "is_correct": true
+    },
+    {
+      "instance_id": 66,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_32",
+      "ground_truth": 218.62072798468768,
+      "extracted_answer": 218.62072798468768,
+      "is_correct": true
+    },
+    {
+      "instance_id": 67,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_33",
+      "ground_truth": 81.44975187043318,
+      "extracted_answer": 81.44975187043318,
+      "is_correct": true
+    },
+    {
+      "instance_id": 68,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_35",
+      "ground_truth": 93.50028445896442,
+      "extracted_answer": 93.50028445896442,
+      "is_correct": true
+    },
+    {
+      "instance_id": 69,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_36",
+      "ground_truth": 17.5683522123648,
+      "extracted_answer": 17.5683522123648,
+      "is_correct": true
+    },
+    {
+      "instance_id": 70,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_38",
+      "ground_truth": 35.70039250147049,
+      "extracted_answer": 35.70039250147049,
+      "is_correct": true
+    },
+    {
+      "instance_id": 71,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_44",
+      "ground_truth": 82.07191744987534,
+      "extracted_answer": 82.07191744987534,
+      "is_correct": true
+    },
+    {
+      "instance_id": 72,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_45",
+      "ground_truth": 164.15779220668082,
+      "extracted_answer": 164.15779220668082,
+      "is_correct": true
+    },
+    {
+      "instance_id": 73,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_46",
+      "ground_truth": 322.5135908249251,
+      "extracted_answer": 322.5135908249251,
+      "is_correct": true
+    },
+    {
+      "instance_id": 74,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_47",
+      "ground_truth": 18.62520744886594,
+      "extracted_answer": 18.62520744886594,
+      "is_correct": true
+    },
+    {
+      "instance_id": 75,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_48",
+      "ground_truth": 106.35126352523291,
+      "extracted_answer": 106.35126352523291,
+      "is_correct": true
+    },
+    {
+      "instance_id": 76,
+      "graph_id": "small_shortest_path_length_ud_w_regulargraph_acy_49",
+      "ground_truth": 42.73021114699066,
+      "extracted_answer": 42.73021114699066,
+      "is_correct": true
+    },
+    {
+      "instance_id": 77,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_0",
+      "ground_truth": 34.501452440899726,
+      "extracted_answer": 34.501452440899726,
+      "is_correct": true
+    },
+    {
+      "instance_id": 78,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_1",
+      "ground_truth": 15.03795623798782,
+      "extracted_answer": 15.03795623798782,
+      "is_correct": true
+    },
+    {
+      "instance_id": 79,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_2",
+      "ground_truth": 44.00006175062563,
+      "extracted_answer": 44.00006175062563,
+      "is_correct": true
+    },
+    {
+      "instance_id": 80,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_3",
+      "ground_truth": 32.07888024659841,
+      "extracted_answer": 32.07888024659841,
+      "is_correct": true
+    },
+    {
+      "instance_id": 81,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_4",
+      "ground_truth": 11.436308903623246,
+      "extracted_answer": 11.436308903623246,
+      "is_correct": true
+    },
+    {
+      "instance_id": 82,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_5",
+      "ground_truth": 19.196570235400596,
+      "extracted_answer": 19.196570235400596,
+      "is_correct": true
+    },
+    {
+      "instance_id": 83,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_6",
+      "ground_truth": 15.976053053405094,
+      "extracted_answer": 15.976053053405094,
+      "is_correct": true
+    },
+    {
+      "instance_id": 84,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_7",
+      "ground_truth": 21.44219232674735,
+      "extracted_answer": 21.44219232674735,
+      "is_correct": true
+    },
+    {
+      "instance_id": 85,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_8",
+      "ground_truth": 13.37411722533805,
+      "extracted_answer": 13.37411722533805,
+      "is_correct": true
+    },
+    {
+      "instance_id": 86,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_9",
+      "ground_truth": 21.87234469563188,
+      "extracted_answer": 21.87234469563188,
+      "is_correct": true
+    },
+    {
+      "instance_id": 87,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_10",
+      "ground_truth": 12.201309822885452,
+      "extracted_answer": 12.201309822885452,
+      "is_correct": true
+    },
+    {
+      "instance_id": 88,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_11",
+      "ground_truth": 16.91362843978036,
+      "extracted_answer": 16.91362843978036,
+      "is_correct": true
+    },
+    {
+      "instance_id": 89,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_12",
+      "ground_truth": 44.67636811564309,
+      "extracted_answer": 44.67636811564309,
+      "is_correct": true
+    },
+    {
+      "instance_id": 90,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_13",
+      "ground_truth": 29.981781549913713,
+      "extracted_answer": 29.981781549913713,
+      "is_correct": true
+    },
+    {
+      "instance_id": 91,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_14",
+      "ground_truth": 11.859619387217984,
+      "extracted_answer": 11.859619387217984,
+      "is_correct": true
+    },
+    {
+      "instance_id": 92,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_15",
+      "ground_truth": 45.69651900617721,
+      "extracted_answer": 45.69651900617721,
+      "is_correct": true
+    },
+    {
+      "instance_id": 93,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_16",
+      "ground_truth": 32.05222602030272,
+      "extracted_answer": 32.05222602030272,
+      "is_correct": true
+    },
+    {
+      "instance_id": 94,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_17",
+      "ground_truth": 19.790708592780256,
+      "extracted_answer": 19.790708592780256,
+      "is_correct": true
+    },
+    {
+      "instance_id": 95,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_18",
+      "ground_truth": 34.91443334999772,
+      "extracted_answer": 34.91443334999772,
+      "is_correct": true
+    },
+    {
+      "instance_id": 96,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_19",
+      "ground_truth": 27.912450565795588,
+      "extracted_answer": 27.912450565795588,
+      "is_correct": true
+    },
+    {
+      "instance_id": 97,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_20",
+      "ground_truth": 38.320224598642376,
+      "extracted_answer": 38.320224598642376,
+      "is_correct": true
+    },
+    {
+      "instance_id": 98,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_21",
+      "ground_truth": 3.12726612621565,
+      "extracted_answer": 3.12726612621565,
+      "is_correct": true
+    },
+    {
+      "instance_id": 99,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_22",
+      "ground_truth": 24.46966114153227,
+      "extracted_answer": 24.46966114153227,
+      "is_correct": true
+    },
+    {
+      "instance_id": 100,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_23",
+      "ground_truth": 27.3083898708863,
+      "extracted_answer": 27.3083898708863,
+      "is_correct": true
+    },
+    {
+      "instance_id": 101,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_24",
+      "ground_truth": 31.3817016177991,
+      "extracted_answer": 31.3817016177991,
+      "is_correct": true
+    },
+    {
+      "instance_id": 102,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_25",
+      "ground_truth": 26.481946777493967,
+      "extracted_answer": 26.481946777493967,
+      "is_correct": true
+    },
+    {
+      "instance_id": 103,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_26",
+      "ground_truth": 20.922013239680762,
+      "extracted_answer": 20.922013239680762,
+      "is_correct": true
+    },
+    {
+      "instance_id": 104,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_27",
+      "ground_truth": 33.86066158096399,
+      "extracted_answer": 33.86066158096399,
+      "is_correct": true
+    },
+    {
+      "instance_id": 105,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_28",
+      "ground_truth": 40.89549706367376,
+      "extracted_answer": 40.89549706367376,
+      "is_correct": true
+    },
+    {
+      "instance_id": 106,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_29",
+      "ground_truth": 10.047711765136818,
+      "extracted_answer": 10.047711765136818,
+      "is_correct": true
+    },
+    {
+      "instance_id": 107,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_30",
+      "ground_truth": 9.357766602974982,
+      "extracted_answer": 9.357766602974982,
+      "is_correct": true
+    },
+    {
+      "instance_id": 108,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_31",
+      "ground_truth": 37.04762140326891,
+      "extracted_answer": 37.04762140326891,
+      "is_correct": true
+    },
+    {
+      "instance_id": 109,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_32",
+      "ground_truth": 17.621552038234206,
+      "extracted_answer": 17.621552038234206,
+      "is_correct": true
+    },
+    {
+      "instance_id": 110,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_33",
+      "ground_truth": 27.988736221666834,
+      "extracted_answer": 27.988736221666834,
+      "is_correct": true
+    },
+    {
+      "instance_id": 111,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_34",
+      "ground_truth": 33.9526179448726,
+      "extracted_answer": 33.9526179448726,
+      "is_correct": true
+    },
+    {
+      "instance_id": 112,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_35",
+      "ground_truth": 20.468504658216993,
+      "extracted_answer": 20.468504658216993,
+      "is_correct": true
+    },
+    {
+      "instance_id": 113,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_36",
+      "ground_truth": 28.380670934166943,
+      "extracted_answer": 28.380670934166943,
+      "is_correct": true
+    },
+    {
+      "instance_id": 114,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_37",
+      "ground_truth": 25.695884020720683,
+      "extracted_answer": 25.695884020720683,
+      "is_correct": true
+    },
+    {
+      "instance_id": 115,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_38",
+      "ground_truth": 27.846019989421176,
+      "extracted_answer": 27.846019989421176,
+      "is_correct": true
+    },
+    {
+      "instance_id": 116,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_39",
+      "ground_truth": 22.33695566756467,
+      "extracted_answer": 22.33695566756467,
+      "is_correct": true
+    },
+    {
+      "instance_id": 117,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_40",
+      "ground_truth": 18.14137371985155,
+      "extracted_answer": 18.14137371985155,
+      "is_correct": true
+    },
+    {
+      "instance_id": 118,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_41",
+      "ground_truth": 22.035614084097986,
+      "extracted_answer": 22.035614084097986,
+      "is_correct": true
+    },
+    {
+      "instance_id": 119,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_42",
+      "ground_truth": 28.41602060821466,
+      "extracted_answer": 28.41602060821466,
+      "is_correct": true
+    },
+    {
+      "instance_id": 120,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_43",
+      "ground_truth": 18.0409298028408,
+      "extracted_answer": 18.0409298028408,
+      "is_correct": true
+    },
+    {
+      "instance_id": 121,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_44",
+      "ground_truth": 37.51825906408982,
+      "extracted_answer": 37.51825906408982,
+      "is_correct": true
+    },
+    {
+      "instance_id": 122,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_45",
+      "ground_truth": 14.997944884604394,
+      "extracted_answer": 14.997944884604394,
+      "is_correct": true
+    },
+    {
+      "instance_id": 123,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_46",
+      "ground_truth": 5.861388964118078,
+      "extracted_answer": 5.861388964118078,
+      "is_correct": true
+    },
+    {
+      "instance_id": 124,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_47",
+      "ground_truth": 34.01301501512263,
+      "extracted_answer": 34.01301501512263,
+      "is_correct": true
+    },
+    {
+      "instance_id": 125,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_48",
+      "ground_truth": 51.21017401933344,
+      "extracted_answer": 51.21017401933344,
+      "is_correct": true
+    },
+    {
+      "instance_id": 126,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_c_49",
+      "ground_truth": 32.42542830904788,
+      "extracted_answer": 32.42542830904788,
+      "is_correct": true
+    },
+    {
+      "instance_id": 127,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_0",
+      "ground_truth": 9.722621637981717,
+      "extracted_answer": 9.722621637981717,
+      "is_correct": true
+    },
+    {
+      "instance_id": 128,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_1",
+      "ground_truth": 7.274859393575572,
+      "extracted_answer": 7.274859393575572,
+      "is_correct": true
+    },
+    {
+      "instance_id": 129,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_2",
+      "ground_truth": 6.493398469157758,
+      "extracted_answer": 6.493398469157758,
+      "is_correct": true
+    },
+    {
+      "instance_id": 130,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_3",
+      "ground_truth": 5.147309888995824,
+      "extracted_answer": 5.147309888995824,
+      "is_correct": true
+    },
+    {
+      "instance_id": 131,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_4",
+      "ground_truth": 4.814140249660822,
+      "extracted_answer": 4.814140249660822,
+      "is_correct": true
+    },
+    {
+      "instance_id": 132,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_5",
+      "ground_truth": 18.832639229452152,
+      "extracted_answer": 18.832639229452152,
+      "is_correct": true
+    },
+    {
+      "instance_id": 133,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_6",
+      "ground_truth": 10.54566932140378,
+      "extracted_answer": 10.54566932140378,
+      "is_correct": true
+    },
+    {
+      "instance_id": 134,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_7",
+      "ground_truth": 15.848162822173826,
+      "extracted_answer": 15.848162822173826,
+      "is_correct": true
+    },
+    {
+      "instance_id": 135,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_8",
+      "ground_truth": 2.440750463233389,
+      "extracted_answer": 2.440750463233389,
+      "is_correct": true
+    },
+    {
+      "instance_id": 136,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_9",
+      "ground_truth": 6.7684018407651765,
+      "extracted_answer": 6.7684018407651765,
+      "is_correct": true
+    },
+    {
+      "instance_id": 137,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_10",
+      "ground_truth": 4.833211963676253,
+      "extracted_answer": 4.833211963676253,
+      "is_correct": true
+    },
+    {
+      "instance_id": 138,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_11",
+      "ground_truth": 4.702468414461515,
+      "extracted_answer": 4.702468414461515,
+      "is_correct": true
+    },
+    {
+      "instance_id": 139,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_12",
+      "ground_truth": 7.434989876502399,
+      "extracted_answer": 7.434989876502399,
+      "is_correct": true
+    },
+    {
+      "instance_id": 140,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_13",
+      "ground_truth": 9.389279013332466,
+      "extracted_answer": 9.389279013332466,
+      "is_correct": true
+    },
+    {
+      "instance_id": 141,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_14",
+      "ground_truth": 6.8912398302183995,
+      "extracted_answer": 6.8912398302183995,
+      "is_correct": true
+    },
+    {
+      "instance_id": 142,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_15",
+      "ground_truth": 7.737630459391901,
+      "extracted_answer": 7.737630459391901,
+      "is_correct": true
+    },
+    {
+      "instance_id": 143,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_16",
+      "ground_truth": 8.097669427921241,
+      "extracted_answer": 8.097669427921241,
+      "is_correct": true
+    },
+    {
+      "instance_id": 144,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_17",
+      "ground_truth": 6.458331354474447,
+      "extracted_answer": 6.458331354474447,
+      "is_correct": true
+    },
+    {
+      "instance_id": 145,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_18",
+      "ground_truth": 7.7528752019111575,
+      "extracted_answer": 7.7528752019111575,
+      "is_correct": true
+    },
+    {
+      "instance_id": 146,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_19",
+      "ground_truth": 7.946005616444933,
+      "extracted_answer": 7.946005616444933,
+      "is_correct": true
+    },
+    {
+      "instance_id": 147,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_20",
+      "ground_truth": 5.170645585780217,
+      "extracted_answer": 5.170645585780217,
+      "is_correct": true
+    },
+    {
+      "instance_id": 148,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_21",
+      "ground_truth": 7.485873562775739,
+      "extracted_answer": 7.485873562775739,
+      "is_correct": true
+    },
+    {
+      "instance_id": 149,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_22",
+      "ground_truth": 4.122551346977748,
+      "extracted_answer": 4.122551346977748,
+      "is_correct": true
+    },
+    {
+      "instance_id": 150,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_23",
+      "ground_truth": 13.899283693946524,
+      "extracted_answer": 13.899283693946524,
+      "is_correct": true
+    },
+    {
+      "instance_id": 151,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_24",
+      "ground_truth": 7.452053412203375,
+      "extracted_answer": 7.452053412203375,
+      "is_correct": true
+    },
+    {
+      "instance_id": 152,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_25",
+      "ground_truth": 13.527306701041276,
+      "extracted_answer": 13.527306701041276,
+      "is_correct": true
+    },
+    {
+      "instance_id": 153,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_26",
+      "ground_truth": 7.249699823881175,
+      "extracted_answer": 7.249699823881175,
+      "is_correct": true
+    },
+    {
+      "instance_id": 154,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_27",
+      "ground_truth": 5.088229623208566,
+      "extracted_answer": 5.088229623208566,
+      "is_correct": true
+    },
+    {
+      "instance_id": 155,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_28",
+      "ground_truth": 9.505822987201949,
+      "extracted_answer": 9.505822987201949,
+      "is_correct": true
+    },
+    {
+      "instance_id": 156,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_29",
+      "ground_truth": 7.216026142039842,
+      "extracted_answer": 7.216026142039842,
+      "is_correct": true
+    },
+    {
+      "instance_id": 157,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_30",
+      "ground_truth": 8.320621381813174,
+      "extracted_answer": 8.320621381813174,
+      "is_correct": true
+    },
+    {
+      "instance_id": 158,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_31",
+      "ground_truth": 12.799258001107304,
+      "extracted_answer": 12.799258001107304,
+      "is_correct": true
+    },
+    {
+      "instance_id": 159,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_32",
+      "ground_truth": 5.123666094314443,
+      "extracted_answer": 5.123666094314443,
+      "is_correct": true
+    },
+    {
+      "instance_id": 160,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_33",
+      "ground_truth": 3.5332192720481097,
+      "extracted_answer": 3.5332192720481097,
+      "is_correct": true
+    },
+    {
+      "instance_id": 161,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_34",
+      "ground_truth": 8.718989953240051,
+      "extracted_answer": 8.718989953240051,
+      "is_correct": true
+    },
+    {
+      "instance_id": 162,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_35",
+      "ground_truth": 5.351493890907934,
+      "extracted_answer": 5.351493890907934,
+      "is_correct": true
+    },
+    {
+      "instance_id": 163,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_36",
+      "ground_truth": 10.324671583619423,
+      "extracted_answer": 10.324671583619423,
+      "is_correct": true
+    },
+    {
+      "instance_id": 164,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_37",
+      "ground_truth": 14.83898331105647,
+      "extracted_answer": 14.83898331105647,
+      "is_correct": true
+    },
+    {
+      "instance_id": 165,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_38",
+      "ground_truth": 5.504699338581673,
+      "extracted_answer": 5.504699338581673,
+      "is_correct": true
+    },
+    {
+      "instance_id": 166,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_39",
+      "ground_truth": 9.463659028473955,
+      "extracted_answer": 9.463659028473955,
+      "is_correct": true
+    },
+    {
+      "instance_id": 167,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_40",
+      "ground_truth": 5.494137792880606,
+      "extracted_answer": 5.494137792880606,
+      "is_correct": true
+    },
+    {
+      "instance_id": 168,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_41",
+      "ground_truth": 15.402464533693614,
+      "extracted_answer": 15.402464533693614,
+      "is_correct": true
+    },
+    {
+      "instance_id": 169,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_42",
+      "ground_truth": 6.406856117569673,
+      "extracted_answer": 6.406856117569673,
+      "is_correct": true
+    },
+    {
+      "instance_id": 170,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_43",
+      "ground_truth": 8.262392519520303,
+      "extracted_answer": 8.262392519520303,
+      "is_correct": true
+    },
+    {
+      "instance_id": 171,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_44",
+      "ground_truth": 11.573880710658791,
+      "extracted_answer": 11.573880710658791,
+      "is_correct": true
+    },
+    {
+      "instance_id": 172,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_45",
+      "ground_truth": 17.016311380157948,
+      "extracted_answer": 17.016311380157948,
+      "is_correct": true
+    },
+    {
+      "instance_id": 173,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_46",
+      "ground_truth": 8.2561136830378,
+      "extracted_answer": 8.2561136830378,
+      "is_correct": true
+    },
+    {
+      "instance_id": 174,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_47",
+      "ground_truth": 8.467867173679124,
+      "extracted_answer": 8.467867173679124,
+      "is_correct": true
+    },
+    {
+      "instance_id": 175,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_48",
+      "ground_truth": 17.33426654414189,
+      "extracted_answer": 17.33426654414189,
+      "is_correct": true
+    },
+    {
+      "instance_id": 176,
+      "graph_id": "small_shortest_path_length_ud_w_powerlawgraph_cy_49",
+      "ground_truth": 12.524997277630735,
+      "extracted_answer": 12.524997277630735,
+      "is_correct": true
+    },
+    {
+      "instance_id": 177,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_0",
+      "ground_truth": 2.9412661619899456,
+      "extracted_answer": 2.9412661619899456,
+      "is_correct": true
+    },
+    {
+      "instance_id": 178,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_1",
+      "ground_truth": 2.5456021991035347,
+      "extracted_answer": 2.5456021991035347,
+      "is_correct": true
+    },
+    {
+      "instance_id": 179,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_2",
+      "ground_truth": 4.32551224485876,
+      "extracted_answer": 4.32551224485876,
+      "is_correct": true
+    },
+    {
+      "instance_id": 180,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_3",
+      "ground_truth": 2.832918271291185,
+      "extracted_answer": 2.832918271291185,
+      "is_correct": true
+    },
+    {
+      "instance_id": 181,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_4",
+      "ground_truth": 4.132933066519456,
+      "extracted_answer": 4.132933066519456,
+      "is_correct": true
+    },
+    {
+      "instance_id": 182,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_5",
+      "ground_truth": 2.9470499950417426,
+      "extracted_answer": 2.9470499950417426,
+      "is_correct": true
+    },
+    {
+      "instance_id": 183,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_6",
+      "ground_truth": 3.6828933514540947,
+      "extracted_answer": 3.6828933514540947,
+      "is_correct": true
+    },
+    {
+      "instance_id": 184,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_7",
+      "ground_truth": 3.4301194920347164,
+      "extracted_answer": 3.4301194920347164,
+      "is_correct": true
+    },
+    {
+      "instance_id": 185,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_8",
+      "ground_truth": 3.547795226562953,
+      "extracted_answer": 3.547795226562953,
+      "is_correct": true
+    },
+    {
+      "instance_id": 186,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_9",
+      "ground_truth": 3.080638047839457,
+      "extracted_answer": 3.080638047839457,
+      "is_correct": true
+    },
+    {
+      "instance_id": 187,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_10",
+      "ground_truth": 2.4165335866207056,
+      "extracted_answer": 2.4165335866207056,
+      "is_correct": true
+    },
+    {
+      "instance_id": 188,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_11",
+      "ground_truth": 3.2374003970558722,
+      "extracted_answer": 3.2374003970558722,
+      "is_correct": true
+    },
+    {
+      "instance_id": 189,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_12",
+      "ground_truth": 2.552619707189888,
+      "extracted_answer": 2.552619707189888,
+      "is_correct": true
+    },
+    {
+      "instance_id": 190,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_13",
+      "ground_truth": 4.750152109269333,
+      "extracted_answer": 4.750152109269333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 191,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_14",
+      "ground_truth": 3.4045029879584723,
+      "extracted_answer": 3.4045029879584723,
+      "is_correct": true
+    },
+    {
+      "instance_id": 192,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_15",
+      "ground_truth": 2.6828025069447405,
+      "extracted_answer": 2.6828025069447405,
+      "is_correct": true
+    },
+    {
+      "instance_id": 193,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_16",
+      "ground_truth": 3.270035866800298,
+      "extracted_answer": 3.270035866800298,
+      "is_correct": true
+    },
+    {
+      "instance_id": 194,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_17",
+      "ground_truth": 3.0162300668359716,
+      "extracted_answer": 3.0162300668359716,
+      "is_correct": true
+    },
+    {
+      "instance_id": 195,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_18",
+      "ground_truth": 4.309183047702895,
+      "extracted_answer": 4.309183047702895,
+      "is_correct": true
+    },
+    {
+      "instance_id": 196,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_19",
+      "ground_truth": 3.5718516142265986,
+      "extracted_answer": 3.5718516142265986,
+      "is_correct": true
+    },
+    {
+      "instance_id": 197,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_20",
+      "ground_truth": 3.319575419108484,
+      "extracted_answer": 3.319575419108484,
+      "is_correct": true
+    },
+    {
+      "instance_id": 198,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_21",
+      "ground_truth": 2.399446815957574,
+      "extracted_answer": 2.399446815957574,
+      "is_correct": true
+    },
+    {
+      "instance_id": 199,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_22",
+      "ground_truth": 2.3337522713496366,
+      "extracted_answer": 2.3337522713496366,
+      "is_correct": true
+    },
+    {
+      "instance_id": 200,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_23",
+      "ground_truth": 3.1960387079928214,
+      "extracted_answer": 3.1960387079928214,
+      "is_correct": true
+    },
+    {
+      "instance_id": 201,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_24",
+      "ground_truth": 2.8578216537838426,
+      "extracted_answer": 2.8578216537838426,
+      "is_correct": true
+    },
+    {
+      "instance_id": 202,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_25",
+      "ground_truth": 1.639272818527246,
+      "extracted_answer": 1.639272818527246,
+      "is_correct": true
+    },
+    {
+      "instance_id": 203,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_26",
+      "ground_truth": 3.146850920441862,
+      "extracted_answer": 3.146850920441862,
+      "is_correct": true
+    },
+    {
+      "instance_id": 204,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_27",
+      "ground_truth": 2.690972939842219,
+      "extracted_answer": 2.690972939842219,
+      "is_correct": true
+    },
+    {
+      "instance_id": 205,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_28",
+      "ground_truth": 3.098344416376171,
+      "extracted_answer": 3.098344416376171,
+      "is_correct": true
+    },
+    {
+      "instance_id": 206,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_29",
+      "ground_truth": 3.296802987061878,
+      "extracted_answer": 3.296802987061878,
+      "is_correct": true
+    },
+    {
+      "instance_id": 207,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_30",
+      "ground_truth": 3.4116895598424657,
+      "extracted_answer": 3.4116895598424657,
+      "is_correct": true
+    },
+    {
+      "instance_id": 208,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_31",
+      "ground_truth": 2.849523875215959,
+      "extracted_answer": 2.849523875215959,
+      "is_correct": true
+    },
+    {
+      "instance_id": 209,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_32",
+      "ground_truth": 1.8279591476959323,
+      "extracted_answer": 1.8279591476959323,
+      "is_correct": true
+    },
+    {
+      "instance_id": 210,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_33",
+      "ground_truth": 3.309080510636634,
+      "extracted_answer": 3.309080510636634,
+      "is_correct": true
+    },
+    {
+      "instance_id": 211,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_34",
+      "ground_truth": 2.58105594266828,
+      "extracted_answer": 2.58105594266828,
+      "is_correct": true
+    },
+    {
+      "instance_id": 212,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_35",
+      "ground_truth": 2.2631343838036826,
+      "extracted_answer": 2.2631343838036826,
+      "is_correct": true
+    },
+    {
+      "instance_id": 213,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_36",
+      "ground_truth": 2.6802088008314753,
+      "extracted_answer": 2.6802088008314753,
+      "is_correct": true
+    },
+    {
+      "instance_id": 214,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_37",
+      "ground_truth": 1.2404712822328825,
+      "extracted_answer": 1.2404712822328825,
+      "is_correct": true
+    },
+    {
+      "instance_id": 215,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_38",
+      "ground_truth": 3.7833906890923417,
+      "extracted_answer": 3.7833906890923417,
+      "is_correct": true
+    },
+    {
+      "instance_id": 216,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_39",
+      "ground_truth": 3.3155838340348565,
+      "extracted_answer": 3.3155838340348565,
+      "is_correct": true
+    },
+    {
+      "instance_id": 217,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_40",
+      "ground_truth": 1.8038141562819907,
+      "extracted_answer": 1.8038141562819907,
+      "is_correct": true
+    },
+    {
+      "instance_id": 218,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_41",
+      "ground_truth": 2.800578339933358,
+      "extracted_answer": 2.800578339933358,
+      "is_correct": true
+    },
+    {
+      "instance_id": 219,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_42",
+      "ground_truth": 2.2900070978428415,
+      "extracted_answer": 2.2900070978428415,
+      "is_correct": true
+    },
+    {
+      "instance_id": 220,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_43",
+      "ground_truth": 2.0991354363950387,
+      "extracted_answer": 2.0991354363950387,
+      "is_correct": true
+    },
+    {
+      "instance_id": 221,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_44",
+      "ground_truth": 1.324316252472622,
+      "extracted_answer": 1.324316252472622,
+      "is_correct": true
+    },
+    {
+      "instance_id": 222,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_45",
+      "ground_truth": 2.9083712779438438,
+      "extracted_answer": 2.9083712779438438,
+      "is_correct": true
+    },
+    {
+      "instance_id": 223,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_46",
+      "ground_truth": 2.258237577352217,
+      "extracted_answer": 2.258237577352217,
+      "is_correct": true
+    },
+    {
+      "instance_id": 224,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_47",
+      "ground_truth": 3.417706427721426,
+      "extracted_answer": 3.417706427721426,
+      "is_correct": true
+    },
+    {
+      "instance_id": 225,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_48",
+      "ground_truth": 3.6962224046365115,
+      "extracted_answer": 3.6962224046365115,
+      "is_correct": true
+    },
+    {
+      "instance_id": 226,
+      "graph_id": "small_shortest_path_length_ud_w_completegraph_cy_49",
+      "ground_truth": 3.376127525739429,
+      "extracted_answer": 3.376127525739429,
+      "is_correct": true
+    },
+    {
+      "instance_id": 227,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_c_0",
+      "ground_truth": 34.431865950798915,
+      "extracted_answer": 34.431865950798915,
+      "is_correct": true
+    },
+    {
+      "instance_id": 228,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_1",
+      "ground_truth": 10.366835900756858,
+      "extracted_answer": 10.366835900756858,
+      "is_correct": true
+    },
+    {
+      "instance_id": 229,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_2",
+      "ground_truth": 5.780488016807498,
+      "extracted_answer": 5.780488016807498,
+      "is_correct": true
+    },
+    {
+      "instance_id": 230,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_3",
+      "ground_truth": 8.708888084781123,
+      "extracted_answer": 8.708888084781123,
+      "is_correct": true
+    },
+    {
+      "instance_id": 231,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_5",
+      "ground_truth": 34.45557778903364,
+      "extracted_answer": 34.45557778903364,
+      "is_correct": true
+    },
+    {
+      "instance_id": 232,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_9",
+      "ground_truth": 34.15745472010043,
+      "extracted_answer": 34.15745472010043,
+      "is_correct": true
+    },
+    {
+      "instance_id": 233,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_11",
+      "ground_truth": 17.921341728183933,
+      "extracted_answer": 17.921341728183933,
+      "is_correct": true
+    },
+    {
+      "instance_id": 234,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_12",
+      "ground_truth": 17.69432228254686,
+      "extracted_answer": 17.69432228254686,
+      "is_correct": true
+    },
+    {
+      "instance_id": 235,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_13",
+      "ground_truth": 5.809984785040658,
+      "extracted_answer": 5.809984785040658,
+      "is_correct": true
+    },
+    {
+      "instance_id": 236,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_14",
+      "ground_truth": 20.669332030394706,
+      "extracted_answer": 20.669332030394706,
+      "is_correct": true
+    },
+    {
+      "instance_id": 237,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_15",
+      "ground_truth": 22.46551038896981,
+      "extracted_answer": 22.46551038896981,
+      "is_correct": true
+    },
+    {
+      "instance_id": 238,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_16",
+      "ground_truth": 52.46694619593669,
+      "extracted_answer": 52.46694619593669,
+      "is_correct": true
+    },
+    {
+      "instance_id": 239,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_dc_18",
+      "ground_truth": 5.686862558069832,
+      "extracted_answer": 5.686862558069832,
+      "is_correct": true
+    },
+    {
+      "instance_id": 240,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_0",
+      "ground_truth": 9.13887586680904,
+      "extracted_answer": 9.13887586680904,
+      "is_correct": true
+    },
+    {
+      "instance_id": 241,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_1",
+      "ground_truth": 6.77656990364091,
+      "extracted_answer": 6.77656990364091,
+      "is_correct": true
+    },
+    {
+      "instance_id": 242,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_2",
+      "ground_truth": 7.488062557219143,
+      "extracted_answer": 7.488062557219143,
+      "is_correct": true
+    },
+    {
+      "instance_id": 243,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_3",
+      "ground_truth": 5.380898865186046,
+      "extracted_answer": 5.380898865186046,
+      "is_correct": true
+    },
+    {
+      "instance_id": 244,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_4",
+      "ground_truth": 6.8090277932904915,
+      "extracted_answer": 6.8090277932904915,
+      "is_correct": true
+    },
+    {
+      "instance_id": 245,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_5",
+      "ground_truth": 10.746038988767792,
+      "extracted_answer": 10.746038988767792,
+      "is_correct": true
+    },
+    {
+      "instance_id": 246,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_6",
+      "ground_truth": 1.9670384143278916,
+      "extracted_answer": 1.9670384143278916,
+      "is_correct": true
+    },
+    {
+      "instance_id": 247,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_7",
+      "ground_truth": 5.006928206100775,
+      "extracted_answer": 5.006928206100775,
+      "is_correct": true
+    },
+    {
+      "instance_id": 248,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_8",
+      "ground_truth": 6.480196045157971,
+      "extracted_answer": 6.480196045157971,
+      "is_correct": true
+    },
+    {
+      "instance_id": 249,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_9",
+      "ground_truth": 7.908178070553763,
+      "extracted_answer": 7.908178070553763,
+      "is_correct": true
+    },
+    {
+      "instance_id": 250,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_10",
+      "ground_truth": 19.22832196941249,
+      "extracted_answer": 19.22832196941249,
+      "is_correct": true
+    },
+    {
+      "instance_id": 251,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_11",
+      "ground_truth": 4.686375869963948,
+      "extracted_answer": 4.686375869963948,
+      "is_correct": true
+    },
+    {
+      "instance_id": 252,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_12",
+      "ground_truth": 5.046544542438538,
+      "extracted_answer": 5.046544542438538,
+      "is_correct": true
+    },
+    {
+      "instance_id": 253,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_13",
+      "ground_truth": 13.529520147690677,
+      "extracted_answer": 13.529520147690677,
+      "is_correct": true
+    },
+    {
+      "instance_id": 254,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_14",
+      "ground_truth": 8.02033378182014,
+      "extracted_answer": 8.02033378182014,
+      "is_correct": true
+    },
+    {
+      "instance_id": 255,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_15",
+      "ground_truth": 12.420536492915273,
+      "extracted_answer": 12.420536492915273,
+      "is_correct": true
+    },
+    {
+      "instance_id": 256,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_16",
+      "ground_truth": 5.285378101406264,
+      "extracted_answer": 5.285378101406264,
+      "is_correct": true
+    },
+    {
+      "instance_id": 257,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_17",
+      "ground_truth": 3.6638785892654853,
+      "extracted_answer": 3.6638785892654853,
+      "is_correct": true
+    },
+    {
+      "instance_id": 258,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_18",
+      "ground_truth": 8.454941542272302,
+      "extracted_answer": 8.454941542272302,
+      "is_correct": true
+    },
+    {
+      "instance_id": 259,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_19",
+      "ground_truth": 8.977625573732922,
+      "extracted_answer": 8.977625573732922,
+      "is_correct": true
+    },
+    {
+      "instance_id": 260,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_20",
+      "ground_truth": 6.423480120492698,
+      "extracted_answer": 6.423480120492698,
+      "is_correct": true
+    },
+    {
+      "instance_id": 261,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_21",
+      "ground_truth": 2.3088939937750963,
+      "extracted_answer": 2.3088939937750963,
+      "is_correct": true
+    },
+    {
+      "instance_id": 262,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_22",
+      "ground_truth": 13.333926595870777,
+      "extracted_answer": 13.333926595870777,
+      "is_correct": true
+    },
+    {
+      "instance_id": 263,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_23",
+      "ground_truth": 6.888684142269451,
+      "extracted_answer": 6.888684142269451,
+      "is_correct": true
+    },
+    {
+      "instance_id": 264,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_24",
+      "ground_truth": 5.722754173098314,
+      "extracted_answer": 5.722754173098314,
+      "is_correct": true
+    },
+    {
+      "instance_id": 265,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_25",
+      "ground_truth": 5.222029776493644,
+      "extracted_answer": 5.222029776493644,
+      "is_correct": true
+    },
+    {
+      "instance_id": 266,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_26",
+      "ground_truth": 13.71666114407521,
+      "extracted_answer": 13.71666114407521,
+      "is_correct": true
+    },
+    {
+      "instance_id": 267,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_27",
+      "ground_truth": 7.6061294169698055,
+      "extracted_answer": 7.6061294169698055,
+      "is_correct": true
+    },
+    {
+      "instance_id": 268,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_28",
+      "ground_truth": 16.7064172626796,
+      "extracted_answer": 16.7064172626796,
+      "is_correct": true
+    },
+    {
+      "instance_id": 269,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_29",
+      "ground_truth": 4.550548687192871,
+      "extracted_answer": 4.550548687192871,
+      "is_correct": true
+    },
+    {
+      "instance_id": 270,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_30",
+      "ground_truth": 5.598831598254013,
+      "extracted_answer": 5.598831598254013,
+      "is_correct": true
+    },
+    {
+      "instance_id": 271,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_31",
+      "ground_truth": 4.868650040748256,
+      "extracted_answer": 4.868650040748256,
+      "is_correct": true
+    },
+    {
+      "instance_id": 272,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_32",
+      "ground_truth": 15.503369759989795,
+      "extracted_answer": 15.503369759989795,
+      "is_correct": true
+    },
+    {
+      "instance_id": 273,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_33",
+      "ground_truth": 10.544244730398677,
+      "extracted_answer": 10.544244730398677,
+      "is_correct": true
+    },
+    {
+      "instance_id": 274,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_34",
+      "ground_truth": 4.701448075359488,
+      "extracted_answer": 4.701448075359488,
+      "is_correct": true
+    },
+    {
+      "instance_id": 275,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_35",
+      "ground_truth": 7.4528232594930035,
+      "extracted_answer": 7.4528232594930035,
+      "is_correct": true
+    },
+    {
+      "instance_id": 276,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_36",
+      "ground_truth": 5.607236887044641,
+      "extracted_answer": 5.607236887044641,
+      "is_correct": true
+    },
+    {
+      "instance_id": 277,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_37",
+      "ground_truth": 4.980684546016384,
+      "extracted_answer": 4.980684546016384,
+      "is_correct": true
+    },
+    {
+      "instance_id": 278,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_38",
+      "ground_truth": 6.286900971154498,
+      "extracted_answer": 6.286900971154498,
+      "is_correct": true
+    },
+    {
+      "instance_id": 279,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_39",
+      "ground_truth": 7.4277024350096585,
+      "extracted_answer": 7.4277024350096585,
+      "is_correct": true
+    },
+    {
+      "instance_id": 280,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_40",
+      "ground_truth": 3.1974606050239456,
+      "extracted_answer": 3.1974606050239456,
+      "is_correct": true
+    },
+    {
+      "instance_id": 281,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_41",
+      "ground_truth": 5.68829674541769,
+      "extracted_answer": 5.68829674541769,
+      "is_correct": true
+    },
+    {
+      "instance_id": 282,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_42",
+      "ground_truth": 5.871566979600858,
+      "extracted_answer": 5.871566979600858,
+      "is_correct": true
+    },
+    {
+      "instance_id": 283,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_43",
+      "ground_truth": 6.593413575156497,
+      "extracted_answer": 6.593413575156497,
+      "is_correct": true
+    },
+    {
+      "instance_id": 284,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_44",
+      "ground_truth": 12.089165471095608,
+      "extracted_answer": 12.089165471095608,
+      "is_correct": true
+    },
+    {
+      "instance_id": 285,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_45",
+      "ground_truth": 8.339100445560325,
+      "extracted_answer": 8.339100445560325,
+      "is_correct": true
+    },
+    {
+      "instance_id": 286,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_46",
+      "ground_truth": 4.065283421348632,
+      "extracted_answer": 4.065283421348632,
+      "is_correct": true
+    },
+    {
+      "instance_id": 287,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_47",
+      "ground_truth": 5.542789838337923,
+      "extracted_answer": 5.542789838337923,
+      "is_correct": true
+    },
+    {
+      "instance_id": 288,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_48",
+      "ground_truth": 9.625612609171025,
+      "extracted_answer": 9.625612609171025,
+      "is_correct": true
+    },
+    {
+      "instance_id": 289,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_cy_49",
+      "ground_truth": 8.4008906145746,
+      "extracted_answer": 8.4008906145746,
+      "is_correct": true
+    },
+    {
+      "instance_id": 290,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_2",
+      "ground_truth": 11.149228667006996,
+      "extracted_answer": 11.149228667006996,
+      "is_correct": true
+    },
+    {
+      "instance_id": 291,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_3",
+      "ground_truth": 9.809411375553708,
+      "extracted_answer": 9.809411375553708,
+      "is_correct": true
+    },
+    {
+      "instance_id": 292,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_4",
+      "ground_truth": 7.328609838757822,
+      "extracted_answer": 7.328609838757822,
+      "is_correct": true
+    },
+    {
+      "instance_id": 293,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_6",
+      "ground_truth": 15.86570715170798,
+      "extracted_answer": 15.86570715170798,
+      "is_correct": true
+    },
+    {
+      "instance_id": 294,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_7",
+      "ground_truth": 16.752989468386808,
+      "extracted_answer": 16.752989468386808,
+      "is_correct": true
+    },
+    {
+      "instance_id": 295,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_9",
+      "ground_truth": 15.88847572613332,
+      "extracted_answer": 15.88847572613332,
+      "is_correct": true
+    },
+    {
+      "instance_id": 296,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_10",
+      "ground_truth": 27.87986429263478,
+      "extracted_answer": 27.87986429263478,
+      "is_correct": true
+    },
+    {
+      "instance_id": 297,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_12",
+      "ground_truth": 44.30240964293611,
+      "extracted_answer": 44.30240964293611,
+      "is_correct": true
+    },
+    {
+      "instance_id": 298,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_13",
+      "ground_truth": 25.410986785767676,
+      "extracted_answer": 25.410986785767676,
+      "is_correct": true
+    },
+    {
+      "instance_id": 299,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_14",
+      "ground_truth": 10.639518539491158,
+      "extracted_answer": 10.639518539491158,
+      "is_correct": true
+    },
+    {
+      "instance_id": 300,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_16",
+      "ground_truth": 28.54272599809755,
+      "extracted_answer": 28.54272599809755,
+      "is_correct": true
+    },
+    {
+      "instance_id": 301,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_17",
+      "ground_truth": 18.264352629199724,
+      "extracted_answer": 18.264352629199724,
+      "is_correct": true
+    },
+    {
+      "instance_id": 302,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_18",
+      "ground_truth": 11.725074017152037,
+      "extracted_answer": 11.725074017152037,
+      "is_correct": true
+    },
+    {
+      "instance_id": 303,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_19",
+      "ground_truth": 10.437854055017802,
+      "extracted_answer": 10.437854055017802,
+      "is_correct": true
+    },
+    {
+      "instance_id": 304,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_20",
+      "ground_truth": 3.014620012543706,
+      "extracted_answer": 3.014620012543706,
+      "is_correct": true
+    },
+    {
+      "instance_id": 305,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_21",
+      "ground_truth": 21.09925955042319,
+      "extracted_answer": 21.09925955042319,
+      "is_correct": true
+    },
+    {
+      "instance_id": 306,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_22",
+      "ground_truth": 25.82247322825242,
+      "extracted_answer": 25.82247322825242,
+      "is_correct": true
+    },
+    {
+      "instance_id": 307,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_24",
+      "ground_truth": 7.9882868719604465,
+      "extracted_answer": 7.9882868719604465,
+      "is_correct": true
+    },
+    {
+      "instance_id": 308,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_25",
+      "ground_truth": 7.448147832642422,
+      "extracted_answer": 7.448147832642422,
+      "is_correct": true
+    },
+    {
+      "instance_id": 309,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_26",
+      "ground_truth": 19.023084922807172,
+      "extracted_answer": 19.023084922807172,
+      "is_correct": true
+    },
+    {
+      "instance_id": 310,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_27",
+      "ground_truth": 9.540596475990355,
+      "extracted_answer": 9.540596475990355,
+      "is_correct": true
+    },
+    {
+      "instance_id": 311,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_28",
+      "ground_truth": 8.790326595731187,
+      "extracted_answer": 8.790326595731187,
+      "is_correct": true
+    },
+    {
+      "instance_id": 312,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_29",
+      "ground_truth": 5.076668584727344,
+      "extracted_answer": 5.076668584727344,
+      "is_correct": true
+    },
+    {
+      "instance_id": 313,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_30",
+      "ground_truth": 9.333219735010665,
+      "extracted_answer": 9.333219735010665,
+      "is_correct": true
+    },
+    {
+      "instance_id": 314,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_31",
+      "ground_truth": 41.68564232266872,
+      "extracted_answer": 41.68564232266872,
+      "is_correct": true
+    },
+    {
+      "instance_id": 315,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_32",
+      "ground_truth": 9.019238315324554,
+      "extracted_answer": 9.019238315324554,
+      "is_correct": true
+    },
+    {
+      "instance_id": 316,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_34",
+      "ground_truth": 10.21078514585911,
+      "extracted_answer": 10.21078514585911,
+      "is_correct": true
+    },
+    {
+      "instance_id": 317,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_35",
+      "ground_truth": 11.169616831236176,
+      "extracted_answer": 11.169616831236176,
+      "is_correct": true
+    },
+    {
+      "instance_id": 318,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_37",
+      "ground_truth": 15.252260419210693,
+      "extracted_answer": 15.252260419210693,
+      "is_correct": true
+    },
+    {
+      "instance_id": 319,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_39",
+      "ground_truth": 10.046633440898338,
+      "extracted_answer": 10.046633440898338,
+      "is_correct": true
+    },
+    {
+      "instance_id": 320,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_40",
+      "ground_truth": 26.92651911471395,
+      "extracted_answer": 26.92651911471395,
+      "is_correct": true
+    },
+    {
+      "instance_id": 321,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_41",
+      "ground_truth": 20.489446872993064,
+      "extracted_answer": 20.489446872993064,
+      "is_correct": true
+    },
+    {
+      "instance_id": 322,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_42",
+      "ground_truth": 31.975952965094624,
+      "extracted_answer": 31.975952965094624,
+      "is_correct": true
+    },
+    {
+      "instance_id": 323,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_43",
+      "ground_truth": 20.413104242390215,
+      "extracted_answer": 20.413104242390215,
+      "is_correct": true
+    },
+    {
+      "instance_id": 324,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_44",
+      "ground_truth": 14.88806892332292,
+      "extracted_answer": 14.88806892332292,
+      "is_correct": true
+    },
+    {
+      "instance_id": 325,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_45",
+      "ground_truth": 7.611754188066952,
+      "extracted_answer": 7.611754188066952,
+      "is_correct": true
+    },
+    {
+      "instance_id": 326,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_46",
+      "ground_truth": 20.382514249654584,
+      "extracted_answer": 20.382514249654584,
+      "is_correct": true
+    },
+    {
+      "instance_id": 327,
+      "graph_id": "small_shortest_path_length_ud_w_erdosrenyigraph_acy_47",
+      "ground_truth": 5.791577581307523,
+      "extracted_answer": 5.791577581307523,
+      "is_correct": true
+    },
+    {
+      "instance_id": 328,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_0",
+      "ground_truth": 2.712420210549366,
+      "extracted_answer": 2.712420210549366,
+      "is_correct": true
+    },
+    {
+      "instance_id": 329,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_1",
+      "ground_truth": 28.225787825753823,
+      "extracted_answer": 28.225787825753823,
+      "is_correct": true
+    },
+    {
+      "instance_id": 330,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_2",
+      "ground_truth": 4.928473778443683,
+      "extracted_answer": 4.928473778443683,
+      "is_correct": true
+    },
+    {
+      "instance_id": 331,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_3",
+      "ground_truth": 25.80266649224223,
+      "extracted_answer": 25.80266649224223,
+      "is_correct": true
+    },
+    {
+      "instance_id": 332,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_4",
+      "ground_truth": 3.454615568074376,
+      "extracted_answer": 3.454615568074376,
+      "is_correct": true
+    },
+    {
+      "instance_id": 333,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_5",
+      "ground_truth": 8.41251072149317,
+      "extracted_answer": 8.41251072149317,
+      "is_correct": true
+    },
+    {
+      "instance_id": 334,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_6",
+      "ground_truth": 3.6615415021423408,
+      "extracted_answer": 3.6615415021423408,
+      "is_correct": true
+    },
+    {
+      "instance_id": 335,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_7",
+      "ground_truth": 2.750350825224679,
+      "extracted_answer": 2.750350825224679,
+      "is_correct": true
+    },
+    {
+      "instance_id": 336,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_8",
+      "ground_truth": 8.550629142965434,
+      "extracted_answer": 8.550629142965434,
+      "is_correct": true
+    },
+    {
+      "instance_id": 337,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_9",
+      "ground_truth": 5.02446865881644,
+      "extracted_answer": 5.02446865881644,
+      "is_correct": true
+    },
+    {
+      "instance_id": 338,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_10",
+      "ground_truth": 5.865441370903246,
+      "extracted_answer": 5.865441370903246,
+      "is_correct": true
+    },
+    {
+      "instance_id": 339,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_11",
+      "ground_truth": 2.9020179123260217,
+      "extracted_answer": 2.9020179123260217,
+      "is_correct": true
+    },
+    {
+      "instance_id": 340,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_12",
+      "ground_truth": 8.13024743606288,
+      "extracted_answer": 8.13024743606288,
+      "is_correct": true
+    },
+    {
+      "instance_id": 341,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_13",
+      "ground_truth": 5.445594726370011,
+      "extracted_answer": 5.445594726370011,
+      "is_correct": true
+    },
+    {
+      "instance_id": 342,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_14",
+      "ground_truth": 17.521174280043667,
+      "extracted_answer": 17.521174280043667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 343,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_15",
+      "ground_truth": 1.7034674776586396,
+      "extracted_answer": 1.7034674776586396,
+      "is_correct": true
+    },
+    {
+      "instance_id": 344,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_c_16",
+      "ground_truth": 15.139389970231967,
+      "extracted_answer": 15.139389970231967,
+      "is_correct": true
+    },
+    {
+      "instance_id": 345,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_2",
+      "ground_truth": 5.040629284360756,
+      "extracted_answer": 5.040629284360756,
+      "is_correct": true
+    },
+    {
+      "instance_id": 346,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_4",
+      "ground_truth": 26.683875786938287,
+      "extracted_answer": 26.683875786938287,
+      "is_correct": true
+    },
+    {
+      "instance_id": 347,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_12",
+      "ground_truth": 53.370903148979416,
+      "extracted_answer": 53.370903148979416,
+      "is_correct": true
+    },
+    {
+      "instance_id": 348,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_20",
+      "ground_truth": 7.607694198027588,
+      "extracted_answer": 7.607694198027588,
+      "is_correct": true
+    },
+    {
+      "instance_id": 349,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_28",
+      "ground_truth": 7.201627015507177,
+      "extracted_answer": 7.201627015507177,
+      "is_correct": true
+    },
+    {
+      "instance_id": 350,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_32",
+      "ground_truth": 19.02633178833819,
+      "extracted_answer": 19.02633178833819,
+      "is_correct": true
+    },
+    {
+      "instance_id": 351,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_43",
+      "ground_truth": 25.082820998942925,
+      "extracted_answer": 25.082820998942925,
+      "is_correct": true
+    },
+    {
+      "instance_id": 352,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_45",
+      "ground_truth": 1.0531384798564094,
+      "extracted_answer": 1.0531384798564094,
+      "is_correct": true
+    },
+    {
+      "instance_id": 353,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_46",
+      "ground_truth": 9.225428701478213,
+      "extracted_answer": 9.225428701478213,
+      "is_correct": true
+    },
+    {
+      "instance_id": 354,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_47",
+      "ground_truth": 12.217286593193805,
+      "extracted_answer": 12.217286593193805,
+      "is_correct": true
+    },
+    {
+      "instance_id": 355,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_dc_48",
+      "ground_truth": 24.779215470177583,
+      "extracted_answer": 24.779215470177583,
+      "is_correct": true
+    },
+    {
+      "instance_id": 356,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_0",
+      "ground_truth": 10.353041730175224,
+      "extracted_answer": 10.353041730175224,
+      "is_correct": true
+    },
+    {
+      "instance_id": 357,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_1",
+      "ground_truth": 18.120802772495118,
+      "extracted_answer": 18.120802772495118,
+      "is_correct": true
+    },
+    {
+      "instance_id": 358,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_2",
+      "ground_truth": 13.744434510167538,
+      "extracted_answer": 13.744434510167538,
+      "is_correct": true
+    },
+    {
+      "instance_id": 359,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_3",
+      "ground_truth": 10.326095083039483,
+      "extracted_answer": 10.326095083039483,
+      "is_correct": true
+    },
+    {
+      "instance_id": 360,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_4",
+      "ground_truth": 27.86648071344486,
+      "extracted_answer": 27.86648071344486,
+      "is_correct": true
+    },
+    {
+      "instance_id": 361,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_5",
+      "ground_truth": 8.798493256104155,
+      "extracted_answer": 8.798493256104155,
+      "is_correct": true
+    },
+    {
+      "instance_id": 362,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_6",
+      "ground_truth": 4.765996106112149,
+      "extracted_answer": 4.765996106112149,
+      "is_correct": true
+    },
+    {
+      "instance_id": 363,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_7",
+      "ground_truth": 13.638414625897807,
+      "extracted_answer": 13.638414625897807,
+      "is_correct": true
+    },
+    {
+      "instance_id": 364,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_8",
+      "ground_truth": 5.620076693141409,
+      "extracted_answer": 5.620076693141409,
+      "is_correct": true
+    },
+    {
+      "instance_id": 365,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_9",
+      "ground_truth": 12.022835914123716,
+      "extracted_answer": 12.022835914123716,
+      "is_correct": true
+    },
+    {
+      "instance_id": 366,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_10",
+      "ground_truth": 16.255362958822502,
+      "extracted_answer": 16.255362958822502,
+      "is_correct": true
+    },
+    {
+      "instance_id": 367,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_11",
+      "ground_truth": 11.930514186165178,
+      "extracted_answer": 11.930514186165178,
+      "is_correct": true
+    },
+    {
+      "instance_id": 368,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_12",
+      "ground_truth": 28.175767571108935,
+      "extracted_answer": 28.175767571108935,
+      "is_correct": true
+    },
+    {
+      "instance_id": 369,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_13",
+      "ground_truth": 25.913016689725445,
+      "extracted_answer": 25.913016689725445,
+      "is_correct": true
+    },
+    {
+      "instance_id": 370,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_14",
+      "ground_truth": 11.01516024157776,
+      "extracted_answer": 11.01516024157776,
+      "is_correct": true
+    },
+    {
+      "instance_id": 371,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_15",
+      "ground_truth": 17.72487037012262,
+      "extracted_answer": 17.72487037012262,
+      "is_correct": true
+    },
+    {
+      "instance_id": 372,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_16",
+      "ground_truth": 11.486159716432287,
+      "extracted_answer": 11.486159716432287,
+      "is_correct": true
+    },
+    {
+      "instance_id": 373,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_17",
+      "ground_truth": 22.507487025169453,
+      "extracted_answer": 22.507487025169453,
+      "is_correct": true
+    },
+    {
+      "instance_id": 374,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_18",
+      "ground_truth": 19.899016380124042,
+      "extracted_answer": 19.899016380124042,
+      "is_correct": true
+    },
+    {
+      "instance_id": 375,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_19",
+      "ground_truth": 6.047742346821893,
+      "extracted_answer": 6.047742346821893,
+      "is_correct": true
+    },
+    {
+      "instance_id": 376,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_20",
+      "ground_truth": 26.79675360216966,
+      "extracted_answer": 26.79675360216966,
+      "is_correct": true
+    },
+    {
+      "instance_id": 377,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_21",
+      "ground_truth": 16.00910934851539,
+      "extracted_answer": 16.00910934851539,
+      "is_correct": true
+    },
+    {
+      "instance_id": 378,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_22",
+      "ground_truth": 10.785528438506127,
+      "extracted_answer": 10.785528438506127,
+      "is_correct": true
+    },
+    {
+      "instance_id": 379,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_23",
+      "ground_truth": 10.536243743554037,
+      "extracted_answer": 10.536243743554037,
+      "is_correct": true
+    },
+    {
+      "instance_id": 380,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_24",
+      "ground_truth": 16.086729374380354,
+      "extracted_answer": 16.086729374380354,
+      "is_correct": true
+    },
+    {
+      "instance_id": 381,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_25",
+      "ground_truth": 5.3647932213735325,
+      "extracted_answer": 5.3647932213735325,
+      "is_correct": true
+    },
+    {
+      "instance_id": 382,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_26",
+      "ground_truth": 14.394848650028601,
+      "extracted_answer": 14.394848650028601,
+      "is_correct": true
+    },
+    {
+      "instance_id": 383,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_27",
+      "ground_truth": 16.65086794299143,
+      "extracted_answer": 16.65086794299143,
+      "is_correct": true
+    },
+    {
+      "instance_id": 384,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_28",
+      "ground_truth": 13.906530360944027,
+      "extracted_answer": 13.906530360944027,
+      "is_correct": true
+    },
+    {
+      "instance_id": 385,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_29",
+      "ground_truth": 30.279460223156306,
+      "extracted_answer": 30.279460223156306,
+      "is_correct": true
+    },
+    {
+      "instance_id": 386,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_30",
+      "ground_truth": 17.531853104445073,
+      "extracted_answer": 17.531853104445073,
+      "is_correct": true
+    },
+    {
+      "instance_id": 387,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_31",
+      "ground_truth": 12.154319406936118,
+      "extracted_answer": 12.154319406936118,
+      "is_correct": true
+    },
+    {
+      "instance_id": 388,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_32",
+      "ground_truth": 13.033449652292735,
+      "extracted_answer": 13.033449652292735,
+      "is_correct": true
+    },
+    {
+      "instance_id": 389,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_33",
+      "ground_truth": 30.216247249690014,
+      "extracted_answer": 30.216247249690014,
+      "is_correct": true
+    },
+    {
+      "instance_id": 390,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_34",
+      "ground_truth": 14.406491228172946,
+      "extracted_answer": 14.406491228172946,
+      "is_correct": true
+    },
+    {
+      "instance_id": 391,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_35",
+      "ground_truth": 10.1230849501012,
+      "extracted_answer": 10.1230849501012,
+      "is_correct": true
+    },
+    {
+      "instance_id": 392,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_36",
+      "ground_truth": 13.047564757492042,
+      "extracted_answer": 13.047564757492042,
+      "is_correct": true
+    },
+    {
+      "instance_id": 393,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_37",
+      "ground_truth": 20.606809893033045,
+      "extracted_answer": 20.606809893033045,
+      "is_correct": true
+    },
+    {
+      "instance_id": 394,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_38",
+      "ground_truth": 6.3060473367895735,
+      "extracted_answer": 6.3060473367895735,
+      "is_correct": true
+    },
+    {
+      "instance_id": 395,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_39",
+      "ground_truth": 22.069343626460736,
+      "extracted_answer": 22.069343626460736,
+      "is_correct": true
+    },
+    {
+      "instance_id": 396,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_40",
+      "ground_truth": 12.527857206674899,
+      "extracted_answer": 12.527857206674899,
+      "is_correct": true
+    },
+    {
+      "instance_id": 397,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_41",
+      "ground_truth": 10.88066741081344,
+      "extracted_answer": 10.88066741081344,
+      "is_correct": true
+    },
+    {
+      "instance_id": 398,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_42",
+      "ground_truth": 9.61744004955548,
+      "extracted_answer": 9.61744004955548,
+      "is_correct": true
+    },
+    {
+      "instance_id": 399,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_43",
+      "ground_truth": 11.638779464848206,
+      "extracted_answer": 11.638779464848206,
+      "is_correct": true
+    },
+    {
+      "instance_id": 400,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_44",
+      "ground_truth": 19.430886626159563,
+      "extracted_answer": 19.430886626159563,
+      "is_correct": true
+    },
+    {
+      "instance_id": 401,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_45",
+      "ground_truth": 14.111875073731952,
+      "extracted_answer": 14.111875073731952,
+      "is_correct": true
+    },
+    {
+      "instance_id": 402,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_46",
+      "ground_truth": 44.76896054641283,
+      "extracted_answer": 44.76896054641283,
+      "is_correct": true
+    },
+    {
+      "instance_id": 403,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_47",
+      "ground_truth": 14.874983032188538,
+      "extracted_answer": 14.874983032188538,
+      "is_correct": true
+    },
+    {
+      "instance_id": 404,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_48",
+      "ground_truth": 13.19524367073361,
+      "extracted_answer": 13.19524367073361,
+      "is_correct": true
+    },
+    {
+      "instance_id": 405,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_cy_49",
+      "ground_truth": 15.542752684390818,
+      "extracted_answer": 15.542752684390818,
+      "is_correct": true
+    },
+    {
+      "instance_id": 406,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_0",
+      "ground_truth": 15.170333780346692,
+      "extracted_answer": 15.170333780346692,
+      "is_correct": true
+    },
+    {
+      "instance_id": 407,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_1",
+      "ground_truth": 23.81183997336693,
+      "extracted_answer": 23.81183997336693,
+      "is_correct": true
+    },
+    {
+      "instance_id": 408,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_2",
+      "ground_truth": 18.97842095961952,
+      "extracted_answer": 18.97842095961952,
+      "is_correct": true
+    },
+    {
+      "instance_id": 409,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_4",
+      "ground_truth": 13.63995198019586,
+      "extracted_answer": 13.63995198019586,
+      "is_correct": true
+    },
+    {
+      "instance_id": 410,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_5",
+      "ground_truth": 18.6266406191237,
+      "extracted_answer": 18.6266406191237,
+      "is_correct": true
+    },
+    {
+      "instance_id": 411,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_6",
+      "ground_truth": 22.545876027038766,
+      "extracted_answer": 22.545876027038766,
+      "is_correct": true
+    },
+    {
+      "instance_id": 412,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_7",
+      "ground_truth": 5.093761953847876,
+      "extracted_answer": 5.093761953847876,
+      "is_correct": true
+    },
+    {
+      "instance_id": 413,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_8",
+      "ground_truth": 9.927667070055149,
+      "extracted_answer": 9.927667070055149,
+      "is_correct": true
+    },
+    {
+      "instance_id": 414,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_9",
+      "ground_truth": 34.56954104511962,
+      "extracted_answer": 34.56954104511962,
+      "is_correct": true
+    },
+    {
+      "instance_id": 415,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_10",
+      "ground_truth": 22.404383474983227,
+      "extracted_answer": 22.404383474983227,
+      "is_correct": true
+    },
+    {
+      "instance_id": 416,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_12",
+      "ground_truth": 25.625430389723903,
+      "extracted_answer": 25.625430389723903,
+      "is_correct": true
+    },
+    {
+      "instance_id": 417,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_14",
+      "ground_truth": 39.575041179830066,
+      "extracted_answer": 39.575041179830066,
+      "is_correct": true
+    },
+    {
+      "instance_id": 418,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_15",
+      "ground_truth": 17.54777727759904,
+      "extracted_answer": 17.54777727759904,
+      "is_correct": true
+    },
+    {
+      "instance_id": 419,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_16",
+      "ground_truth": 23.673524885429877,
+      "extracted_answer": 23.673524885429877,
+      "is_correct": true
+    },
+    {
+      "instance_id": 420,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_18",
+      "ground_truth": 42.429895222273736,
+      "extracted_answer": 42.429895222273736,
+      "is_correct": true
+    },
+    {
+      "instance_id": 421,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_19",
+      "ground_truth": 57.03244454021179,
+      "extracted_answer": 57.03244454021179,
+      "is_correct": true
+    },
+    {
+      "instance_id": 422,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_20",
+      "ground_truth": 28.734034433545546,
+      "extracted_answer": 28.734034433545546,
+      "is_correct": true
+    },
+    {
+      "instance_id": 423,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_25",
+      "ground_truth": 28.23031473799527,
+      "extracted_answer": 28.23031473799527,
+      "is_correct": true
+    },
+    {
+      "instance_id": 424,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_27",
+      "ground_truth": 32.64802501172446,
+      "extracted_answer": 32.64802501172446,
+      "is_correct": true
+    },
+    {
+      "instance_id": 425,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_29",
+      "ground_truth": 25.567385577686814,
+      "extracted_answer": 25.567385577686814,
+      "is_correct": true
+    },
+    {
+      "instance_id": 426,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_31",
+      "ground_truth": 53.67900697889905,
+      "extracted_answer": 53.67900697889905,
+      "is_correct": true
+    },
+    {
+      "instance_id": 427,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_34",
+      "ground_truth": 18.830007689362116,
+      "extracted_answer": 18.830007689362116,
+      "is_correct": true
+    },
+    {
+      "instance_id": 428,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_35",
+      "ground_truth": 24.20963892798569,
+      "extracted_answer": 24.20963892798569,
+      "is_correct": true
+    },
+    {
+      "instance_id": 429,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_36",
+      "ground_truth": 19.689360757714105,
+      "extracted_answer": 19.689360757714105,
+      "is_correct": true
+    },
+    {
+      "instance_id": 430,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_37",
+      "ground_truth": 23.1010877198264,
+      "extracted_answer": 23.1010877198264,
+      "is_correct": true
+    },
+    {
+      "instance_id": 431,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_38",
+      "ground_truth": 15.066827188893111,
+      "extracted_answer": 15.066827188893111,
+      "is_correct": true
+    },
+    {
+      "instance_id": 432,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_41",
+      "ground_truth": 42.037137364396436,
+      "extracted_answer": 42.037137364396436,
+      "is_correct": true
+    },
+    {
+      "instance_id": 433,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_42",
+      "ground_truth": 20.4838128500413,
+      "extracted_answer": 20.4838128500413,
+      "is_correct": true
+    },
+    {
+      "instance_id": 434,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_43",
+      "ground_truth": 20.852357180214167,
+      "extracted_answer": 20.852357180214167,
+      "is_correct": true
+    },
+    {
+      "instance_id": 435,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_44",
+      "ground_truth": 48.1485371006114,
+      "extracted_answer": 48.1485371006114,
+      "is_correct": true
+    },
+    {
+      "instance_id": 436,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_45",
+      "ground_truth": 36.199910667556466,
+      "extracted_answer": 36.199910667556466,
+      "is_correct": true
+    },
+    {
+      "instance_id": 437,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_46",
+      "ground_truth": 6.7487785956308874,
+      "extracted_answer": 6.7487785956308874,
+      "is_correct": true
+    },
+    {
+      "instance_id": 438,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_47",
+      "ground_truth": 17.889020084037913,
+      "extracted_answer": 17.889020084037913,
+      "is_correct": true
+    },
+    {
+      "instance_id": 439,
+      "graph_id": "small_shortest_path_length_ud_w_sparsegraph_acy_48",
+      "ground_truth": 20.824195627453722,
+      "extracted_answer": 20.824195627453722,
+      "is_correct": true
+    },
+    {
+      "instance_id": 440,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_0",
+      "ground_truth": 27.704616558891324,
+      "extracted_answer": 27.704616558891324,
+      "is_correct": true
+    },
+    {
+      "instance_id": 441,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_1",
+      "ground_truth": 14.461395526260787,
+      "extracted_answer": 14.461395526260787,
+      "is_correct": true
+    },
+    {
+      "instance_id": 442,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_2",
+      "ground_truth": 13.81110011766257,
+      "extracted_answer": 13.81110011766257,
+      "is_correct": true
+    },
+    {
+      "instance_id": 443,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_3",
+      "ground_truth": 10.563229874657278,
+      "extracted_answer": 10.563229874657278,
+      "is_correct": true
+    },
+    {
+      "instance_id": 444,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_4",
+      "ground_truth": 24.29199125851684,
+      "extracted_answer": 24.29199125851684,
+      "is_correct": true
+    },
+    {
+      "instance_id": 445,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_5",
+      "ground_truth": 17.1582482420926,
+      "extracted_answer": 17.1582482420926,
+      "is_correct": true
+    },
+    {
+      "instance_id": 446,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_6",
+      "ground_truth": 13.422963596438843,
+      "extracted_answer": 13.422963596438843,
+      "is_correct": true
+    },
+    {
+      "instance_id": 447,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_7",
+      "ground_truth": 11.931872638403451,
+      "extracted_answer": 11.931872638403451,
+      "is_correct": true
+    },
+    {
+      "instance_id": 448,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_8",
+      "ground_truth": 14.916410719123425,
+      "extracted_answer": 14.916410719123425,
+      "is_correct": true
+    },
+    {
+      "instance_id": 449,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_9",
+      "ground_truth": 18.13615096730942,
+      "extracted_answer": 18.13615096730942,
+      "is_correct": true
+    },
+    {
+      "instance_id": 450,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_10",
+      "ground_truth": 12.017504206851806,
+      "extracted_answer": 12.017504206851806,
+      "is_correct": true
+    },
+    {
+      "instance_id": 451,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_11",
+      "ground_truth": 9.157655292841195,
+      "extracted_answer": 9.157655292841195,
+      "is_correct": true
+    },
+    {
+      "instance_id": 452,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_12",
+      "ground_truth": 11.948851773743801,
+      "extracted_answer": 11.948851773743801,
+      "is_correct": true
+    },
+    {
+      "instance_id": 453,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_13",
+      "ground_truth": 22.544486002116987,
+      "extracted_answer": 22.544486002116987,
+      "is_correct": true
+    },
+    {
+      "instance_id": 454,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_14",
+      "ground_truth": 7.012108619414724,
+      "extracted_answer": 7.012108619414724,
+      "is_correct": true
+    },
+    {
+      "instance_id": 455,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_15",
+      "ground_truth": 16.12342734735305,
+      "extracted_answer": 16.12342734735305,
+      "is_correct": true
+    },
+    {
+      "instance_id": 456,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_16",
+      "ground_truth": 5.65759364518992,
+      "extracted_answer": 5.65759364518992,
+      "is_correct": true
+    },
+    {
+      "instance_id": 457,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_17",
+      "ground_truth": 1.8727994332000204,
+      "extracted_answer": 1.8727994332000204,
+      "is_correct": true
+    },
+    {
+      "instance_id": 458,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_18",
+      "ground_truth": 6.223845003536827,
+      "extracted_answer": 6.223845003536827,
+      "is_correct": true
+    },
+    {
+      "instance_id": 459,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_19",
+      "ground_truth": 15.17101513168043,
+      "extracted_answer": 15.17101513168043,
+      "is_correct": true
+    },
+    {
+      "instance_id": 460,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_20",
+      "ground_truth": 11.481794807103444,
+      "extracted_answer": 11.481794807103444,
+      "is_correct": true
+    },
+    {
+      "instance_id": 461,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_21",
+      "ground_truth": 6.8988581004478755,
+      "extracted_answer": 6.8988581004478755,
+      "is_correct": true
+    },
+    {
+      "instance_id": 462,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_22",
+      "ground_truth": 11.188163821582343,
+      "extracted_answer": 11.188163821582343,
+      "is_correct": true
+    },
+    {
+      "instance_id": 463,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_23",
+      "ground_truth": 26.341637904590293,
+      "extracted_answer": 26.341637904590293,
+      "is_correct": true
+    },
+    {
+      "instance_id": 464,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_24",
+      "ground_truth": 16.068341798990392,
+      "extracted_answer": 16.068341798990392,
+      "is_correct": true
+    },
+    {
+      "instance_id": 465,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_25",
+      "ground_truth": 16.76090252745055,
+      "extracted_answer": 16.76090252745055,
+      "is_correct": true
+    },
+    {
+      "instance_id": 466,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_26",
+      "ground_truth": 16.65191866137189,
+      "extracted_answer": 16.65191866137189,
+      "is_correct": true
+    },
+    {
+      "instance_id": 467,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_27",
+      "ground_truth": 18.91491244849984,
+      "extracted_answer": 18.91491244849984,
+      "is_correct": true
+    },
+    {
+      "instance_id": 468,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_28",
+      "ground_truth": 5.062182507394422,
+      "extracted_answer": 5.062182507394422,
+      "is_correct": true
+    },
+    {
+      "instance_id": 469,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_29",
+      "ground_truth": 9.440394807677567,
+      "extracted_answer": 9.440394807677567,
+      "is_correct": true
+    },
+    {
+      "instance_id": 470,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_30",
+      "ground_truth": 13.434870072989412,
+      "extracted_answer": 13.434870072989412,
+      "is_correct": true
+    },
+    {
+      "instance_id": 471,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_31",
+      "ground_truth": 9.998446060432823,
+      "extracted_answer": 9.998446060432823,
+      "is_correct": true
+    },
+    {
+      "instance_id": 472,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_32",
+      "ground_truth": 15.387449289153384,
+      "extracted_answer": 15.387449289153384,
+      "is_correct": true
+    },
+    {
+      "instance_id": 473,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_33",
+      "ground_truth": 12.87773700623788,
+      "extracted_answer": 12.87773700623788,
+      "is_correct": true
+    },
+    {
+      "instance_id": 474,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_34",
+      "ground_truth": 16.689009970760615,
+      "extracted_answer": 16.689009970760615,
+      "is_correct": true
+    },
+    {
+      "instance_id": 475,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_35",
+      "ground_truth": 8.826272573043138,
+      "extracted_answer": 8.826272573043138,
+      "is_correct": true
+    },
+    {
+      "instance_id": 476,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_36",
+      "ground_truth": 20.784074260558732,
+      "extracted_answer": 20.784074260558732,
+      "is_correct": true
+    },
+    {
+      "instance_id": 477,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_37",
+      "ground_truth": 14.084641886965036,
+      "extracted_answer": 14.084641886965036,
+      "is_correct": true
+    },
+    {
+      "instance_id": 478,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_38",
+      "ground_truth": 20.885655078601594,
+      "extracted_answer": 20.885655078601594,
+      "is_correct": true
+    },
+    {
+      "instance_id": 479,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_39",
+      "ground_truth": 11.765565837392797,
+      "extracted_answer": 11.765565837392797,
+      "is_correct": true
+    },
+    {
+      "instance_id": 480,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_40",
+      "ground_truth": 9.05871711106839,
+      "extracted_answer": 9.05871711106839,
+      "is_correct": true
+    },
+    {
+      "instance_id": 481,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_41",
+      "ground_truth": 14.731008402436098,
+      "extracted_answer": 14.731008402436098,
+      "is_correct": true
+    },
+    {
+      "instance_id": 482,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_42",
+      "ground_truth": 11.26132204259536,
+      "extracted_answer": 11.26132204259536,
+      "is_correct": true
+    },
+    {
+      "instance_id": 483,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_43",
+      "ground_truth": 15.675477916317597,
+      "extracted_answer": 15.675477916317597,
+      "is_correct": true
+    },
+    {
+      "instance_id": 484,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_44",
+      "ground_truth": 7.028245757650705,
+      "extracted_answer": 7.028245757650705,
+      "is_correct": true
+    },
+    {
+      "instance_id": 485,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_45",
+      "ground_truth": 22.36825170677305,
+      "extracted_answer": 22.36825170677305,
+      "is_correct": true
+    },
+    {
+      "instance_id": 486,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_46",
+      "ground_truth": 7.5498674297657935,
+      "extracted_answer": 7.5498674297657935,
+      "is_correct": true
+    },
+    {
+      "instance_id": 487,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_47",
+      "ground_truth": 14.071341127436401,
+      "extracted_answer": 14.071341127436401,
+      "is_correct": true
+    },
+    {
+      "instance_id": 488,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_48",
+      "ground_truth": 4.627786123853941,
+      "extracted_answer": 4.627786123853941,
+      "is_correct": true
+    },
+    {
+      "instance_id": 489,
+      "graph_id": "small_shortest_path_length_ud_w_smallworldgraph_cy_49",
+      "ground_truth": 2.9576017903706324,
+      "extracted_answer": 2.9576017903706324,
+      "is_correct": true
+    },
+    {
+      "instance_id": 490,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_0",
+      "ground_truth": 22.981323913918416,
+      "extracted_answer": 22.981323913918416,
+      "is_correct": true
+    },
+    {
+      "instance_id": 491,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_1",
+      "ground_truth": 23.616161031627396,
+      "extracted_answer": 23.616161031627396,
+      "is_correct": true
+    },
+    {
+      "instance_id": 492,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_2",
+      "ground_truth": 3.3676059805855623,
+      "extracted_answer": 3.3676059805855623,
+      "is_correct": true
+    },
+    {
+      "instance_id": 493,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_3",
+      "ground_truth": 26.391080876339405,
+      "extracted_answer": 26.391080876339405,
+      "is_correct": true
+    },
+    {
+      "instance_id": 494,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_4",
+      "ground_truth": 25.01712641405779,
+      "extracted_answer": 25.01712641405779,
+      "is_correct": true
+    },
+    {
+      "instance_id": 495,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_5",
+      "ground_truth": 29.62869251378091,
+      "extracted_answer": 29.62869251378091,
+      "is_correct": true
+    },
+    {
+      "instance_id": 496,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_6",
+      "ground_truth": 28.40453150277718,
+      "extracted_answer": 28.40453150277718,
+      "is_correct": true
+    },
+    {
+      "instance_id": 497,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_7",
+      "ground_truth": 37.32262404554564,
+      "extracted_answer": 37.32262404554564,
+      "is_correct": true
+    },
+    {
+      "instance_id": 498,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_8",
+      "ground_truth": 23.680423197892296,
+      "extracted_answer": 23.680423197892296,
+      "is_correct": true
+    },
+    {
+      "instance_id": 499,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_9",
+      "ground_truth": 5.56878569839421,
+      "extracted_answer": 5.56878569839421,
+      "is_correct": true
+    },
+    {
+      "instance_id": 500,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_10",
+      "ground_truth": 63.00227709276974,
+      "extracted_answer": 63.00227709276974,
+      "is_correct": true
+    },
+    {
+      "instance_id": 501,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_11",
+      "ground_truth": 27.907842512211246,
+      "extracted_answer": 27.907842512211246,
+      "is_correct": true
+    },
+    {
+      "instance_id": 502,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_12",
+      "ground_truth": 20.906713828160157,
+      "extracted_answer": 20.906713828160157,
+      "is_correct": true
+    },
+    {
+      "instance_id": 503,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_13",
+      "ground_truth": 31.19328318656777,
+      "extracted_answer": 31.19328318656777,
+      "is_correct": true
+    },
+    {
+      "instance_id": 504,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_14",
+      "ground_truth": 5.873766555808312,
+      "extracted_answer": 5.873766555808312,
+      "is_correct": true
+    },
+    {
+      "instance_id": 505,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_15",
+      "ground_truth": 27.876297345880214,
+      "extracted_answer": 27.876297345880214,
+      "is_correct": true
+    },
+    {
+      "instance_id": 506,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_16",
+      "ground_truth": 20.458972862370185,
+      "extracted_answer": 20.458972862370185,
+      "is_correct": true
+    },
+    {
+      "instance_id": 507,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_17",
+      "ground_truth": 46.064644135112445,
+      "extracted_answer": 46.064644135112445,
+      "is_correct": true
+    },
+    {
+      "instance_id": 508,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_18",
+      "ground_truth": 12.87948403291173,
+      "extracted_answer": 12.87948403291173,
+      "is_correct": true
+    },
+    {
+      "instance_id": 509,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_19",
+      "ground_truth": 49.58810423854946,
+      "extracted_answer": 49.58810423854946,
+      "is_correct": true
+    },
+    {
+      "instance_id": 510,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_20",
+      "ground_truth": 12.071586375198084,
+      "extracted_answer": 12.071586375198084,
+      "is_correct": true
+    },
+    {
+      "instance_id": 511,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_21",
+      "ground_truth": 36.651355214488575,
+      "extracted_answer": 36.651355214488575,
+      "is_correct": true
+    },
+    {
+      "instance_id": 512,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_22",
+      "ground_truth": 17.721127921978997,
+      "extracted_answer": 17.721127921978997,
+      "is_correct": true
+    },
+    {
+      "instance_id": 513,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_23",
+      "ground_truth": 19.447854927721597,
+      "extracted_answer": 19.447854927721597,
+      "is_correct": true
+    },
+    {
+      "instance_id": 514,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_24",
+      "ground_truth": 9.298031433667617,
+      "extracted_answer": 9.298031433667617,
+      "is_correct": true
+    },
+    {
+      "instance_id": 515,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_25",
+      "ground_truth": 41.27879223313947,
+      "extracted_answer": 41.27879223313947,
+      "is_correct": true
+    },
+    {
+      "instance_id": 516,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_26",
+      "ground_truth": 14.39793657534155,
+      "extracted_answer": 14.39793657534155,
+      "is_correct": true
+    },
+    {
+      "instance_id": 517,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_27",
+      "ground_truth": 3.43751897618369,
+      "extracted_answer": 3.43751897618369,
+      "is_correct": true
+    },
+    {
+      "instance_id": 518,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_28",
+      "ground_truth": 34.34570503258897,
+      "extracted_answer": 34.34570503258897,
+      "is_correct": true
+    },
+    {
+      "instance_id": 519,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_29",
+      "ground_truth": 31.880130418108852,
+      "extracted_answer": 31.880130418108852,
+      "is_correct": true
+    },
+    {
+      "instance_id": 520,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_30",
+      "ground_truth": 43.279118361482894,
+      "extracted_answer": 43.279118361482894,
+      "is_correct": true
+    },
+    {
+      "instance_id": 521,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_31",
+      "ground_truth": 47.946913243560914,
+      "extracted_answer": 47.946913243560914,
+      "is_correct": true
+    },
+    {
+      "instance_id": 522,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_32",
+      "ground_truth": 7.35373330404215,
+      "extracted_answer": 7.35373330404215,
+      "is_correct": true
+    },
+    {
+      "instance_id": 523,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_33",
+      "ground_truth": 15.689135802427703,
+      "extracted_answer": 15.689135802427703,
+      "is_correct": true
+    },
+    {
+      "instance_id": 524,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_34",
+      "ground_truth": 23.964026496622278,
+      "extracted_answer": 23.964026496622278,
+      "is_correct": true
+    },
+    {
+      "instance_id": 525,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_35",
+      "ground_truth": 41.48734071045234,
+      "extracted_answer": 41.48734071045234,
+      "is_correct": true
+    },
+    {
+      "instance_id": 526,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_36",
+      "ground_truth": 41.660600484700815,
+      "extracted_answer": 41.660600484700815,
+      "is_correct": true
+    },
+    {
+      "instance_id": 527,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_37",
+      "ground_truth": 32.23952053631725,
+      "extracted_answer": 32.23952053631725,
+      "is_correct": true
+    },
+    {
+      "instance_id": 528,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_38",
+      "ground_truth": 46.98443343171883,
+      "extracted_answer": 46.98443343171883,
+      "is_correct": true
+    },
+    {
+      "instance_id": 529,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_39",
+      "ground_truth": 29.91915847989945,
+      "extracted_answer": 29.91915847989945,
+      "is_correct": true
+    },
+    {
+      "instance_id": 530,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_40",
+      "ground_truth": 15.275779142549586,
+      "extracted_answer": 15.275779142549586,
+      "is_correct": true
+    },
+    {
+      "instance_id": 531,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_41",
+      "ground_truth": 14.052594392008173,
+      "extracted_answer": 14.052594392008173,
+      "is_correct": true
+    },
+    {
+      "instance_id": 532,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_42",
+      "ground_truth": 15.308896632070692,
+      "extracted_answer": 15.308896632070692,
+      "is_correct": true
+    },
+    {
+      "instance_id": 533,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_43",
+      "ground_truth": 2.2758751665872343,
+      "extracted_answer": 2.2758751665872343,
+      "is_correct": true
+    },
+    {
+      "instance_id": 534,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_44",
+      "ground_truth": 17.75573405275426,
+      "extracted_answer": 17.75573405275426,
+      "is_correct": true
+    },
+    {
+      "instance_id": 535,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_45",
+      "ground_truth": 17.722865791282363,
+      "extracted_answer": 17.722865791282363,
+      "is_correct": true
+    },
+    {
+      "instance_id": 536,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_46",
+      "ground_truth": 9.723010812408646,
+      "extracted_answer": 9.723010812408646,
+      "is_correct": true
+    },
+    {
+      "instance_id": 537,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_47",
+      "ground_truth": 19.316134091667244,
+      "extracted_answer": 19.316134091667244,
+      "is_correct": true
+    },
+    {
+      "instance_id": 538,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_48",
+      "ground_truth": 20.67597717278176,
+      "extracted_answer": 20.67597717278176,
+      "is_correct": true
+    },
+    {
+      "instance_id": 539,
+      "graph_id": "small_shortest_path_length_ud_w_planargraph_cy_49",
+      "ground_truth": 28.7709572718287,
+      "extracted_answer": 28.7709572718287,
+      "is_correct": true
+    },
+    {
+      "instance_id": 540,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_0",
+      "ground_truth": 3.2619370754100614,
+      "extracted_answer": 3.2619370754100614,
+      "is_correct": true
+    },
+    {
+      "instance_id": 541,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_1",
+      "ground_truth": 3.2092514802259844,
+      "extracted_answer": 3.2092514802259844,
+      "is_correct": true
+    },
+    {
+      "instance_id": 542,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_2",
+      "ground_truth": 3.3738917203673355,
+      "extracted_answer": 3.3738917203673355,
+      "is_correct": true
+    },
+    {
+      "instance_id": 543,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_3",
+      "ground_truth": 2.7763698799442382,
+      "extracted_answer": 2.7763698799442382,
+      "is_correct": true
+    },
+    {
+      "instance_id": 544,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_4",
+      "ground_truth": 3.755932568515841,
+      "extracted_answer": 3.755932568515841,
+      "is_correct": true
+    },
+    {
+      "instance_id": 545,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_5",
+      "ground_truth": 4.040780854733401,
+      "extracted_answer": 4.040780854733401,
+      "is_correct": true
+    },
+    {
+      "instance_id": 546,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_6",
+      "ground_truth": 4.292207256450313,
+      "extracted_answer": 4.292207256450313,
+      "is_correct": true
+    },
+    {
+      "instance_id": 547,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_7",
+      "ground_truth": 3.6745150254491667,
+      "extracted_answer": 3.6745150254491667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 548,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_8",
+      "ground_truth": 3.0513788724895594,
+      "extracted_answer": 3.0513788724895594,
+      "is_correct": true
+    },
+    {
+      "instance_id": 549,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_9",
+      "ground_truth": 3.181201721556634,
+      "extracted_answer": 3.181201721556634,
+      "is_correct": true
+    },
+    {
+      "instance_id": 550,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_10",
+      "ground_truth": 3.001659750139443,
+      "extracted_answer": 3.001659750139443,
+      "is_correct": true
+    },
+    {
+      "instance_id": 551,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_11",
+      "ground_truth": 4.699511431626805,
+      "extracted_answer": 4.699511431626805,
+      "is_correct": true
+    },
+    {
+      "instance_id": 552,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_12",
+      "ground_truth": 4.201641618495543,
+      "extracted_answer": 4.201641618495543,
+      "is_correct": true
+    },
+    {
+      "instance_id": 553,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_13",
+      "ground_truth": 1.2194695666441178,
+      "extracted_answer": 1.2194695666441178,
+      "is_correct": true
+    },
+    {
+      "instance_id": 554,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_14",
+      "ground_truth": 3.4558868525890167,
+      "extracted_answer": 3.4558868525890167,
+      "is_correct": true
+    },
+    {
+      "instance_id": 555,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_15",
+      "ground_truth": 3.4725086883517555,
+      "extracted_answer": 3.4725086883517555,
+      "is_correct": true
+    },
+    {
+      "instance_id": 556,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_16",
+      "ground_truth": 1.1877739252534314,
+      "extracted_answer": 1.1877739252534314,
+      "is_correct": true
+    },
+    {
+      "instance_id": 557,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_17",
+      "ground_truth": 2.8703174165073966,
+      "extracted_answer": 2.8703174165073966,
+      "is_correct": true
+    },
+    {
+      "instance_id": 558,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_18",
+      "ground_truth": 1.5744292171387044,
+      "extracted_answer": 1.5744292171387044,
+      "is_correct": true
+    },
+    {
+      "instance_id": 559,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_19",
+      "ground_truth": 2.8250459999274344,
+      "extracted_answer": 2.8250459999274344,
+      "is_correct": true
+    },
+    {
+      "instance_id": 560,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_20",
+      "ground_truth": 2.152327904384232,
+      "extracted_answer": 2.152327904384232,
+      "is_correct": true
+    },
+    {
+      "instance_id": 561,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_21",
+      "ground_truth": 5.476669000977114,
+      "extracted_answer": 5.476669000977114,
+      "is_correct": true
+    },
+    {
+      "instance_id": 562,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_22",
+      "ground_truth": 4.1494609287637285,
+      "extracted_answer": 4.1494609287637285,
+      "is_correct": true
+    },
+    {
+      "instance_id": 563,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_23",
+      "ground_truth": 2.9545699147239133,
+      "extracted_answer": 2.9545699147239133,
+      "is_correct": true
+    },
+    {
+      "instance_id": 564,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_24",
+      "ground_truth": 1.1979771018703387,
+      "extracted_answer": 1.1979771018703387,
+      "is_correct": true
+    },
+    {
+      "instance_id": 565,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_25",
+      "ground_truth": 3.3183103666577987,
+      "extracted_answer": 3.3183103666577987,
+      "is_correct": true
+    },
+    {
+      "instance_id": 566,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_26",
+      "ground_truth": 3.7572002917119245,
+      "extracted_answer": 3.7572002917119245,
+      "is_correct": true
+    },
+    {
+      "instance_id": 567,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_27",
+      "ground_truth": 3.430639220254978,
+      "extracted_answer": 3.430639220254978,
+      "is_correct": true
+    },
+    {
+      "instance_id": 568,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_28",
+      "ground_truth": 3.075767856997678,
+      "extracted_answer": 3.075767856997678,
+      "is_correct": true
+    },
+    {
+      "instance_id": 569,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_29",
+      "ground_truth": 3.5379297563610734,
+      "extracted_answer": 3.5379297563610734,
+      "is_correct": true
+    },
+    {
+      "instance_id": 570,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_30",
+      "ground_truth": 3.2738898816756525,
+      "extracted_answer": 3.2738898816756525,
+      "is_correct": true
+    },
+    {
+      "instance_id": 571,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_31",
+      "ground_truth": 3.8912958081234663,
+      "extracted_answer": 3.8912958081234663,
+      "is_correct": true
+    },
+    {
+      "instance_id": 572,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_32",
+      "ground_truth": 3.2217751991422063,
+      "extracted_answer": 3.2217751991422063,
+      "is_correct": true
+    },
+    {
+      "instance_id": 573,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_33",
+      "ground_truth": 3.6375412317368503,
+      "extracted_answer": 3.6375412317368503,
+      "is_correct": true
+    },
+    {
+      "instance_id": 574,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_34",
+      "ground_truth": 5.949886778755051,
+      "extracted_answer": 5.949886778755051,
+      "is_correct": true
+    },
+    {
+      "instance_id": 575,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_35",
+      "ground_truth": 3.504660108424901,
+      "extracted_answer": 3.504660108424901,
+      "is_correct": true
+    },
+    {
+      "instance_id": 576,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_36",
+      "ground_truth": 3.935940003563438,
+      "extracted_answer": 3.935940003563438,
+      "is_correct": true
+    },
+    {
+      "instance_id": 577,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_37",
+      "ground_truth": 3.9444453865856945,
+      "extracted_answer": 3.9444453865856945,
+      "is_correct": true
+    },
+    {
+      "instance_id": 578,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_38",
+      "ground_truth": 4.6326076023409755,
+      "extracted_answer": 4.6326076023409755,
+      "is_correct": true
+    },
+    {
+      "instance_id": 579,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_39",
+      "ground_truth": 2.7280753324171405,
+      "extracted_answer": 2.7280753324171405,
+      "is_correct": true
+    },
+    {
+      "instance_id": 580,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_40",
+      "ground_truth": 3.0446296030308657,
+      "extracted_answer": 3.0446296030308657,
+      "is_correct": true
+    },
+    {
+      "instance_id": 581,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_41",
+      "ground_truth": 3.590605937244365,
+      "extracted_answer": 3.590605937244365,
+      "is_correct": true
+    },
+    {
+      "instance_id": 582,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_42",
+      "ground_truth": 4.314275846048756,
+      "extracted_answer": 4.314275846048756,
+      "is_correct": true
+    },
+    {
+      "instance_id": 583,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_43",
+      "ground_truth": 3.6835219235833074,
+      "extracted_answer": 3.6835219235833074,
+      "is_correct": true
+    },
+    {
+      "instance_id": 584,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_44",
+      "ground_truth": 2.3455243030572497,
+      "extracted_answer": 2.3455243030572497,
+      "is_correct": true
+    },
+    {
+      "instance_id": 585,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_45",
+      "ground_truth": 3.489822883095833,
+      "extracted_answer": 3.489822883095833,
+      "is_correct": true
+    },
+    {
+      "instance_id": 586,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_46",
+      "ground_truth": 3.0647206002711713,
+      "extracted_answer": 3.0647206002711713,
+      "is_correct": true
+    },
+    {
+      "instance_id": 587,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_47",
+      "ground_truth": 2.6109760388810144,
+      "extracted_answer": 2.6109760388810144,
+      "is_correct": true
+    },
+    {
+      "instance_id": 588,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_48",
+      "ground_truth": 4.405628565399866,
+      "extracted_answer": 4.405628565399866,
+      "is_correct": true
+    },
+    {
+      "instance_id": 589,
+      "graph_id": "small_shortest_path_length_ud_w_densegraph_cy_49",
+      "ground_truth": 3.3067953022292516,
+      "extracted_answer": 3.3067953022292516,
+      "is_correct": true
+    }
+  ],
+  "statistics": {
+    "total_instances": 590,
+    "correct_count": 590,
+    "correct_rate": 1.0,
+    "error_count": 0
+  }
+}

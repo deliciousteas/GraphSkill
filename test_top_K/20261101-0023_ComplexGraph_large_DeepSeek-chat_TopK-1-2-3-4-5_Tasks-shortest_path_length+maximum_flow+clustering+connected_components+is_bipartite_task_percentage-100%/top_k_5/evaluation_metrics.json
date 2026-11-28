@@ -1,0 +1,95 @@
+{
+  "task_metrics": {
+    "clustering_weighted_True_directed_True": {
+      "total_instances": 27,
+      "correct_count": 27,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "maximum_flow_weighted_True_directed_True": {
+      "total_instances": 11,
+      "correct_count": 11,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "shortest_path_length_weighted_True_directed_True": {
+      "total_instances": 11,
+      "correct_count": 11,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "clustering_weighted_False_directed_True": {
+      "total_instances": 27,
+      "correct_count": 27,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "is_bipartite_weighted_False_directed_True": {
+      "total_instances": 45,
+      "correct_count": 45,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "clustering_weighted_True_directed_False": {
+      "total_instances": 27,
+      "correct_count": 27,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "maximum_flow_weighted_True_directed_False": {
+      "total_instances": 44,
+      "correct_count": 44,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "shortest_path_length_weighted_True_directed_False": {
+      "total_instances": 43,
+      "correct_count": 43,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "clustering_weighted_False_directed_False": {
+      "total_instances": 27,
+      "correct_count": 27,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "connected_components_weighted_False_directed_False": {
+      "total_instances": 45,
+      "correct_count": 45,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "is_bipartite_weighted_False_directed_False": {
+      "total_instances": 45,
+      "correct_count": 45,
+      "correct_rate": 1.0,
+      "error_count": 0
+    }
+  },
+  "overall_metrics": {
+    "total_tasks": 11,
+    "total_instances": 352,
+    "total_correct": 352,
+    "overall_valid_accuracy": 19.4798007747648,
+    "overall_accuracy": 100.0
+  },
+  "per_task_accuracy": {
+    "clustering_weighted_True_directed_True": 1.0,
+    "maximum_flow_weighted_True_directed_True": 1.0,
+    "shortest_path_length_weighted_True_directed_True": 1.0,
+    "clustering_weighted_False_directed_True": 1.0,
+    "is_bipartite_weighted_False_directed_True": 1.0,
+    "clustering_weighted_True_directed_False": 1.0,
+    "maximum_flow_weighted_True_directed_False": 1.0,
+    "shortest_path_length_weighted_True_directed_False": 1.0,
+    "clustering_weighted_False_directed_False": 1.0,
+    "connected_components_weighted_False_directed_False": 1.0,
+    "is_bipartite_weighted_False_directed_False": 1.0
+  },
+  "model": "deepseek-chat",
+  "dataset": "large",
+  "top_k": 5,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42
+}

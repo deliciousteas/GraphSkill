@@ -1,0 +1,1083 @@
+{
+  "task_name": "highest_clustered_node_in_shortest_path",
+  "weighted": false,
+  "directed": false,
+  "question_text": "You are given an undirected, unweighted graph represented by an edge list and two designated nodes s and t. Your goal is to identify the nodes on any shortest path from s to t that maximize local clustering, with ties broken by proximity to s.\n\nA shortest s–t path is any path with the minimum number of edges among all s–t paths. Let V_{s,t} be the union of all nodes that appear on at least one shortest s–t path. For any node v, let Γ(v) be its neighbor set, k_v = |Γ(v)|, and E_v the number of edges whose endpoints are both in Γ(v); define the local clustering coefficient C(v) as 0 if k_v < 2, otherwise C(v) = 2*E_v/(k_v*(k_v−1)). Let C_max be the maximum C(v) over v in V_{s,t}, and let B = { v in V_{s,t} | C(v) = C_max }. Define d(s, v) as the minimum number of edges in a path from s to v.\n\nReturn the nodes in B in ascending order of d(s, v); if no path exists between s and t, return null.",
+  "generated_code": "import networkx as nx\n\n\ndef solve(edge_list, s=15, t=41):\n    try:\n        G = nx.Graph()\n        G.add_edges_from(edge_list)\n\n        if s not in G or t not in G:\n            return None\n\n        if not nx.has_path(G, s, t):\n            return None\n\n        # All shortest paths from s to t\n        all_paths = list(nx.all_shortest_paths(G, s, t))\n\n        # Union of nodes on any shortest s-t path\n        V_st = set()\n        for path in all_paths:\n            V_st.update(path)\n\n        # Distances from s\n        dist_s = nx.single_source_shortest_path_length(G, s)\n\n        # Local clustering coefficients\n        clustering = nx.clustering(G)\n\n        # Max clustering among V_st\n        C_max = max(clustering[v] for v in V_st)\n\n        # Nodes achieving max clustering\n        B = [v for v in V_st if clustering[v] == C_max]\n\n        # Sort by distance from s (ascending)\n        B.sort(key=lambda v: dist_s[v])\n\n        return B\n\n    except Exception:\n        return None",
+  "top_k": 2,
+  "task_instance_percentage": 10,
+  "sampling_seed": 42,
+  "sampled_instance_count": 58,
+  "retrieved_docs": [
+    "No documentation retrieved"
+  ],
+  "retrieved_docs_count": 1,
+  "retrieval_time": 55.98939532000077,
+  "retrieval_evaluation": {
+    "required": 2,
+    "predicted": 1,
+    "hit": 0,
+    "all_hit": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+  },
+  "estimated_input_tokens": 31139,
+  "estimated_output_tokens": 1750,
+  "code_generation_time": 1.639753629999177,
+  "total_time": 57.629148949999944,
+  "predictions": [
+    {
+      "instance_id": 0,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_densegraph_cy_39",
+      "ground_truth": [
+        52
+      ],
+      "extracted_answer": [
+        52
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 1,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_sparsegraph_c_3",
+      "ground_truth": [
+        9,
+        14
+      ],
+      "extracted_answer": [
+        9,
+        14
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 2,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_cy_2",
+      "ground_truth": [
+        13
+      ],
+      "extracted_answer": [
+        13
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 3,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_densegraph_cy_48",
+      "ground_truth": [
+        32
+      ],
+      "extracted_answer": [
+        32
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 4,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_densegraph_cy_25",
+      "ground_truth": [
+        1
+      ],
+      "extracted_answer": [
+        1
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 5,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_erdosrenyigraph_acy_29",
+      "ground_truth": [
+        1
+      ],
+      "extracted_answer": [
+        1
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 6,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_planargraph_cy_45",
+      "ground_truth": [
+        40,
+        41,
+        30,
+        42,
+        20,
+        31,
+        32,
+        10,
+        43,
+        21,
+        33,
+        11,
+        22,
+        12,
+        23,
+        13
+      ],
+      "extracted_answer": [
+        40,
+        41,
+        30,
+        42,
+        20,
+        31,
+        32,
+        10,
+        43,
+        21,
+        33,
+        11,
+        22,
+        12,
+        23,
+        13
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 7,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_completegraph_cy_14",
+      "ground_truth": [
+        47,
+        18
+      ],
+      "extracted_answer": [
+        47,
+        18
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 8,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_smallworldgraph_cy_24",
+      "ground_truth": [
+        35
+      ],
+      "extracted_answer": [
+        35
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 9,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_cy_36",
+      "ground_truth": [
+        25
+      ],
+      "extracted_answer": [
+        25
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 10,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_cy_25",
+      "ground_truth": [
+        36
+      ],
+      "extracted_answer": [
+        36
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 11,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_c_27",
+      "ground_truth": [
+        36,
+        9,
+        0,
+        4,
+        6
+      ],
+      "extracted_answer": [
+        36,
+        9,
+        0,
+        4,
+        6
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 12,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_planargraph_cy_32",
+      "ground_truth": [
+        74,
+        75,
+        63,
+        64,
+        76,
+        52,
+        65,
+        41,
+        53,
+        42,
+        54,
+        30,
+        43,
+        31,
+        32
+      ],
+      "extracted_answer": [
+        74,
+        75,
+        63,
+        64,
+        76,
+        52,
+        65,
+        41,
+        53,
+        42,
+        54,
+        30,
+        43,
+        31,
+        32
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 13,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_completegraph_cy_42",
+      "ground_truth": [
+        49,
+        3
+      ],
+      "extracted_answer": [
+        49,
+        3
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 14,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_completegraph_cy_40",
+      "ground_truth": [
+        190,
+        73
+      ],
+      "extracted_answer": [
+        190,
+        73
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 15,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_densegraph_cy_1",
+      "ground_truth": [
+        89
+      ],
+      "extracted_answer": [
+        89
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 16,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_densegraph_cy_47",
+      "ground_truth": [
+        19
+      ],
+      "extracted_answer": [
+        19
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 17,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_planargraph_cy_48",
+      "ground_truth": [
+        93,
+        83,
+        94,
+        73,
+        84,
+        63,
+        74,
+        53,
+        64,
+        43,
+        54,
+        33,
+        44,
+        23,
+        34,
+        13,
+        24,
+        3,
+        14,
+        4
+      ],
+      "extracted_answer": [
+        93,
+        83,
+        94,
+        73,
+        84,
+        63,
+        74,
+        53,
+        64,
+        43,
+        54,
+        33,
+        44,
+        23,
+        34,
+        13,
+        24,
+        3,
+        14,
+        4
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 18,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_planargraph_cy_11",
+      "ground_truth": [
+        17,
+        18,
+        25,
+        19,
+        26,
+        20,
+        27,
+        21,
+        28,
+        22,
+        29,
+        23,
+        30,
+        31
+      ],
+      "extracted_answer": [
+        17,
+        18,
+        25,
+        19,
+        26,
+        20,
+        27,
+        21,
+        28,
+        22,
+        29,
+        23,
+        30,
+        31
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 19,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_completegraph_cy_39",
+      "ground_truth": [
+        29,
+        25
+      ],
+      "extracted_answer": [
+        29,
+        25
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 20,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_regulargraph_cy_28",
+      "ground_truth": [
+        39,
+        10,
+        14,
+        28
+      ],
+      "extracted_answer": [
+        39,
+        10,
+        14,
+        28
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 21,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_regulargraph_acy_39",
+      "ground_truth": [
+        119,
+        121,
+        133,
+        81,
+        45,
+        2,
+        31,
+        51,
+        25,
+        95,
+        125,
+        58,
+        117,
+        28,
+        88,
+        23
+      ],
+      "extracted_answer": [
+        119,
+        121,
+        133,
+        81,
+        45,
+        2,
+        31,
+        51,
+        25,
+        95,
+        125,
+        58,
+        117,
+        28,
+        88,
+        23
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 22,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_smallworldgraph_cy_11",
+      "ground_truth": [
+        10
+      ],
+      "extracted_answer": [
+        10
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 23,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_regulargraph_acy_20",
+      "ground_truth": [
+        87,
+        107,
+        8,
+        89,
+        32,
+        115,
+        120,
+        12,
+        104,
+        73,
+        96,
+        105,
+        109,
+        23,
+        68,
+        1,
+        99,
+        51,
+        88,
+        80,
+        67,
+        79,
+        3,
+        39,
+        58,
+        110,
+        108,
+        78,
+        20,
+        103,
+        27,
+        77,
+        98,
+        90,
+        112,
+        106,
+        30,
+        26,
+        36,
+        43,
+        63,
+        22,
+        15,
+        10
+      ],
+      "extracted_answer": [
+        87,
+        107,
+        8,
+        89,
+        32,
+        115,
+        120,
+        12,
+        104,
+        73,
+        96,
+        105,
+        109,
+        23,
+        68,
+        1,
+        99,
+        51,
+        88,
+        80,
+        67,
+        79,
+        3,
+        39,
+        58,
+        110,
+        108,
+        78,
+        20,
+        103,
+        27,
+        77,
+        98,
+        90,
+        112,
+        106,
+        30,
+        26,
+        36,
+        43,
+        63,
+        22,
+        15,
+        10
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 24,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_planargraph_cy_38",
+      "ground_truth": [
+        64,
+        65,
+        76,
+        77,
+        88,
+        100,
+        89,
+        101
+      ],
+      "extracted_answer": [
+        64,
+        65,
+        76,
+        77,
+        88,
+        100,
+        89,
+        101
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 25,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_cy_33",
+      "ground_truth": [
+        34
+      ],
+      "extracted_answer": [
+        34
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 26,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_c_48",
+      "ground_truth": [
+        19,
+        11,
+        18
+      ],
+      "extracted_answer": [
+        19,
+        11,
+        18
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 27,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_regulargraph_acy_11",
+      "ground_truth": [
+        10,
+        57,
+        77
+      ],
+      "extracted_answer": [
+        10,
+        57,
+        77
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 28,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_erdosrenyigraph_acy_15",
+      "ground_truth": [
+        15,
+        18
+      ],
+      "extracted_answer": [
+        15,
+        18
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 29,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_sparsegraph_cy_10",
+      "ground_truth": [
+        41
+      ],
+      "extracted_answer": [
+        41
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 30,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_sparsegraph_cy_8",
+      "ground_truth": [
+        110
+      ],
+      "extracted_answer": [
+        110
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 31,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_c_14",
+      "ground_truth": [
+        61,
+        49,
+        11,
+        3,
+        1
+      ],
+      "extracted_answer": [
+        61,
+        49,
+        11,
+        3,
+        1
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 32,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_erdosrenyigraph_cy_7",
+      "ground_truth": [
+        22
+      ],
+      "extracted_answer": [
+        22
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 33,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_erdosrenyigraph_cy_41",
+      "ground_truth": [
+        7
+      ],
+      "extracted_answer": [
+        7
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 34,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_erdosrenyigraph_cy_34",
+      "ground_truth": [
+        45
+      ],
+      "extracted_answer": [
+        45
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 35,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_regulargraph_cy_14",
+      "ground_truth": [
+        123,
+        118,
+        85,
+        50,
+        28
+      ],
+      "extracted_answer": [
+        123,
+        118,
+        85,
+        50,
+        28
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 36,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_erdosrenyigraph_acy_5",
+      "ground_truth": [
+        17,
+        56,
+        30,
+        44,
+        15,
+        3,
+        49,
+        14,
+        2
+      ],
+      "extracted_answer": [
+        17,
+        56,
+        30,
+        44,
+        15,
+        3,
+        49,
+        14,
+        2
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 37,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_cy_8",
+      "ground_truth": [
+        7
+      ],
+      "extracted_answer": [
+        7
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 38,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_sparsegraph_cy_23",
+      "ground_truth": [
+        154
+      ],
+      "extracted_answer": [
+        154
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 39,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_smallworldgraph_cy_25",
+      "ground_truth": [
+        102
+      ],
+      "extracted_answer": [
+        102
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 40,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_cy_46",
+      "ground_truth": [
+        5
+      ],
+      "extracted_answer": [
+        5
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 41,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_completegraph_cy_21",
+      "ground_truth": [
+        17,
+        87
+      ],
+      "extracted_answer": [
+        17,
+        87
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 42,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_sparsegraph_acy_34",
+      "ground_truth": [
+        12,
+        134,
+        23,
+        106,
+        63
+      ],
+      "extracted_answer": [
+        12,
+        134,
+        23,
+        106,
+        63
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 43,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_erdosrenyigraph_cy_46",
+      "ground_truth": [
+        93
+      ],
+      "extracted_answer": [
+        93
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 44,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_regulargraph_cy_27",
+      "ground_truth": [
+        12,
+        6
+      ],
+      "extracted_answer": [
+        12,
+        6
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 45,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_sparsegraph_cy_38",
+      "ground_truth": [
+        89
+      ],
+      "extracted_answer": [
+        89
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 46,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_c_16",
+      "ground_truth": [
+        11,
+        1,
+        80
+      ],
+      "extracted_answer": [
+        11,
+        1,
+        80
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 47,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_erdosrenyigraph_acy_12",
+      "ground_truth": [
+        22
+      ],
+      "extracted_answer": [
+        22
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 48,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_planargraph_cy_36",
+      "ground_truth": [
+        35,
+        36,
+        45,
+        46,
+        55,
+        65,
+        56,
+        66,
+        75,
+        76,
+        85,
+        86
+      ],
+      "extracted_answer": [
+        35,
+        36,
+        45,
+        46,
+        55,
+        65,
+        56,
+        66,
+        75,
+        76,
+        85,
+        86
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 49,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_c_36",
+      "ground_truth": [
+        29,
+        0,
+        7
+      ],
+      "extracted_answer": [
+        29,
+        0,
+        7
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 50,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_c_34",
+      "ground_truth": [
+        71,
+        1,
+        3,
+        50
+      ],
+      "extracted_answer": [
+        71,
+        1,
+        3,
+        50
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 51,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_completegraph_cy_48",
+      "ground_truth": [
+        14,
+        34
+      ],
+      "extracted_answer": [
+        14,
+        34
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 52,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_cy_17",
+      "ground_truth": [
+        1,
+        43
+      ],
+      "extracted_answer": [
+        1,
+        43
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 53,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_sparsegraph_cy_0",
+      "ground_truth": [
+        27,
+        14,
+        34,
+        18,
+        38,
+        9,
+        31
+      ],
+      "extracted_answer": [
+        27,
+        14,
+        34,
+        18,
+        38,
+        9,
+        31
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 54,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_sparsegraph_c_6",
+      "ground_truth": [
+        6,
+        4,
+        9,
+        3,
+        7,
+        24,
+        11
+      ],
+      "extracted_answer": [
+        6,
+        4,
+        9,
+        3,
+        7,
+        24,
+        11
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 55,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_smallworldgraph_cy_18",
+      "ground_truth": [
+        124
+      ],
+      "extracted_answer": [
+        124
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 56,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_powerlawgraph_c_30",
+      "ground_truth": [
+        45,
+        23,
+        2,
+        1,
+        0,
+        15,
+        24
+      ],
+      "extracted_answer": [
+        45,
+        23,
+        2,
+        1,
+        0,
+        15,
+        24
+      ],
+      "is_correct": true
+    },
+    {
+      "instance_id": 57,
+      "graph_id": "composite_highest_clustered_node_in_shortest_path_ud_uw_regulargraph_cy_10",
+      "ground_truth": [
+        41,
+        74
+      ],
+      "extracted_answer": [
+        41,
+        74
+      ],
+      "is_correct": true
+    }
+  ],
+  "statistics": {
+    "total_instances": 58,
+    "correct_count": 58,
+    "correct_rate": 1.0,
+    "error_count": 0
+  }
+}

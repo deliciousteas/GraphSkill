@@ -1,0 +1,39 @@
+{
+  "task_metrics": {
+    "flow_aware_local_clustering_among_cc_weighted_True_directed_False": {
+      "total_instances": 94,
+      "correct_count": 52,
+      "correct_rate": 0.5531914893617021,
+      "error_count": 0
+    },
+    "clustering_and_shortest_path_weighted_False_directed_False": {
+      "total_instances": 674,
+      "correct_count": 0,
+      "correct_rate": 0.0,
+      "error_count": 0
+    },
+    "highest_clustered_node_in_shortest_path_weighted_False_directed_False": {
+      "total_instances": 572,
+      "correct_count": 572,
+      "correct_rate": 1.0,
+      "error_count": 0
+    }
+  },
+  "overall_metrics": {
+    "total_tasks": 3,
+    "total_instances": 1340,
+    "total_correct": 624,
+    "overall_valid_accuracy": 28.337874659400548,
+    "overall_accuracy": 46.56716417910447
+  },
+  "per_task_accuracy": {
+    "flow_aware_local_clustering_among_cc_weighted_True_directed_False": 0.5531914893617021,
+    "clustering_and_shortest_path_weighted_False_directed_False": 0.0,
+    "highest_clustered_node_in_shortest_path_weighted_False_directed_False": 1.0
+  },
+  "model": "deepseek-chat",
+  "dataset": "composite",
+  "top_k": 1,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42
+}

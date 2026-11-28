@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-10-31T16:58:09+08:00",
+  "invocation_mode": "manual_function_call",
+  "arguments": {
+    "benchmark": "complexgraph",
+    "model": "deepseek-chat",
+    "dataset": "composite",
+    "output_dir": null,
+    "max_correction_rounds": 3,
+    "max_instances": null,
+    "task_instance_percentage": 10,
+    "sampling_seed": 42,
+    "tasks": [
+      "clustering_and_shortest_path",
+      "highest_clustered_node_in_shortest_path",
+      "flow_aware_local_clustering_among_cc"
+    ],
+    "top_k_values": [
+      1,
+      2
+    ],
+    "skip_plots": false
+  },
+  "archive_root": "/home/deng/GraphSkill/test_top_K",
+  "run_dir": "/home/deng/GraphSkill/test_top_K/20261031-1658_ComplexGraph_composite_DeepSeek-chat_TopK-1-2_Tasks-clustering_and_shortest_path+highest_clustered_node_in_shortest_path+flow_aware_local_clustering_amo_task_percentage-10%"
+}

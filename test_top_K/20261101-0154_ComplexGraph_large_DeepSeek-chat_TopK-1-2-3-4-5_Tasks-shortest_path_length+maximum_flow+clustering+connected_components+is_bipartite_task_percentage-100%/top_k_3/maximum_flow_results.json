@@ -1,0 +1,345 @@
+{
+  "task_name": "maximum_flow",
+  "weighted": true,
+  "directed": false,
+  "question_text": "You are given an undirected, weighted graph represented by an edge list, where each edge is a triplet (u, v, c) indicating a bidirectional connection between u and v with positive capacity c. Given a source node _snode and a sink node _tnode, compute the maximum flow from _snode to _tnode (treat each undirected edge as two directed edges with the same capacity). The maximum flow problem seeks the largest feasible flow from a source to a sink under capacity constraints. Return only the flow value as a float.",
+  "generated_code": "import networkx as nx\n\ndef solve(edge_list, _snode, _tnode):\n    try:\n        G = nx.Graph()\n        for edge in edge_list:\n            u, v, c = edge\n            G.add_edge(u, v, capacity=float(c))\n        return float(nx.maximum_flow_value(G, _snode, _tnode))\n    except Exception:\n        return None",
+  "top_k": 3,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42,
+  "sampled_instance_count": 44,
+  "retrieved_docs": [
+    "Find the value of maximum single-commodity flow.\n\nParameters:\n\nflowGNetworkX graphEdges of the graph are expected to have an attribute called\n‘capacity’. If this attribute is not present, the edge is\nconsidered to have infinite capacity.\n\n_snodeSource node for the flow.\n\n_tnodeSink node for the flow.\n\ncapacitystringEdges of the graph G are expected to have an attribute capacity\nthat indicates how much flow the edge can support. If this\nattribute is not present, the edge is considered to have\ninfinite capacity. Default value: ‘capacity’.\n\nflow_funcfunctionA function for computing the maximum flow among a pair of nodes\nin a capacitated graph. The function has to accept at least three\nparameters: a Graph or Digraph, a source node, and a target node.\nAnd return a residual network that follows NetworkX conventions\n(see Notes). If flow_func is None, the default maximum\nflow function (preflow_push()) is used. See below for\nalternative algorithms. The choice of the default function may change\nfrom version to version and should not be relied on. Default value:\nNone.\n\nkwargsAny other keyword parameter is passed to the function thatcomputes the maximum flow.\n\n\n\nReturns:\n\nflow_valueinteger, floatValue of the maximum flow, i.e., net outflow from the source.\n\n\n\nRaises:\n\nNetworkXErrorThe algorithm does not support MultiGraph and MultiDiGraph. If\nthe input graph is an instance of one of these two classes, a\nNetworkXError is raised.\n\nNetworkXUnboundedIf the graph has a path of infinite capacity, the value of a\nfeasible flow on the graph is unbounded above and the function\nraises a NetworkXUnbounded.\n\n\n\n\n\nSee also\n\nmaximum_flow()\nminimum_cut()\nminimum_cut_value()\nedmonds_karp()\npreflow_push()\nshortest_augmenting_path()\n\n\nNotes\nThe function used in the flow_func parameter has to return a residual\nnetwork that follows NetworkX conventions:\nThe residual network R from an input graph G has the\nsame nodes as G. R is a DiGraph that contains a pair\nof edges (u, v) and (v, u) iff (u, v) is not a\nself-loop, and at least one of (u, v) and (v, u) exists\nin G.\nFor each edge (u, v) in R, R[u][v]['capacity']\nis equal to the capacity of (u, v) in G if it exists\nin G or zero otherwise. If the capacity is infinite,\nR[u][v]['capacity'] will have a high arbitrary finite value\nthat does not affect the solution of the problem. This value is stored in\nR.graph['inf']. For each edge (u, v) in R,\nR[u][v]['flow'] represents the flow function of (u, v) and\nsatisfies R[u][v]['flow'] == -R[v][u]['flow'].\nThe flow value, defined as the total flow into t, the sink, is\nstored in R.graph['flow_value']. Reachability to t using\nonly edges (u, v) such that\nR[u][v]['flow'] < R[u][v]['capacity'] induces a minimum\ns-t cut.\nSpecific algorithms may store extra data in R.\nThe function should supports an optional boolean parameter value_only. When\nTrue, it can optionally terminate the algorithm as soon as the maximum flow\nvalue and the minimum cut can be determined.\nExamples\n>>> G = nx.DiGraph()\n>>> G.add_edge(\"x\", \"a\", capacity=3.0)\n>>> G.add_edge(\"x\", \"b\", capacity=1.0)\n>>> G.add_edge(\"a\", \"c\", capacity=3.0)\n>>> G.add_edge(\"b\", \"c\", capacity=5.0)\n>>> G.add_edge(\"b\", \"d\", capacity=4.0)\n>>> G.add_edge(\"d\", \"e\", capacity=2.0)\n>>> G.add_edge(\"c\", \"y\", capacity=2.0)\n>>> G.add_edge(\"e\", \"y\", capacity=3.0)\n\n\nmaximum_flow_value computes only the value of the\nmaximum flow:\n>>> flow_value = nx.maximum_flow_value(G, \"x\", \"y\")\n>>> flow_value\n3.0\n\n\nYou can also use alternative algorithms for computing the\nmaximum flow by using the flow_func parameter.\n>>> from networkx.algorithms.flow import shortest_augmenting_path\n>>> flow_value == nx.maximum_flow_value(\n...     G, \"x\", \"y\", flow_func=shortest_augmenting_path\n... )\nTrue\n\n\n"
+  ],
+  "retrieved_docs_count": 1,
+  "retrieval_time": 17.99808868799846,
+  "retrieval_evaluation": {
+    "required": 1,
+    "predicted": 1,
+    "hit": 0,
+    "all_hit": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+  },
+  "estimated_input_tokens": 14839,
+  "estimated_output_tokens": 650,
+  "code_generation_time": 0.7139207719992555,
+  "total_time": 18.712009459997716,
+  "predictions": [
+    {
+      "instance_id": 0,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_0",
+      "ground_truth": 18.47222748151829,
+      "extracted_answer": 18.47222748151829,
+      "is_correct": true
+    },
+    {
+      "instance_id": 1,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_1",
+      "ground_truth": 36.65428603417527,
+      "extracted_answer": 36.65428603417527,
+      "is_correct": true
+    },
+    {
+      "instance_id": 2,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_2",
+      "ground_truth": 30.132516080976135,
+      "extracted_answer": 30.132516080976135,
+      "is_correct": true
+    },
+    {
+      "instance_id": 3,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_3",
+      "ground_truth": 24.27980543359814,
+      "extracted_answer": 24.27980543359814,
+      "is_correct": true
+    },
+    {
+      "instance_id": 4,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_4",
+      "ground_truth": 12.12781695907854,
+      "extracted_answer": 12.12781695907854,
+      "is_correct": true
+    },
+    {
+      "instance_id": 5,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_0",
+      "ground_truth": 2.032469076426707,
+      "extracted_answer": 2.032469076426707,
+      "is_correct": true
+    },
+    {
+      "instance_id": 6,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_1",
+      "ground_truth": 2.013752624193056,
+      "extracted_answer": 2.013752624193056,
+      "is_correct": true
+    },
+    {
+      "instance_id": 7,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_2",
+      "ground_truth": 2.0054233029629347,
+      "extracted_answer": 2.0054233029629347,
+      "is_correct": true
+    },
+    {
+      "instance_id": 8,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_3",
+      "ground_truth": 2.009171888116991,
+      "extracted_answer": 2.009171888116991,
+      "is_correct": true
+    },
+    {
+      "instance_id": 9,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_0",
+      "ground_truth": 49.652239825272424,
+      "extracted_answer": 49.652239825272424,
+      "is_correct": true
+    },
+    {
+      "instance_id": 10,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_1",
+      "ground_truth": 19.65605165338646,
+      "extracted_answer": 19.65605165338646,
+      "is_correct": true
+    },
+    {
+      "instance_id": 11,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_2",
+      "ground_truth": 39.331229821900465,
+      "extracted_answer": 39.331229821900465,
+      "is_correct": true
+    },
+    {
+      "instance_id": 12,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_3",
+      "ground_truth": 42.284057647771846,
+      "extracted_answer": 42.284057647771846,
+      "is_correct": true
+    },
+    {
+      "instance_id": 13,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_4",
+      "ground_truth": 55.57827199045374,
+      "extracted_answer": 55.57827199045374,
+      "is_correct": true
+    },
+    {
+      "instance_id": 14,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_0",
+      "ground_truth": 1041.8298181982848,
+      "extracted_answer": 1041.8298181982848,
+      "is_correct": true
+    },
+    {
+      "instance_id": 15,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_1",
+      "ground_truth": 1047.3689620903037,
+      "extracted_answer": 1047.3689620903037,
+      "is_correct": true
+    },
+    {
+      "instance_id": 16,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_2",
+      "ground_truth": 1092.0685594977665,
+      "extracted_answer": 1092.0685594977665,
+      "is_correct": true
+    },
+    {
+      "instance_id": 17,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_3",
+      "ground_truth": 1064.4340024938606,
+      "extracted_answer": 1064.4340024938606,
+      "is_correct": true
+    },
+    {
+      "instance_id": 18,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_4",
+      "ground_truth": 1091.5012953715766,
+      "extracted_answer": 1091.5012953715766,
+      "is_correct": true
+    },
+    {
+      "instance_id": 19,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_0",
+      "ground_truth": 717.7420447709807,
+      "extracted_answer": 717.7420447709807,
+      "is_correct": true
+    },
+    {
+      "instance_id": 20,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_1",
+      "ground_truth": 1468.7496543471302,
+      "extracted_answer": 1468.7496543471302,
+      "is_correct": true
+    },
+    {
+      "instance_id": 21,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_2",
+      "ground_truth": 871.3403084465015,
+      "extracted_answer": 871.3403084465015,
+      "is_correct": true
+    },
+    {
+      "instance_id": 22,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_3",
+      "ground_truth": 978.9637012982023,
+      "extracted_answer": 978.9637012982023,
+      "is_correct": true
+    },
+    {
+      "instance_id": 23,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_4",
+      "ground_truth": 576.3304673368102,
+      "extracted_answer": 576.3304673368102,
+      "is_correct": true
+    },
+    {
+      "instance_id": 24,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_0",
+      "ground_truth": 139.8577698098329,
+      "extracted_answer": 139.8577698098329,
+      "is_correct": true
+    },
+    {
+      "instance_id": 25,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_1",
+      "ground_truth": 115.60242813811702,
+      "extracted_answer": 115.60242813811702,
+      "is_correct": true
+    },
+    {
+      "instance_id": 26,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_2",
+      "ground_truth": 130.21703162344363,
+      "extracted_answer": 130.21703162344363,
+      "is_correct": true
+    },
+    {
+      "instance_id": 27,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_3",
+      "ground_truth": 184.919773037441,
+      "extracted_answer": 184.919773037441,
+      "is_correct": true
+    },
+    {
+      "instance_id": 28,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_4",
+      "ground_truth": 165.44391839384718,
+      "extracted_answer": 165.44391839384718,
+      "is_correct": true
+    },
+    {
+      "instance_id": 29,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_0",
+      "ground_truth": 40.1564940896763,
+      "extracted_answer": 40.1564940896763,
+      "is_correct": true
+    },
+    {
+      "instance_id": 30,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_1",
+      "ground_truth": 22.603150945624886,
+      "extracted_answer": 22.603150945624886,
+      "is_correct": true
+    },
+    {
+      "instance_id": 31,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_2",
+      "ground_truth": 35.24118499381553,
+      "extracted_answer": 35.24118499381553,
+      "is_correct": true
+    },
+    {
+      "instance_id": 32,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_3",
+      "ground_truth": 28.473335118217953,
+      "extracted_answer": 28.473335118217953,
+      "is_correct": true
+    },
+    {
+      "instance_id": 33,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_4",
+      "ground_truth": 33.85330904108484,
+      "extracted_answer": 33.85330904108484,
+      "is_correct": true
+    },
+    {
+      "instance_id": 34,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_0",
+      "ground_truth": 25.095413966437427,
+      "extracted_answer": 25.095413966437427,
+      "is_correct": true
+    },
+    {
+      "instance_id": 35,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_1",
+      "ground_truth": 12.298302941795757,
+      "extracted_answer": 12.298302941795757,
+      "is_correct": true
+    },
+    {
+      "instance_id": 36,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_2",
+      "ground_truth": 23.652285249876307,
+      "extracted_answer": 23.652285249876307,
+      "is_correct": true
+    },
+    {
+      "instance_id": 37,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_3",
+      "ground_truth": 20.871565700119888,
+      "extracted_answer": 20.871565700119888,
+      "is_correct": true
+    },
+    {
+      "instance_id": 38,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_4",
+      "ground_truth": 19.41387739456987,
+      "extracted_answer": 19.41387739456987,
+      "is_correct": true
+    },
+    {
+      "instance_id": 39,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_0",
+      "ground_truth": 835.6729044050685,
+      "extracted_answer": 835.6729044050685,
+      "is_correct": true
+    },
+    {
+      "instance_id": 40,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_1",
+      "ground_truth": 820.8588838510215,
+      "extracted_answer": 820.8588838510215,
+      "is_correct": true
+    },
+    {
+      "instance_id": 41,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_2",
+      "ground_truth": 850.4574248508886,
+      "extracted_answer": 850.4574248508886,
+      "is_correct": true
+    },
+    {
+      "instance_id": 42,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_3",
+      "ground_truth": 801.4204825889394,
+      "extracted_answer": 801.4204825889394,
+      "is_correct": true
+    },
+    {
+      "instance_id": 43,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_4",
+      "ground_truth": 853.4495468800367,
+      "extracted_answer": 853.4495468800367,
+      "is_correct": true
+    }
+  ],
+  "statistics": {
+    "total_instances": 44,
+    "correct_count": 44,
+    "correct_rate": 1.0,
+    "error_count": 0
+  }
+}

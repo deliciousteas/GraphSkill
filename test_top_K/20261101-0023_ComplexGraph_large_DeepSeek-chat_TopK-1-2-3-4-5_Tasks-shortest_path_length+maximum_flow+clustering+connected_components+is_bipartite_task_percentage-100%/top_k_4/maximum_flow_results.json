@@ -1,0 +1,345 @@
+{
+  "task_name": "maximum_flow",
+  "weighted": true,
+  "directed": false,
+  "question_text": "You are given an undirected, weighted graph represented by an edge list, where each edge is a triplet (u, v, c) indicating a bidirectional connection between u and v with positive capacity c. Given a source node _snode and a sink node _tnode, compute the maximum flow from _snode to _tnode (treat each undirected edge as two directed edges with the same capacity). The maximum flow problem seeks the largest feasible flow from a source to a sink under capacity constraints. Return only the flow value as a float.",
+  "generated_code": "import networkx as nx\n\ndef solve(edge_list, _snode, _tnode):\n    try:\n        # Build undirected weighted graph\n        G = nx.Graph()\n        for edge in edge_list:\n            u, v, c = edge[0], edge[1], edge[2]\n            G.add_edge(u, v, capacity=float(c))\n\n        # Convert to directed graph: each undirected edge becomes two directed edges\n        D = nx.DiGraph()\n        for u, v, data in G.edges(data=True):\n            cap = data.get('capacity', 0.0)\n            # Add both directions with same capacity\n            if D.has_edge(u, v):\n                D[u][v]['capacity'] += cap\n            else:\n                D.add_edge(u, v, capacity=cap)\n            if D.has_edge(v, u):\n                D[v][u]['capacity'] += cap\n            else:\n                D.add_edge(v, u, capacity=cap)\n\n        # Compute maximum flow\n        flow_value = nx.maximum_flow_value(D, _snode, _tnode)\n        return float(flow_value)\n    except Exception:\n        return None",
+  "top_k": 4,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42,
+  "sampled_instance_count": 44,
+  "retrieved_docs": [
+    "Error in retrieval"
+  ],
+  "retrieved_docs_count": 1,
+  "retrieval_time": 4.721363485000438,
+  "retrieval_evaluation": {
+    "required": 1,
+    "predicted": 1,
+    "hit": 0,
+    "all_hit": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0
+  },
+  "estimated_input_tokens": 3620,
+  "estimated_output_tokens": 250,
+  "code_generation_time": 1.165405622000435,
+  "total_time": 5.886769107000873,
+  "predictions": [
+    {
+      "instance_id": 0,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_0",
+      "ground_truth": 18.47222748151829,
+      "extracted_answer": 18.47222748151829,
+      "is_correct": true
+    },
+    {
+      "instance_id": 1,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_1",
+      "ground_truth": 36.65428603417527,
+      "extracted_answer": 36.65428603417527,
+      "is_correct": true
+    },
+    {
+      "instance_id": 2,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_2",
+      "ground_truth": 30.132516080976135,
+      "extracted_answer": 30.13251608097614,
+      "is_correct": true
+    },
+    {
+      "instance_id": 3,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_3",
+      "ground_truth": 24.27980543359814,
+      "extracted_answer": 24.27980543359814,
+      "is_correct": true
+    },
+    {
+      "instance_id": 4,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_cy_4",
+      "ground_truth": 12.12781695907854,
+      "extracted_answer": 12.12781695907854,
+      "is_correct": true
+    },
+    {
+      "instance_id": 5,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_0",
+      "ground_truth": 2.032469076426707,
+      "extracted_answer": 2.032469076426707,
+      "is_correct": true
+    },
+    {
+      "instance_id": 6,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_1",
+      "ground_truth": 2.013752624193056,
+      "extracted_answer": 2.013752624193056,
+      "is_correct": true
+    },
+    {
+      "instance_id": 7,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_2",
+      "ground_truth": 2.0054233029629347,
+      "extracted_answer": 2.0054233029629347,
+      "is_correct": true
+    },
+    {
+      "instance_id": 8,
+      "graph_id": "large_maximum_flow_ud_w_regulargraph_acy_3",
+      "ground_truth": 2.009171888116991,
+      "extracted_answer": 2.009171888116991,
+      "is_correct": true
+    },
+    {
+      "instance_id": 9,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_0",
+      "ground_truth": 49.652239825272424,
+      "extracted_answer": 49.65223982527243,
+      "is_correct": true
+    },
+    {
+      "instance_id": 10,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_1",
+      "ground_truth": 19.65605165338646,
+      "extracted_answer": 19.65605165338646,
+      "is_correct": true
+    },
+    {
+      "instance_id": 11,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_2",
+      "ground_truth": 39.331229821900465,
+      "extracted_answer": 39.331229821900465,
+      "is_correct": true
+    },
+    {
+      "instance_id": 12,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_3",
+      "ground_truth": 42.284057647771846,
+      "extracted_answer": 42.284057647771846,
+      "is_correct": true
+    },
+    {
+      "instance_id": 13,
+      "graph_id": "large_maximum_flow_ud_w_powerlawgraph_cy_4",
+      "ground_truth": 55.57827199045374,
+      "extracted_answer": 55.57827199045374,
+      "is_correct": true
+    },
+    {
+      "instance_id": 14,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_0",
+      "ground_truth": 1041.8298181982848,
+      "extracted_answer": 1041.8298181982848,
+      "is_correct": true
+    },
+    {
+      "instance_id": 15,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_1",
+      "ground_truth": 1047.3689620903037,
+      "extracted_answer": 1047.3689620903037,
+      "is_correct": true
+    },
+    {
+      "instance_id": 16,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_2",
+      "ground_truth": 1092.0685594977665,
+      "extracted_answer": 1092.0685594977665,
+      "is_correct": true
+    },
+    {
+      "instance_id": 17,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_3",
+      "ground_truth": 1064.4340024938606,
+      "extracted_answer": 1064.4340024938606,
+      "is_correct": true
+    },
+    {
+      "instance_id": 18,
+      "graph_id": "large_maximum_flow_ud_w_completegraph_cy_4",
+      "ground_truth": 1091.5012953715766,
+      "extracted_answer": 1091.5012953715766,
+      "is_correct": true
+    },
+    {
+      "instance_id": 19,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_0",
+      "ground_truth": 717.7420447709807,
+      "extracted_answer": 717.7420447709806,
+      "is_correct": true
+    },
+    {
+      "instance_id": 20,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_1",
+      "ground_truth": 1468.7496543471302,
+      "extracted_answer": 1468.7496543471293,
+      "is_correct": true
+    },
+    {
+      "instance_id": 21,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_2",
+      "ground_truth": 871.3403084465015,
+      "extracted_answer": 871.3403084465017,
+      "is_correct": true
+    },
+    {
+      "instance_id": 22,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_3",
+      "ground_truth": 978.9637012982023,
+      "extracted_answer": 978.9637012982025,
+      "is_correct": true
+    },
+    {
+      "instance_id": 23,
+      "graph_id": "large_maximum_flow_ud_w_erdosrenyigraph_cy_4",
+      "ground_truth": 576.3304673368102,
+      "extracted_answer": 576.3304673368099,
+      "is_correct": true
+    },
+    {
+      "instance_id": 24,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_0",
+      "ground_truth": 139.8577698098329,
+      "extracted_answer": 139.85776980983286,
+      "is_correct": true
+    },
+    {
+      "instance_id": 25,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_1",
+      "ground_truth": 115.60242813811702,
+      "extracted_answer": 115.602428138117,
+      "is_correct": true
+    },
+    {
+      "instance_id": 26,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_2",
+      "ground_truth": 130.21703162344363,
+      "extracted_answer": 130.21703162344363,
+      "is_correct": true
+    },
+    {
+      "instance_id": 27,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_3",
+      "ground_truth": 184.919773037441,
+      "extracted_answer": 184.91977303744108,
+      "is_correct": true
+    },
+    {
+      "instance_id": 28,
+      "graph_id": "large_maximum_flow_ud_w_sparsegraph_cy_4",
+      "ground_truth": 165.44391839384718,
+      "extracted_answer": 165.4439183938472,
+      "is_correct": true
+    },
+    {
+      "instance_id": 29,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_0",
+      "ground_truth": 40.1564940896763,
+      "extracted_answer": 40.1564940896763,
+      "is_correct": true
+    },
+    {
+      "instance_id": 30,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_1",
+      "ground_truth": 22.603150945624886,
+      "extracted_answer": 22.603150945624883,
+      "is_correct": true
+    },
+    {
+      "instance_id": 31,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_2",
+      "ground_truth": 35.24118499381553,
+      "extracted_answer": 35.24118499381553,
+      "is_correct": true
+    },
+    {
+      "instance_id": 32,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_3",
+      "ground_truth": 28.473335118217953,
+      "extracted_answer": 28.47333511821795,
+      "is_correct": true
+    },
+    {
+      "instance_id": 33,
+      "graph_id": "large_maximum_flow_ud_w_smallworldgraph_cy_4",
+      "ground_truth": 33.85330904108484,
+      "extracted_answer": 33.85330904108485,
+      "is_correct": true
+    },
+    {
+      "instance_id": 34,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_0",
+      "ground_truth": 25.095413966437427,
+      "extracted_answer": 25.095413966437427,
+      "is_correct": true
+    },
+    {
+      "instance_id": 35,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_1",
+      "ground_truth": 12.298302941795757,
+      "extracted_answer": 12.298302941795757,
+      "is_correct": true
+    },
+    {
+      "instance_id": 36,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_2",
+      "ground_truth": 23.652285249876307,
+      "extracted_answer": 23.652285249876307,
+      "is_correct": true
+    },
+    {
+      "instance_id": 37,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_3",
+      "ground_truth": 20.871565700119888,
+      "extracted_answer": 20.871565700119888,
+      "is_correct": true
+    },
+    {
+      "instance_id": 38,
+      "graph_id": "large_maximum_flow_ud_w_planargraph_cy_4",
+      "ground_truth": 19.41387739456987,
+      "extracted_answer": 19.41387739456987,
+      "is_correct": true
+    },
+    {
+      "instance_id": 39,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_0",
+      "ground_truth": 835.6729044050685,
+      "extracted_answer": 835.6729044050685,
+      "is_correct": true
+    },
+    {
+      "instance_id": 40,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_1",
+      "ground_truth": 820.8588838510215,
+      "extracted_answer": 820.8588838510215,
+      "is_correct": true
+    },
+    {
+      "instance_id": 41,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_2",
+      "ground_truth": 850.4574248508886,
+      "extracted_answer": 850.4574248508886,
+      "is_correct": true
+    },
+    {
+      "instance_id": 42,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_3",
+      "ground_truth": 801.4204825889394,
+      "extracted_answer": 801.4204825889394,
+      "is_correct": true
+    },
+    {
+      "instance_id": 43,
+      "graph_id": "large_maximum_flow_ud_w_densegraph_cy_4",
+      "ground_truth": 853.4495468800367,
+      "extracted_answer": 853.4495468800367,
+      "is_correct": true
+    }
+  ],
+  "statistics": {
+    "total_instances": 44,
+    "correct_count": 44,
+    "correct_rate": 1.0,
+    "error_count": 0
+  }
+}

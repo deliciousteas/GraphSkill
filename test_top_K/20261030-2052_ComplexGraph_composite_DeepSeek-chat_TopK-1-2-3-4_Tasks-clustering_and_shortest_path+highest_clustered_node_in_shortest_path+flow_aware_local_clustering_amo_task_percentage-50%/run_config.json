@@ -1,0 +1,48 @@
+{
+  "started_at": "2026-10-30T20:52:20+08:00",
+  "command": [
+    "/home/deng/GraphSkill/.venv/bin/python",
+    "runners/run_topk_sensitivity.py",
+    "--benchmark",
+    "complexgraph",
+    "--model",
+    "deepseek-chat",
+    "--dataset",
+    "composite",
+    "--top_k_values",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--tasks",
+    "clustering_and_shortest_path",
+    "highest_clustered_node_in_shortest_path",
+    "flow_aware_local_clustering_among_cc",
+    "--task_instance_percentage",
+    "50"
+  ],
+  "arguments": {
+    "benchmark": "complexgraph",
+    "model": "deepseek-chat",
+    "dataset": "composite",
+    "output_dir": null,
+    "max_correction_rounds": 3,
+    "max_instances": null,
+    "task_instance_percentage": 50.0,
+    "sampling_seed": 42,
+    "tasks": [
+      "clustering_and_shortest_path",
+      "highest_clustered_node_in_shortest_path",
+      "flow_aware_local_clustering_among_cc"
+    ],
+    "top_k_values": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "skip_plots": false
+  },
+  "archive_root": "/home/deng/GraphSkill/test_top_K",
+  "run_dir": "/home/deng/GraphSkill/test_top_K/20261030-2052_ComplexGraph_composite_DeepSeek-chat_TopK-1-2-3-4_Tasks-clustering_and_shortest_path+highest_clustered_node_in_shortest_path+flow_aware_local_clustering_amo_task_percentage-50%"
+}

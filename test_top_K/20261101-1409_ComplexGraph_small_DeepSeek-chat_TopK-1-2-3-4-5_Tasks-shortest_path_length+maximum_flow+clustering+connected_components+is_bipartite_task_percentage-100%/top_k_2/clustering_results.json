@@ -1,0 +1,1983 @@
+{
+  "task_name": "clustering",
+  "weighted": false,
+  "directed": false,
+  "question_text": "You are given an undirected, unweighted graph represented by an edge list, where each edge is a pair of nodes (u, v) indicating a bidirectional connection between u and v. Given a node (node), compute its local clustering coefficient: the number of edges that exist between the neighbors of node divided by the total possible number of edges between those neighbors, i.e., m / (k*(k-1)/2), where k is the degree of node and m is the number of edges among its neighbors. If k < 2, return 0.0. You should only return the coefficient value as a float.",
+  "generated_code": "import networkx as nx\n\ndef local_clustering_coefficient(edge_list, node):\n    try:\n        G = nx.Graph()\n        G.add_edges_from(edge_list)\n        return float(nx.clustering(G, node))\n    except Exception:\n        return None",
+  "top_k": 2,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42,
+  "sampled_instance_count": 278,
+  "retrieved_docs": [
+    "clustering ( G , nodes = None , weight = None ) [source] # Compute the clustering coefficient for nodes. For unweighted graphs, the clustering of a node \\(u\\) is the fraction of possible triangles through that node that exist, \\[c_u = \\frac{2 T(u)}{deg(u)(deg(u)-1)},\\] where \\(T(u)\\) is the number of triangles through node \\(u\\) and \\(deg(u)\\) is the degree of \\(u\\) . For weighted graphs, there are several ways to define clustering [1] .\nthe one used here is defined\nas the geometric average of the subgraph edge weights [2] , \\[c_u = \\frac{1}{deg(u)(deg(u)-1))}\n      \\sum_{vw} (\\hat{w}_{uv} \\hat{w}_{uw} \\hat{w}_{vw})^{1/3}.\\] The edge weights \\(\\hat{w}_{uv}\\) are normalized by the maximum weight\nin the network \\(\\hat{w}_{uv} = w_{uv}/\\max(w)\\) . The value of \\(c_u\\) is assigned to 0 if \\(deg(u) < 2\\) . Additionally, this weighted definition has been generalized to support negative edge weights [3] . For directed graphs, the clustering is similarly defined as the fraction\nof all possible directed triangles or geometric average of the subgraph\nedge weights for unweighted and weighted directed graph respectively [4] . \\[c_u = \\frac{T(u)}{2(deg^{tot}(u)(deg^{tot}(u)-1) - 2deg^{\\leftrightarrow}(u))},\\] where \\(T(u)\\) is the number of directed triangles through node \\(u\\) , \\(deg^{tot}(u)\\) is the sum of in degree and out degree of \\(u\\) and \\(deg^{\\leftrightarrow}(u)\\) is the reciprocal degree of \\(u\\) . Parameters : G graph nodes node, iterable of nodes, or None (default=None) If a singleton node, return the number of triangles for that node.\nIf an iterable, compute the number of triangles for each of those nodes.\nIf None (the default) compute the number of triangles for all nodes in G . weight string or None, optional (default=None) The edge attribute that holds the numerical value used as a weight.\nIf None, then each edge has weight 1. Returns : out float, or dictionary Clustering coefficient at specified nodes Notes Self loops are ignored. References [ 1 ] Generalizations of the clustering coefficient to weighted\ncomplex networks by J. Saramäki, M. Kivelä, J.-P. Onnela,\nK. Kaski, and J. Kertész, Physical Review E, 75 027105 (2007). http://jponnela.com/web_documents/a9.pdf [ 2 ] Intensity and coherence of motifs in weighted complex\nnetworks by J. P. Onnela, J. Saramäki, J. Kertész, and K. Kaski,\nPhysical Review E, 71(6), 065103 (2005). [ 3 ] Generalization of Clustering Coefficients to Signed Correlation Networks\nby G. Costantini and M. Perugini, PloS one, 9(2), e88669 (2014). [ 4 ] Clustering in complex directed networks by G. Fagiolo,\nPhysical Review E, 76(2), 026107 (2007). Examples >>> G = nx . complete_graph ( 5 ) >>> print ( nx . clustering ( G , 0 )) 1.0 >>> print ( nx . clustering ( G )) {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0} ---- Additional backends implement this function cugraph GPU-accelerated backend. Directed graphs and weight parameter are not yet supported. graphblas : OpenMP-enabled sparse linear algebra backend."
+  ],
+  "retrieved_docs_count": 1,
+  "retrieval_time": 7.255552718999752,
+  "retrieval_evaluation": {
+    "required": 1,
+    "predicted": 1,
+    "hit": 1,
+    "all_hit": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0
+  },
+  "estimated_input_tokens": 4413,
+  "estimated_output_tokens": 450,
+  "code_generation_time": 0.913760839999668,
+  "total_time": 8.16931355899942,
+  "predictions": [
+    {
+      "instance_id": 0,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_0",
+      "ground_truth": 0.06666666666666667,
+      "extracted_answer": 0.06666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 1,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_2",
+      "ground_truth": 0.13333333333333333,
+      "extracted_answer": 0.13333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 2,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_15",
+      "ground_truth": 0.16666666666666666,
+      "extracted_answer": 0.16666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 3,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_17",
+      "ground_truth": 0.06666666666666667,
+      "extracted_answer": 0.06666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 4,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_22",
+      "ground_truth": 0.26666666666666666,
+      "extracted_answer": 0.26666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 5,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_27",
+      "ground_truth": 0.06666666666666667,
+      "extracted_answer": 0.06666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 6,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_28",
+      "ground_truth": 0.06666666666666667,
+      "extracted_answer": 0.06666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 7,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_34",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 8,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_41",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 9,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_43",
+      "ground_truth": 0.16666666666666666,
+      "extracted_answer": 0.16666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 10,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_44",
+      "ground_truth": 0.16666666666666666,
+      "extracted_answer": 0.16666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 11,
+      "graph_id": "small_clustering_ud_uw_regulargraph_cy_45",
+      "ground_truth": 0.16666666666666666,
+      "extracted_answer": 0.16666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 12,
+      "graph_id": "small_clustering_ud_uw_regulargraph_acy_4",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 13,
+      "graph_id": "small_clustering_ud_uw_regulargraph_acy_47",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 14,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_0",
+      "ground_truth": 0.13333333333333333,
+      "extracted_answer": 0.13333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 15,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_1",
+      "ground_truth": 0.19058823529411764,
+      "extracted_answer": 0.19058823529411764,
+      "is_correct": true
+    },
+    {
+      "instance_id": 16,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_2",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 17,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_3",
+      "ground_truth": 0.10714285714285714,
+      "extracted_answer": 0.10714285714285714,
+      "is_correct": true
+    },
+    {
+      "instance_id": 18,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_6",
+      "ground_truth": 0.18226600985221675,
+      "extracted_answer": 0.18226600985221675,
+      "is_correct": true
+    },
+    {
+      "instance_id": 19,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_9",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 20,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_10",
+      "ground_truth": 0.4666666666666667,
+      "extracted_answer": 0.4666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 21,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_11",
+      "ground_truth": 0.13333333333333333,
+      "extracted_answer": 0.13333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 22,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_12",
+      "ground_truth": 0.15079365079365079,
+      "extracted_answer": 0.15079365079365079,
+      "is_correct": true
+    },
+    {
+      "instance_id": 23,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_13",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 24,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_14",
+      "ground_truth": 0.8333333333333334,
+      "extracted_answer": 0.8333333333333334,
+      "is_correct": true
+    },
+    {
+      "instance_id": 25,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_16",
+      "ground_truth": 0.47619047619047616,
+      "extracted_answer": 0.47619047619047616,
+      "is_correct": true
+    },
+    {
+      "instance_id": 26,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_17",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 27,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_18",
+      "ground_truth": 0.4,
+      "extracted_answer": 0.4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 28,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_19",
+      "ground_truth": 0.8333333333333334,
+      "extracted_answer": 0.8333333333333334,
+      "is_correct": true
+    },
+    {
+      "instance_id": 29,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_20",
+      "ground_truth": 0.47619047619047616,
+      "extracted_answer": 0.47619047619047616,
+      "is_correct": true
+    },
+    {
+      "instance_id": 30,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_21",
+      "ground_truth": 0.5,
+      "extracted_answer": 0.5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 31,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_22",
+      "ground_truth": 0.17777777777777778,
+      "extracted_answer": 0.17777777777777778,
+      "is_correct": true
+    },
+    {
+      "instance_id": 32,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_23",
+      "ground_truth": 0.2948717948717949,
+      "extracted_answer": 0.2948717948717949,
+      "is_correct": true
+    },
+    {
+      "instance_id": 33,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_24",
+      "ground_truth": 0.13333333333333333,
+      "extracted_answer": 0.13333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 34,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_25",
+      "ground_truth": 0.1935483870967742,
+      "extracted_answer": 0.1935483870967742,
+      "is_correct": true
+    },
+    {
+      "instance_id": 35,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_26",
+      "ground_truth": 0.15169082125603864,
+      "extracted_answer": 0.15169082125603864,
+      "is_correct": true
+    },
+    {
+      "instance_id": 36,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_27",
+      "ground_truth": 0.12727272727272726,
+      "extracted_answer": 0.12727272727272726,
+      "is_correct": true
+    },
+    {
+      "instance_id": 37,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_28",
+      "ground_truth": 0.25,
+      "extracted_answer": 0.25,
+      "is_correct": true
+    },
+    {
+      "instance_id": 38,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_29",
+      "ground_truth": 0.047619047619047616,
+      "extracted_answer": 0.047619047619047616,
+      "is_correct": true
+    },
+    {
+      "instance_id": 39,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_31",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 40,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_32",
+      "ground_truth": 0.3939393939393939,
+      "extracted_answer": 0.3939393939393939,
+      "is_correct": true
+    },
+    {
+      "instance_id": 41,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_33",
+      "ground_truth": 0.15204678362573099,
+      "extracted_answer": 0.15204678362573099,
+      "is_correct": true
+    },
+    {
+      "instance_id": 42,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_34",
+      "ground_truth": 0.28205128205128205,
+      "extracted_answer": 0.28205128205128205,
+      "is_correct": true
+    },
+    {
+      "instance_id": 43,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_35",
+      "ground_truth": 0.6153846153846154,
+      "extracted_answer": 0.6153846153846154,
+      "is_correct": true
+    },
+    {
+      "instance_id": 44,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_36",
+      "ground_truth": 0.3,
+      "extracted_answer": 0.3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 45,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_37",
+      "ground_truth": 0.48484848484848486,
+      "extracted_answer": 0.48484848484848486,
+      "is_correct": true
+    },
+    {
+      "instance_id": 46,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_38",
+      "ground_truth": 0.14285714285714285,
+      "extracted_answer": 0.14285714285714285,
+      "is_correct": true
+    },
+    {
+      "instance_id": 47,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_39",
+      "ground_truth": 0.05555555555555555,
+      "extracted_answer": 0.05555555555555555,
+      "is_correct": true
+    },
+    {
+      "instance_id": 48,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_40",
+      "ground_truth": 0.6222222222222222,
+      "extracted_answer": 0.6222222222222222,
+      "is_correct": true
+    },
+    {
+      "instance_id": 49,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_41",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 50,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_42",
+      "ground_truth": 0.19692307692307692,
+      "extracted_answer": 0.19692307692307692,
+      "is_correct": true
+    },
+    {
+      "instance_id": 51,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_43",
+      "ground_truth": 0.12727272727272726,
+      "extracted_answer": 0.12727272727272726,
+      "is_correct": true
+    },
+    {
+      "instance_id": 52,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_44",
+      "ground_truth": 0.17777777777777778,
+      "extracted_answer": 0.17777777777777778,
+      "is_correct": true
+    },
+    {
+      "instance_id": 53,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_45",
+      "ground_truth": 0.1282051282051282,
+      "extracted_answer": 0.1282051282051282,
+      "is_correct": true
+    },
+    {
+      "instance_id": 54,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_46",
+      "ground_truth": 0.23809523809523808,
+      "extracted_answer": 0.23809523809523808,
+      "is_correct": true
+    },
+    {
+      "instance_id": 55,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_47",
+      "ground_truth": 0.3055555555555556,
+      "extracted_answer": 0.3055555555555556,
+      "is_correct": true
+    },
+    {
+      "instance_id": 56,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_48",
+      "ground_truth": 0.1111111111111111,
+      "extracted_answer": 0.1111111111111111,
+      "is_correct": true
+    },
+    {
+      "instance_id": 57,
+      "graph_id": "small_clustering_ud_uw_powerlawgraph_cy_49",
+      "ground_truth": 0.16363636363636364,
+      "extracted_answer": 0.16363636363636364,
+      "is_correct": true
+    },
+    {
+      "instance_id": 58,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_0",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 59,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_1",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 60,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_2",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 61,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_3",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 62,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_4",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 63,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_5",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 64,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_6",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 65,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_7",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 66,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_8",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 67,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_9",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 68,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_10",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 69,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_11",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 70,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_12",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 71,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_13",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 72,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_14",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 73,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_15",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 74,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_16",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 75,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_17",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 76,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_18",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 77,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_19",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 78,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_20",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 79,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_21",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 80,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_22",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 81,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_23",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 82,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_24",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 83,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_25",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 84,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_26",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 85,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_27",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 86,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_28",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 87,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_29",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 88,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_30",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 89,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_31",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 90,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_32",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 91,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_33",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 92,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_34",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 93,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_35",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 94,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_36",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 95,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_37",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 96,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_38",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 97,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_39",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 98,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_40",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 99,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_41",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 100,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_42",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 101,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_43",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 102,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_44",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 103,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_45",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 104,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_46",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 105,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_47",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 106,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_48",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 107,
+      "graph_id": "small_clustering_ud_uw_completegraph_cy_49",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 108,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_0",
+      "ground_truth": 0.10989010989010989,
+      "extracted_answer": 0.10989010989010989,
+      "is_correct": true
+    },
+    {
+      "instance_id": 109,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_1",
+      "ground_truth": 0.13043478260869565,
+      "extracted_answer": 0.13043478260869565,
+      "is_correct": true
+    },
+    {
+      "instance_id": 110,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_2",
+      "ground_truth": 0.13186813186813187,
+      "extracted_answer": 0.13186813186813187,
+      "is_correct": true
+    },
+    {
+      "instance_id": 111,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_3",
+      "ground_truth": 0.09523809523809523,
+      "extracted_answer": 0.09523809523809523,
+      "is_correct": true
+    },
+    {
+      "instance_id": 112,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_4",
+      "ground_truth": 0.07272727272727272,
+      "extracted_answer": 0.07272727272727272,
+      "is_correct": true
+    },
+    {
+      "instance_id": 113,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_5",
+      "ground_truth": 0.07692307692307693,
+      "extracted_answer": 0.07692307692307693,
+      "is_correct": true
+    },
+    {
+      "instance_id": 114,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_6",
+      "ground_truth": 0.06666666666666667,
+      "extracted_answer": 0.06666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 115,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_7",
+      "ground_truth": 0.08333333333333333,
+      "extracted_answer": 0.08333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 116,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_8",
+      "ground_truth": 0.16600790513833993,
+      "extracted_answer": 0.16600790513833993,
+      "is_correct": true
+    },
+    {
+      "instance_id": 117,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_9",
+      "ground_truth": 0.030303030303030304,
+      "extracted_answer": 0.030303030303030304,
+      "is_correct": true
+    },
+    {
+      "instance_id": 118,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_10",
+      "ground_truth": 0.22672064777327935,
+      "extracted_answer": 0.22672064777327935,
+      "is_correct": true
+    },
+    {
+      "instance_id": 119,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_12",
+      "ground_truth": 0.11612903225806452,
+      "extracted_answer": 0.11612903225806452,
+      "is_correct": true
+    },
+    {
+      "instance_id": 120,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_13",
+      "ground_truth": 0.16374269005847952,
+      "extracted_answer": 0.16374269005847952,
+      "is_correct": true
+    },
+    {
+      "instance_id": 121,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_14",
+      "ground_truth": 0.08333333333333333,
+      "extracted_answer": 0.08333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 122,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_15",
+      "ground_truth": 0.1523809523809524,
+      "extracted_answer": 0.1523809523809524,
+      "is_correct": true
+    },
+    {
+      "instance_id": 123,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_17",
+      "ground_truth": 0.17354196301564723,
+      "extracted_answer": 0.17354196301564723,
+      "is_correct": true
+    },
+    {
+      "instance_id": 124,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_18",
+      "ground_truth": 0.175,
+      "extracted_answer": 0.175,
+      "is_correct": true
+    },
+    {
+      "instance_id": 125,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_19",
+      "ground_truth": 0.12380952380952381,
+      "extracted_answer": 0.12380952380952381,
+      "is_correct": true
+    },
+    {
+      "instance_id": 126,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_20",
+      "ground_truth": 0.15053763440860216,
+      "extracted_answer": 0.15053763440860216,
+      "is_correct": true
+    },
+    {
+      "instance_id": 127,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_21",
+      "ground_truth": 0.07142857142857142,
+      "extracted_answer": 0.07142857142857142,
+      "is_correct": true
+    },
+    {
+      "instance_id": 128,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_22",
+      "ground_truth": 0.09803921568627451,
+      "extracted_answer": 0.09803921568627451,
+      "is_correct": true
+    },
+    {
+      "instance_id": 129,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_23",
+      "ground_truth": 0.10714285714285714,
+      "extracted_answer": 0.10714285714285714,
+      "is_correct": true
+    },
+    {
+      "instance_id": 130,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_24",
+      "ground_truth": 0.18095238095238095,
+      "extracted_answer": 0.18095238095238095,
+      "is_correct": true
+    },
+    {
+      "instance_id": 131,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_25",
+      "ground_truth": 0.17857142857142858,
+      "extracted_answer": 0.17857142857142858,
+      "is_correct": true
+    },
+    {
+      "instance_id": 132,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_26",
+      "ground_truth": 0.14285714285714285,
+      "extracted_answer": 0.14285714285714285,
+      "is_correct": true
+    },
+    {
+      "instance_id": 133,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_27",
+      "ground_truth": 0.32142857142857145,
+      "extracted_answer": 0.32142857142857145,
+      "is_correct": true
+    },
+    {
+      "instance_id": 134,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_28",
+      "ground_truth": 0.10476190476190476,
+      "extracted_answer": 0.10476190476190476,
+      "is_correct": true
+    },
+    {
+      "instance_id": 135,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_29",
+      "ground_truth": 0.17857142857142858,
+      "extracted_answer": 0.17857142857142858,
+      "is_correct": true
+    },
+    {
+      "instance_id": 136,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_30",
+      "ground_truth": 0.01818181818181818,
+      "extracted_answer": 0.01818181818181818,
+      "is_correct": true
+    },
+    {
+      "instance_id": 137,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_31",
+      "ground_truth": 0.15789473684210525,
+      "extracted_answer": 0.15789473684210525,
+      "is_correct": true
+    },
+    {
+      "instance_id": 138,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_32",
+      "ground_truth": 0.1523809523809524,
+      "extracted_answer": 0.1523809523809524,
+      "is_correct": true
+    },
+    {
+      "instance_id": 139,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_33",
+      "ground_truth": 0.11428571428571428,
+      "extracted_answer": 0.11428571428571428,
+      "is_correct": true
+    },
+    {
+      "instance_id": 140,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_35",
+      "ground_truth": 0.12380952380952381,
+      "extracted_answer": 0.12380952380952381,
+      "is_correct": true
+    },
+    {
+      "instance_id": 141,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_36",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 142,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_37",
+      "ground_truth": 0.14285714285714285,
+      "extracted_answer": 0.14285714285714285,
+      "is_correct": true
+    },
+    {
+      "instance_id": 143,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_38",
+      "ground_truth": 0.17857142857142858,
+      "extracted_answer": 0.17857142857142858,
+      "is_correct": true
+    },
+    {
+      "instance_id": 144,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_39",
+      "ground_truth": 0.19047619047619047,
+      "extracted_answer": 0.19047619047619047,
+      "is_correct": true
+    },
+    {
+      "instance_id": 145,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_40",
+      "ground_truth": 0.06666666666666667,
+      "extracted_answer": 0.06666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 146,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_41",
+      "ground_truth": 0.17777777777777778,
+      "extracted_answer": 0.17777777777777778,
+      "is_correct": true
+    },
+    {
+      "instance_id": 147,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_42",
+      "ground_truth": 0.07575757575757576,
+      "extracted_answer": 0.07575757575757576,
+      "is_correct": true
+    },
+    {
+      "instance_id": 148,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_44",
+      "ground_truth": 0.175,
+      "extracted_answer": 0.175,
+      "is_correct": true
+    },
+    {
+      "instance_id": 149,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_45",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 150,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_48",
+      "ground_truth": 0.08496732026143791,
+      "extracted_answer": 0.08496732026143791,
+      "is_correct": true
+    },
+    {
+      "instance_id": 151,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_cy_49",
+      "ground_truth": 0.17777777777777778,
+      "extracted_answer": 0.17777777777777778,
+      "is_correct": true
+    },
+    {
+      "instance_id": 152,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_acy_2",
+      "ground_truth": 0.13333333333333333,
+      "extracted_answer": 0.13333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 153,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_acy_10",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 154,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_acy_21",
+      "ground_truth": 1.0,
+      "extracted_answer": 1.0,
+      "is_correct": true
+    },
+    {
+      "instance_id": 155,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_acy_26",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 156,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_acy_34",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 157,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_acy_39",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 158,
+      "graph_id": "small_clustering_ud_uw_erdosrenyigraph_acy_41",
+      "ground_truth": 0.16666666666666666,
+      "extracted_answer": 0.16666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 159,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_4",
+      "ground_truth": 0.027777777777777776,
+      "extracted_answer": 0.027777777777777776,
+      "is_correct": true
+    },
+    {
+      "instance_id": 160,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_6",
+      "ground_truth": 0.027777777777777776,
+      "extracted_answer": 0.027777777777777776,
+      "is_correct": true
+    },
+    {
+      "instance_id": 161,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_8",
+      "ground_truth": 0.03571428571428571,
+      "extracted_answer": 0.03571428571428571,
+      "is_correct": true
+    },
+    {
+      "instance_id": 162,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_10",
+      "ground_truth": 0.1,
+      "extracted_answer": 0.1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 163,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_11",
+      "ground_truth": 0.06666666666666667,
+      "extracted_answer": 0.06666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 164,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_15",
+      "ground_truth": 0.05454545454545454,
+      "extracted_answer": 0.05454545454545454,
+      "is_correct": true
+    },
+    {
+      "instance_id": 165,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_21",
+      "ground_truth": 0.16666666666666666,
+      "extracted_answer": 0.16666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 166,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_28",
+      "ground_truth": 0.1,
+      "extracted_answer": 0.1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 167,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_33",
+      "ground_truth": 0.044444444444444446,
+      "extracted_answer": 0.044444444444444446,
+      "is_correct": true
+    },
+    {
+      "instance_id": 168,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_35",
+      "ground_truth": 0.047619047619047616,
+      "extracted_answer": 0.047619047619047616,
+      "is_correct": true
+    },
+    {
+      "instance_id": 169,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_37",
+      "ground_truth": 0.06666666666666667,
+      "extracted_answer": 0.06666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 170,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_38",
+      "ground_truth": 0.16666666666666666,
+      "extracted_answer": 0.16666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 171,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_39",
+      "ground_truth": 0.07142857142857142,
+      "extracted_answer": 0.07142857142857142,
+      "is_correct": true
+    },
+    {
+      "instance_id": 172,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_40",
+      "ground_truth": 0.015151515151515152,
+      "extracted_answer": 0.015151515151515152,
+      "is_correct": true
+    },
+    {
+      "instance_id": 173,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_cy_49",
+      "ground_truth": 0.09523809523809523,
+      "extracted_answer": 0.09523809523809523,
+      "is_correct": true
+    },
+    {
+      "instance_id": 174,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_acy_5",
+      "ground_truth": 0.1,
+      "extracted_answer": 0.1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 175,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_acy_15",
+      "ground_truth": 0.16666666666666666,
+      "extracted_answer": 0.16666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 176,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_acy_36",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 177,
+      "graph_id": "small_clustering_ud_uw_sparsegraph_acy_46",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 178,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_0",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 179,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_1",
+      "ground_truth": 0.3,
+      "extracted_answer": 0.3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 180,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_2",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 181,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_3",
+      "ground_truth": 0.5333333333333333,
+      "extracted_answer": 0.5333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 182,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_4",
+      "ground_truth": 0.19047619047619047,
+      "extracted_answer": 0.19047619047619047,
+      "is_correct": true
+    },
+    {
+      "instance_id": 183,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_5",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 184,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_6",
+      "ground_truth": 0.10714285714285714,
+      "extracted_answer": 0.10714285714285714,
+      "is_correct": true
+    },
+    {
+      "instance_id": 185,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_7",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 186,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_8",
+      "ground_truth": 0.05555555555555555,
+      "extracted_answer": 0.05555555555555555,
+      "is_correct": true
+    },
+    {
+      "instance_id": 187,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_9",
+      "ground_truth": 0.4,
+      "extracted_answer": 0.4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 188,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_10",
+      "ground_truth": 0.8333333333333334,
+      "extracted_answer": 0.8333333333333334,
+      "is_correct": true
+    },
+    {
+      "instance_id": 189,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_11",
+      "ground_truth": 0.2857142857142857,
+      "extracted_answer": 0.2857142857142857,
+      "is_correct": true
+    },
+    {
+      "instance_id": 190,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_12",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 191,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_13",
+      "ground_truth": 0.1,
+      "extracted_answer": 0.1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 192,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_14",
+      "ground_truth": 0.5333333333333333,
+      "extracted_answer": 0.5333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 193,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_15",
+      "ground_truth": 0.4,
+      "extracted_answer": 0.4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 194,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_16",
+      "ground_truth": 0.23809523809523808,
+      "extracted_answer": 0.23809523809523808,
+      "is_correct": true
+    },
+    {
+      "instance_id": 195,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_17",
+      "ground_truth": 0.4,
+      "extracted_answer": 0.4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 196,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_18",
+      "ground_truth": 0.5333333333333333,
+      "extracted_answer": 0.5333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 197,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_19",
+      "ground_truth": 0.2857142857142857,
+      "extracted_answer": 0.2857142857142857,
+      "is_correct": true
+    },
+    {
+      "instance_id": 198,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_20",
+      "ground_truth": 0.23809523809523808,
+      "extracted_answer": 0.23809523809523808,
+      "is_correct": true
+    },
+    {
+      "instance_id": 199,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_21",
+      "ground_truth": 0.3,
+      "extracted_answer": 0.3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 200,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_22",
+      "ground_truth": 0.6,
+      "extracted_answer": 0.6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 201,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_23",
+      "ground_truth": 0.5,
+      "extracted_answer": 0.5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 202,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_24",
+      "ground_truth": 0.7,
+      "extracted_answer": 0.7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 203,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_25",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 204,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_26",
+      "ground_truth": 0.14285714285714285,
+      "extracted_answer": 0.14285714285714285,
+      "is_correct": true
+    },
+    {
+      "instance_id": 205,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_27",
+      "ground_truth": 0.06666666666666667,
+      "extracted_answer": 0.06666666666666667,
+      "is_correct": true
+    },
+    {
+      "instance_id": 206,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_28",
+      "ground_truth": 0.19047619047619047,
+      "extracted_answer": 0.19047619047619047,
+      "is_correct": true
+    },
+    {
+      "instance_id": 207,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_29",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 208,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_30",
+      "ground_truth": 0.2,
+      "extracted_answer": 0.2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 209,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_31",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 210,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_32",
+      "ground_truth": 0.26666666666666666,
+      "extracted_answer": 0.26666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 211,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_33",
+      "ground_truth": 0.14285714285714285,
+      "extracted_answer": 0.14285714285714285,
+      "is_correct": true
+    },
+    {
+      "instance_id": 212,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_34",
+      "ground_truth": 0.3,
+      "extracted_answer": 0.3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 213,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_35",
+      "ground_truth": 0.2857142857142857,
+      "extracted_answer": 0.2857142857142857,
+      "is_correct": true
+    },
+    {
+      "instance_id": 214,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_36",
+      "ground_truth": 0.5333333333333333,
+      "extracted_answer": 0.5333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 215,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_37",
+      "ground_truth": 0.16666666666666666,
+      "extracted_answer": 0.16666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 216,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_38",
+      "ground_truth": 0.5333333333333333,
+      "extracted_answer": 0.5333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 217,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_39",
+      "ground_truth": 0.6,
+      "extracted_answer": 0.6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 218,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_40",
+      "ground_truth": 0.42857142857142855,
+      "extracted_answer": 0.42857142857142855,
+      "is_correct": true
+    },
+    {
+      "instance_id": 219,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_41",
+      "ground_truth": 0.2857142857142857,
+      "extracted_answer": 0.2857142857142857,
+      "is_correct": true
+    },
+    {
+      "instance_id": 220,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_42",
+      "ground_truth": 0.5,
+      "extracted_answer": 0.5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 221,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_43",
+      "ground_truth": 0.5,
+      "extracted_answer": 0.5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 222,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_44",
+      "ground_truth": 0.4,
+      "extracted_answer": 0.4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 223,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_45",
+      "ground_truth": 0.3333333333333333,
+      "extracted_answer": 0.3333333333333333,
+      "is_correct": true
+    },
+    {
+      "instance_id": 224,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_46",
+      "ground_truth": 0.26666666666666666,
+      "extracted_answer": 0.26666666666666666,
+      "is_correct": true
+    },
+    {
+      "instance_id": 225,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_47",
+      "ground_truth": 0.4,
+      "extracted_answer": 0.4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 226,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_48",
+      "ground_truth": 0.14285714285714285,
+      "extracted_answer": 0.14285714285714285,
+      "is_correct": true
+    },
+    {
+      "instance_id": 227,
+      "graph_id": "small_clustering_ud_uw_smallworldgraph_cy_49",
+      "ground_truth": 0.38095238095238093,
+      "extracted_answer": 0.38095238095238093,
+      "is_correct": true
+    },
+    {
+      "instance_id": 228,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_0",
+      "ground_truth": 0.7719298245614035,
+      "extracted_answer": 0.7719298245614035,
+      "is_correct": true
+    },
+    {
+      "instance_id": 229,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_1",
+      "ground_truth": 0.7018726591760299,
+      "extracted_answer": 0.7018726591760299,
+      "is_correct": true
+    },
+    {
+      "instance_id": 230,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_2",
+      "ground_truth": 0.702275600505689,
+      "extracted_answer": 0.702275600505689,
+      "is_correct": true
+    },
+    {
+      "instance_id": 231,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_3",
+      "ground_truth": 0.6956228956228956,
+      "extracted_answer": 0.6956228956228956,
+      "is_correct": true
+    },
+    {
+      "instance_id": 232,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_4",
+      "ground_truth": 0.7030578117534639,
+      "extracted_answer": 0.7030578117534639,
+      "is_correct": true
+    },
+    {
+      "instance_id": 233,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_5",
+      "ground_truth": 0.6867329047340737,
+      "extracted_answer": 0.6867329047340737,
+      "is_correct": true
+    },
+    {
+      "instance_id": 234,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_6",
+      "ground_truth": 0.6754098360655738,
+      "extracted_answer": 0.6754098360655738,
+      "is_correct": true
+    },
+    {
+      "instance_id": 235,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_7",
+      "ground_truth": 0.6986225895316804,
+      "extracted_answer": 0.6986225895316804,
+      "is_correct": true
+    },
+    {
+      "instance_id": 236,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_8",
+      "ground_truth": 0.6878787878787879,
+      "extracted_answer": 0.6878787878787879,
+      "is_correct": true
+    },
+    {
+      "instance_id": 237,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_9",
+      "ground_truth": 0.7095571095571096,
+      "extracted_answer": 0.7095571095571096,
+      "is_correct": true
+    },
+    {
+      "instance_id": 238,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_10",
+      "ground_truth": 0.7035355948399427,
+      "extracted_answer": 0.7035355948399427,
+      "is_correct": true
+    },
+    {
+      "instance_id": 239,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_11",
+      "ground_truth": 0.6967446270543616,
+      "extracted_answer": 0.6967446270543616,
+      "is_correct": true
+    },
+    {
+      "instance_id": 240,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_12",
+      "ground_truth": 0.7007947639083684,
+      "extracted_answer": 0.7007947639083684,
+      "is_correct": true
+    },
+    {
+      "instance_id": 241,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_13",
+      "ground_truth": 0.7214035087719298,
+      "extracted_answer": 0.7214035087719298,
+      "is_correct": true
+    },
+    {
+      "instance_id": 242,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_14",
+      "ground_truth": 0.6968421052631579,
+      "extracted_answer": 0.6968421052631579,
+      "is_correct": true
+    },
+    {
+      "instance_id": 243,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_15",
+      "ground_truth": 0.69950995725159,
+      "extracted_answer": 0.69950995725159,
+      "is_correct": true
+    },
+    {
+      "instance_id": 244,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_16",
+      "ground_truth": 0.7056277056277056,
+      "extracted_answer": 0.7056277056277056,
+      "is_correct": true
+    },
+    {
+      "instance_id": 245,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_17",
+      "ground_truth": 0.6921921921921922,
+      "extracted_answer": 0.6921921921921922,
+      "is_correct": true
+    },
+    {
+      "instance_id": 246,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_18",
+      "ground_truth": 0.6734143049932524,
+      "extracted_answer": 0.6734143049932524,
+      "is_correct": true
+    },
+    {
+      "instance_id": 247,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_19",
+      "ground_truth": 0.699862258953168,
+      "extracted_answer": 0.699862258953168,
+      "is_correct": true
+    },
+    {
+      "instance_id": 248,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_20",
+      "ground_truth": 0.7010708589655958,
+      "extracted_answer": 0.7010708589655958,
+      "is_correct": true
+    },
+    {
+      "instance_id": 249,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_21",
+      "ground_truth": 0.6992628992628993,
+      "extracted_answer": 0.6992628992628993,
+      "is_correct": true
+    },
+    {
+      "instance_id": 250,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_22",
+      "ground_truth": 0.702974828375286,
+      "extracted_answer": 0.702974828375286,
+      "is_correct": true
+    },
+    {
+      "instance_id": 251,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_23",
+      "ground_truth": 0.7074413863404689,
+      "extracted_answer": 0.7074413863404689,
+      "is_correct": true
+    },
+    {
+      "instance_id": 252,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_24",
+      "ground_truth": 0.697985347985348,
+      "extracted_answer": 0.697985347985348,
+      "is_correct": true
+    },
+    {
+      "instance_id": 253,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_25",
+      "ground_truth": 0.7050847457627119,
+      "extracted_answer": 0.7050847457627119,
+      "is_correct": true
+    },
+    {
+      "instance_id": 254,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_26",
+      "ground_truth": 0.7094017094017094,
+      "extracted_answer": 0.7094017094017094,
+      "is_correct": true
+    },
+    {
+      "instance_id": 255,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_27",
+      "ground_truth": 0.7016637980493402,
+      "extracted_answer": 0.7016637980493402,
+      "is_correct": true
+    },
+    {
+      "instance_id": 256,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_28",
+      "ground_truth": 0.7174833635813672,
+      "extracted_answer": 0.7174833635813672,
+      "is_correct": true
+    },
+    {
+      "instance_id": 257,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_29",
+      "ground_truth": 0.6894736842105263,
+      "extracted_answer": 0.6894736842105263,
+      "is_correct": true
+    },
+    {
+      "instance_id": 258,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_30",
+      "ground_truth": 0.7445378151260504,
+      "extracted_answer": 0.7445378151260504,
+      "is_correct": true
+    },
+    {
+      "instance_id": 259,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_31",
+      "ground_truth": 0.7126050420168067,
+      "extracted_answer": 0.7126050420168067,
+      "is_correct": true
+    },
+    {
+      "instance_id": 260,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_32",
+      "ground_truth": 0.7042229145032883,
+      "extracted_answer": 0.7042229145032883,
+      "is_correct": true
+    },
+    {
+      "instance_id": 261,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_33",
+      "ground_truth": 0.6815114709851552,
+      "extracted_answer": 0.6815114709851552,
+      "is_correct": true
+    },
+    {
+      "instance_id": 262,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_34",
+      "ground_truth": 0.7251461988304093,
+      "extracted_answer": 0.7251461988304093,
+      "is_correct": true
+    },
+    {
+      "instance_id": 263,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_35",
+      "ground_truth": 0.7015384615384616,
+      "extracted_answer": 0.7015384615384616,
+      "is_correct": true
+    },
+    {
+      "instance_id": 264,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_36",
+      "ground_truth": 0.7064423992383371,
+      "extracted_answer": 0.7064423992383371,
+      "is_correct": true
+    },
+    {
+      "instance_id": 265,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_37",
+      "ground_truth": 0.694984126984127,
+      "extracted_answer": 0.694984126984127,
+      "is_correct": true
+    },
+    {
+      "instance_id": 266,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_38",
+      "ground_truth": 0.7025641025641025,
+      "extracted_answer": 0.7025641025641025,
+      "is_correct": true
+    },
+    {
+      "instance_id": 267,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_39",
+      "ground_truth": 0.6933333333333334,
+      "extracted_answer": 0.6933333333333334,
+      "is_correct": true
+    },
+    {
+      "instance_id": 268,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_40",
+      "ground_truth": 0.7072788353863382,
+      "extracted_answer": 0.7072788353863382,
+      "is_correct": true
+    },
+    {
+      "instance_id": 269,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_41",
+      "ground_truth": 0.7205232755691471,
+      "extracted_answer": 0.7205232755691471,
+      "is_correct": true
+    },
+    {
+      "instance_id": 270,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_42",
+      "ground_truth": 0.7031539888682746,
+      "extracted_answer": 0.7031539888682746,
+      "is_correct": true
+    },
+    {
+      "instance_id": 271,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_43",
+      "ground_truth": 0.7075471698113207,
+      "extracted_answer": 0.7075471698113207,
+      "is_correct": true
+    },
+    {
+      "instance_id": 272,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_44",
+      "ground_truth": 0.708029197080292,
+      "extracted_answer": 0.708029197080292,
+      "is_correct": true
+    },
+    {
+      "instance_id": 273,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_45",
+      "ground_truth": 0.7041150957368031,
+      "extracted_answer": 0.7041150957368031,
+      "is_correct": true
+    },
+    {
+      "instance_id": 274,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_46",
+      "ground_truth": 0.7033333333333334,
+      "extracted_answer": 0.7033333333333334,
+      "is_correct": true
+    },
+    {
+      "instance_id": 275,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_47",
+      "ground_truth": 0.6958551157580284,
+      "extracted_answer": 0.6958551157580284,
+      "is_correct": true
+    },
+    {
+      "instance_id": 276,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_48",
+      "ground_truth": 0.6931216931216931,
+      "extracted_answer": 0.6931216931216931,
+      "is_correct": true
+    },
+    {
+      "instance_id": 277,
+      "graph_id": "small_clustering_ud_uw_densegraph_cy_49",
+      "ground_truth": 0.6938409854423292,
+      "extracted_answer": 0.6938409854423292,
+      "is_correct": true
+    }
+  ],
+  "statistics": {
+    "total_instances": 278,
+    "correct_count": 278,
+    "correct_rate": 1.0,
+    "error_count": 0
+  }
+}

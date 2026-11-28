@@ -1,0 +1,46 @@
+{
+  "started_at": "2026-10-30T19:51:15+08:00",
+  "command": [
+    "/home/deng/GraphSkill/.venv/bin/python",
+    "runners/run_topk_sensitivity.py",
+    "--benchmark",
+    "complexgraph",
+    "--model",
+    "deepseek-chat",
+    "--dataset",
+    "small",
+    "--top_k_values",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--tasks",
+    "clustering",
+    "shortest_path_length",
+    "--task_instance_percentage",
+    "20"
+  ],
+  "arguments": {
+    "benchmark": "complexgraph",
+    "model": "deepseek-chat",
+    "dataset": "small",
+    "output_dir": null,
+    "max_correction_rounds": 3,
+    "max_instances": null,
+    "task_instance_percentage": 20.0,
+    "sampling_seed": 42,
+    "tasks": [
+      "clustering",
+      "shortest_path_length"
+    ],
+    "top_k_values": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "skip_plots": false
+  },
+  "archive_root": "/home/deng/GraphSkill/test_top_K",
+  "run_dir": "/home/deng/GraphSkill/test_top_K/20261030-195115-774909__complexgraph__small__model-deepseek-chat__topk-1-2-3-4__tasks-clustering-shortest_path_length__samplepct-20__seed-42__correction-3__maxinst-all"
+}

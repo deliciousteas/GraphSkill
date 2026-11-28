@@ -1,0 +1,60 @@
+{
+  "task_metrics": {
+    "clustering_weighted_True_directed_True": {
+      "total_instances": 57,
+      "correct_count": 57,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "shortest_path_length_weighted_True_directed_True": {
+      "total_instances": 30,
+      "correct_count": 30,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "clustering_weighted_False_directed_True": {
+      "total_instances": 54,
+      "correct_count": 54,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "clustering_weighted_True_directed_False": {
+      "total_instances": 58,
+      "correct_count": 58,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "shortest_path_length_weighted_True_directed_False": {
+      "total_instances": 118,
+      "correct_count": 118,
+      "correct_rate": 1.0,
+      "error_count": 0
+    },
+    "clustering_weighted_False_directed_False": {
+      "total_instances": 56,
+      "correct_count": 56,
+      "correct_rate": 1.0,
+      "error_count": 0
+    }
+  },
+  "overall_metrics": {
+    "total_tasks": 6,
+    "total_instances": 373,
+    "total_correct": 373,
+    "overall_valid_accuracy": 31.771720613287908,
+    "overall_accuracy": 100.0
+  },
+  "per_task_accuracy": {
+    "clustering_weighted_True_directed_True": 1.0,
+    "shortest_path_length_weighted_True_directed_True": 1.0,
+    "clustering_weighted_False_directed_True": 1.0,
+    "clustering_weighted_True_directed_False": 1.0,
+    "shortest_path_length_weighted_True_directed_False": 1.0,
+    "clustering_weighted_False_directed_False": 1.0
+  },
+  "model": "deepseek-chat",
+  "dataset": "small",
+  "top_k": 1,
+  "task_instance_percentage": 20.0,
+  "sampling_seed": 42
+}

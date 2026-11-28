@@ -1,0 +1,698 @@
+{
+  "task_name": "flow_aware_local_clustering_among_cc",
+  "weighted": true,
+  "directed": false,
+  "question_text": "You are given an undirected, weighted graph (edge capacities) and a designated sink node t. The goal is to score one canonical representative source per connected component by combining s→t flow with s’s local neighbor interconnectivity, then pick the best representative.\n\nDefinitions:\n- Graph: specified by an edge list of triples (u, v, w), where w ≥ 0 is the bidirectional capacity on edge {u, v}.\n- Connected component: a maximal set of nodes where each node can reach every other via undirected edges.\n- Representative source s for a component C: the unique node in C that is smallest under the standard ordering; if node types are not mutually comparable, compare their string representations and take the lexicographically smallest.\n- pair_tightness_score(s, t): the value of the maximum flow from s to t under the given edge capacities; if s and t lie in different connected components, this score is defined as 0.\n- flow_aware_local_clustering_among_cc(t): for each component’s representative s, let L(s) be the undirected local clustering coefficient of s computed on the whole graph while ignoring edge weights (i.e., the number of edges among s’s neighbors divided by the number of possible edges among those neighbors; if s has fewer than two neighbors, L(s) = 0).\n- Component score for C: S_C = pair_tightness_score(s, t) × (1 + L(s)).\n\nReturn the representative node s whose component achieves the maximum S_C across all connected components.",
+  "generated_code": "import networkx as nx\n\ndef solve(edge_list, t=25):\n    try:\n        # Build the undirected weighted graph\n        G = nx.Graph()\n        for edge in edge_list:\n            if len(edge) == 3:\n                u, v, w = edge\n            elif len(edge) == 2:\n                u, v = edge\n                w = 1.0\n            else:\n                continue\n            # If multiple edges, keep the max capacity (or sum? use max as bidirectional capacity)\n            if G.has_edge(u, v):\n                G[u][v]['capacity'] = max(G[u][v].get('capacity', 0), w)\n            else:\n                G.add_edge(u, v, capacity=w)\n\n        if G.number_of_nodes() == 0:\n            return None\n\n        # Compute connected components\n        components = list(nx.connected_components(G))\n\n        # Helper for ordering nodes\n        def sort_key(node):\n            try:\n                return (0, node)\n            except Exception:\n                return (1, str(node))\n\n        # Determine representative per component\n        best_node = None\n        best_score = None\n\n        for comp in components:\n            # Representative: smallest under standard ordering, fallback to string repr\n            try:\n                rep = min(comp)\n            except TypeError:\n                rep = min(comp, key=lambda x: str(x))\n\n            # pair_tightness_score(s, t)\n            if t in G and rep in G and nx.has_path(G, rep, t):\n                # maximum flow value\n                flow_val = nx.maximum_flow_value(G, rep, t, capacity='capacity')\n            else:\n                flow_val = 0\n\n            # Local clustering coefficient (unweighted) of rep\n            try:\n                L = nx.clustering(G, rep, weight=None)\n            except Exception:\n                L = 0.0\n            if L is None:\n                L = 0.0\n\n            score = flow_val * (1 + L)\n\n            if best_score is None or score > best_score:\n                best_score = score\n                best_node = rep\n            elif score == best_score:\n                # tie-break by ordering of representative\n                try:\n                    if rep < best_node:\n                        best_node = rep\n                except TypeError:\n                    if str(rep) < str(best_node):\n                        best_node = rep\n\n        return best_node\n\n    except Exception:\n        return None",
+  "top_k": 5,
+  "task_instance_percentage": 100,
+  "sampling_seed": 42,
+  "sampled_instance_count": 94,
+  "retrieved_docs": [
+    "clustering ( G , nodes = None , weight = None ) [source] # Compute the clustering coefficient for nodes. For unweighted graphs, the clustering of a node \\(u\\) is the fraction of possible triangles through that node that exist, \\[c_u = \\frac{2 T(u)}{deg(u)(deg(u)-1)},\\] where \\(T(u)\\) is the number of triangles through node \\(u\\) and \\(deg(u)\\) is the degree of \\(u\\) . For weighted graphs, there are several ways to define clustering [1] .\nthe one used here is defined\nas the geometric average of the subgraph edge weights [2] , \\[c_u = \\frac{1}{deg(u)(deg(u)-1))}\n      \\sum_{vw} (\\hat{w}_{uv} \\hat{w}_{uw} \\hat{w}_{vw})^{1/3}.\\] The edge weights \\(\\hat{w}_{uv}\\) are normalized by the maximum weight\nin the network \\(\\hat{w}_{uv} = w_{uv}/\\max(w)\\) . The value of \\(c_u\\) is assigned to 0 if \\(deg(u) < 2\\) . Additionally, this weighted definition has been generalized to support negative edge weights [3] . For directed graphs, the clustering is similarly defined as the fraction\nof all possible directed triangles or geometric average of the subgraph\nedge weights for unweighted and weighted directed graph respectively [4] . \\[c_u = \\frac{T(u)}{2(deg^{tot}(u)(deg^{tot}(u)-1) - 2deg^{\\leftrightarrow}(u))},\\] where \\(T(u)\\) is the number of directed triangles through node \\(u\\) , \\(deg^{tot}(u)\\) is the sum of in degree and out degree of \\(u\\) and \\(deg^{\\leftrightarrow}(u)\\) is the reciprocal degree of \\(u\\) . Parameters : G graph nodes node, iterable of nodes, or None (default=None) If a singleton node, return the number of triangles for that node.\nIf an iterable, compute the number of triangles for each of those nodes.\nIf None (the default) compute the number of triangles for all nodes in G . weight string or None, optional (default=None) The edge attribute that holds the numerical value used as a weight.\nIf None, then each edge has weight 1. Returns : out float, or dictionary Clustering coefficient at specified nodes Notes Self loops are ignored. References [ 1 ] Generalizations of the clustering coefficient to weighted\ncomplex networks by J. Saramäki, M. Kivelä, J.-P. Onnela,\nK. Kaski, and J. Kertész, Physical Review E, 75 027105 (2007). http://jponnela.com/web_documents/a9.pdf [ 2 ] Intensity and coherence of motifs in weighted complex\nnetworks by J. P. Onnela, J. Saramäki, J. Kertész, and K. Kaski,\nPhysical Review E, 71(6), 065103 (2005). [ 3 ] Generalization of Clustering Coefficients to Signed Correlation Networks\nby G. Costantini and M. Perugini, PloS one, 9(2), e88669 (2014). [ 4 ] Clustering in complex directed networks by G. Fagiolo,\nPhysical Review E, 76(2), 026107 (2007). Examples >>> G = nx . complete_graph ( 5 ) >>> print ( nx . clustering ( G , 0 )) 1.0 >>> print ( nx . clustering ( G )) {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0} ---- Additional backends implement this function cugraph GPU-accelerated backend. Directed graphs and weight parameter are not yet supported. graphblas : OpenMP-enabled sparse linear algebra backend.",
+    "Find the value of maximum single-commodity flow.\n\nParameters:\n\nflowGNetworkX graphEdges of the graph are expected to have an attribute called\n‘capacity’. If this attribute is not present, the edge is\nconsidered to have infinite capacity.\n\n_snodeSource node for the flow.\n\n_tnodeSink node for the flow.\n\ncapacitystringEdges of the graph G are expected to have an attribute capacity\nthat indicates how much flow the edge can support. If this\nattribute is not present, the edge is considered to have\ninfinite capacity. Default value: ‘capacity’.\n\nflow_funcfunctionA function for computing the maximum flow among a pair of nodes\nin a capacitated graph. The function has to accept at least three\nparameters: a Graph or Digraph, a source node, and a target node.\nAnd return a residual network that follows NetworkX conventions\n(see Notes). If flow_func is None, the default maximum\nflow function (preflow_push()) is used. See below for\nalternative algorithms. The choice of the default function may change\nfrom version to version and should not be relied on. Default value:\nNone.\n\nkwargsAny other keyword parameter is passed to the function thatcomputes the maximum flow.\n\n\n\nReturns:\n\nflow_valueinteger, floatValue of the maximum flow, i.e., net outflow from the source.\n\n\n\nRaises:\n\nNetworkXErrorThe algorithm does not support MultiGraph and MultiDiGraph. If\nthe input graph is an instance of one of these two classes, a\nNetworkXError is raised.\n\nNetworkXUnboundedIf the graph has a path of infinite capacity, the value of a\nfeasible flow on the graph is unbounded above and the function\nraises a NetworkXUnbounded.\n\n\n\n\n\nSee also\n\nmaximum_flow()\nminimum_cut()\nminimum_cut_value()\nedmonds_karp()\npreflow_push()\nshortest_augmenting_path()\n\n\nNotes\nThe function used in the flow_func parameter has to return a residual\nnetwork that follows NetworkX conventions:\nThe residual network R from an input graph G has the\nsame nodes as G. R is a DiGraph that contains a pair\nof edges (u, v) and (v, u) iff (u, v) is not a\nself-loop, and at least one of (u, v) and (v, u) exists\nin G.\nFor each edge (u, v) in R, R[u][v]['capacity']\nis equal to the capacity of (u, v) in G if it exists\nin G or zero otherwise. If the capacity is infinite,\nR[u][v]['capacity'] will have a high arbitrary finite value\nthat does not affect the solution of the problem. This value is stored in\nR.graph['inf']. For each edge (u, v) in R,\nR[u][v]['flow'] represents the flow function of (u, v) and\nsatisfies R[u][v]['flow'] == -R[v][u]['flow'].\nThe flow value, defined as the total flow into t, the sink, is\nstored in R.graph['flow_value']. Reachability to t using\nonly edges (u, v) such that\nR[u][v]['flow'] < R[u][v]['capacity'] induces a minimum\ns-t cut.\nSpecific algorithms may store extra data in R.\nThe function should supports an optional boolean parameter value_only. When\nTrue, it can optionally terminate the algorithm as soon as the maximum flow\nvalue and the minimum cut can be determined.\nExamples\n>>> G = nx.DiGraph()\n>>> G.add_edge(\"x\", \"a\", capacity=3.0)\n>>> G.add_edge(\"x\", \"b\", capacity=1.0)\n>>> G.add_edge(\"a\", \"c\", capacity=3.0)\n>>> G.add_edge(\"b\", \"c\", capacity=5.0)\n>>> G.add_edge(\"b\", \"d\", capacity=4.0)\n>>> G.add_edge(\"d\", \"e\", capacity=2.0)\n>>> G.add_edge(\"c\", \"y\", capacity=2.0)\n>>> G.add_edge(\"e\", \"y\", capacity=3.0)\n\n\nmaximum_flow_value computes only the value of the\nmaximum flow:\n>>> flow_value = nx.maximum_flow_value(G, \"x\", \"y\")\n>>> flow_value\n3.0\n\n\nYou can also use alternative algorithms for computing the\nmaximum flow by using the flow_func parameter.\n>>> from networkx.algorithms.flow import shortest_augmenting_path\n>>> flow_value == nx.maximum_flow_value(\n...     G, \"x\", \"y\", flow_func=shortest_augmenting_path\n... )\nTrue\n\n\n",
+    "connected_components ( G ) [source] # Generate connected components. Parameters : G NetworkX graph An undirected graph Returns : comp generator of sets A generator of sets of nodes, one for each component of G. Raises : NetworkXNotImplemented If G is directed. See also strongly_connected_components weakly_connected_components Notes For undirected graphs only. Examples Generate a sorted list of connected components, largest first. >>> G = nx . path_graph ( 4 ) >>> nx . add_path ( G , [ 10 , 11 , 12 ]) >>> [ len ( c ) for c in sorted ( nx . connected_components ( G ), key = len , reverse = True )] [4, 3] If you only want the largest connected component, it’s more\nefficient to use max instead of sort. >>> largest_cc = max ( nx . connected_components ( G ), key = len ) To create the induced subgraph of each component use: >>> S = [ G . subgraph ( c ) . copy () for c in nx . connected_components ( G )] ---- Additional backends implement this function cugraph : GPU-accelerated backend.",
+    "Returns an iterator over all neighbors of node n.\nThis function wraps the G.neighbors function.\n"
+  ],
+  "retrieved_docs_count": 4,
+  "retrieval_time": 58.22293612199974,
+  "retrieval_evaluation": {
+    "required": 3,
+    "predicted": 4,
+    "hit": 2,
+    "all_hit": false,
+    "recall": 0.6666666666666666,
+    "precision": 0.5,
+    "f1": 0.5714285714285715
+  },
+  "estimated_input_tokens": 39497,
+  "estimated_output_tokens": 1250,
+  "code_generation_time": 2.246799724000084,
+  "total_time": 60.46973584599982,
+  "predictions": [
+    {
+      "instance_id": 0,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_0",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 1,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_3",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 2,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 3,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 4,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_14",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 5,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 6,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_31",
+      "ground_truth": 15,
+      "extracted_answer": 15,
+      "is_correct": true
+    },
+    {
+      "instance_id": 7,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_35",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 8,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_36",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 9,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_37",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 10,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_39",
+      "ground_truth": 12,
+      "extracted_answer": 12,
+      "is_correct": true
+    },
+    {
+      "instance_id": 11,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 12,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_43",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 13,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_regulargraph_acy_49",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 14,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_0",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 15,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_1",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 16,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_3",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 17,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_5",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 18,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_6",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 19,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_7",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 20,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_8",
+      "ground_truth": 11,
+      "extracted_answer": 11,
+      "is_correct": true
+    },
+    {
+      "instance_id": 21,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_9",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 22,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_13",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 23,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_14",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 24,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_15",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 25,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_16",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 26,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_dc_18",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 27,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 28,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_1",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 29,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_2",
+      "ground_truth": 25,
+      "extracted_answer": 25,
+      "is_correct": true
+    },
+    {
+      "instance_id": 30,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_11",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 31,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_12",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 32,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 33,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 34,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_33",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 35,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 36,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 37,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_46",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 38,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_erdosrenyigraph_acy_48",
+      "ground_truth": 8,
+      "extracted_answer": 8,
+      "is_correct": true
+    },
+    {
+      "instance_id": 39,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_c_0",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 40,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_c_2",
+      "ground_truth": 13,
+      "extracted_answer": 13,
+      "is_correct": true
+    },
+    {
+      "instance_id": 41,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_c_5",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 42,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_c_6",
+      "ground_truth": 10,
+      "extracted_answer": 10,
+      "is_correct": true
+    },
+    {
+      "instance_id": 43,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_c_9",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 44,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_c_10",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 45,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_c_11",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 46,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_5",
+      "ground_truth": 9,
+      "extracted_answer": 9,
+      "is_correct": true
+    },
+    {
+      "instance_id": 47,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_6",
+      "ground_truth": 25,
+      "extracted_answer": 25,
+      "is_correct": true
+    },
+    {
+      "instance_id": 48,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_8",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 49,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_9",
+      "ground_truth": 17,
+      "extracted_answer": 17,
+      "is_correct": true
+    },
+    {
+      "instance_id": 50,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_10",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 51,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_11",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 52,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_12",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 53,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_13",
+      "ground_truth": 27,
+      "extracted_answer": 27,
+      "is_correct": true
+    },
+    {
+      "instance_id": 54,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_16",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 55,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_18",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 56,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_19",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 57,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_23",
+      "ground_truth": 7,
+      "extracted_answer": 7,
+      "is_correct": true
+    },
+    {
+      "instance_id": 58,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_24",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 59,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_27",
+      "ground_truth": 24,
+      "extracted_answer": 24,
+      "is_correct": true
+    },
+    {
+      "instance_id": 60,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_29",
+      "ground_truth": 5,
+      "extracted_answer": 5,
+      "is_correct": true
+    },
+    {
+      "instance_id": 61,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_30",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 62,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_31",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 63,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_33",
+      "ground_truth": 15,
+      "extracted_answer": 15,
+      "is_correct": true
+    },
+    {
+      "instance_id": 64,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_34",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 65,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_35",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 66,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_38",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 67,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_39",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 68,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_41",
+      "ground_truth": 11,
+      "extracted_answer": 11,
+      "is_correct": true
+    },
+    {
+      "instance_id": 69,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 70,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_44",
+      "ground_truth": 20,
+      "extracted_answer": 20,
+      "is_correct": true
+    },
+    {
+      "instance_id": 71,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_47",
+      "ground_truth": 6,
+      "extracted_answer": 6,
+      "is_correct": true
+    },
+    {
+      "instance_id": 72,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_48",
+      "ground_truth": 13,
+      "extracted_answer": 13,
+      "is_correct": true
+    },
+    {
+      "instance_id": 73,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_dc_49",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 74,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_cy_4",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 75,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_cy_23",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 76,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_0",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 77,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_1",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 78,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_4",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 79,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_13",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 80,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_17",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 81,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_19",
+      "ground_truth": 27,
+      "extracted_answer": 27,
+      "is_correct": true
+    },
+    {
+      "instance_id": 82,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_22",
+      "ground_truth": 4,
+      "extracted_answer": 4,
+      "is_correct": true
+    },
+    {
+      "instance_id": 83,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_23",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 84,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_26",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 85,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_30",
+      "ground_truth": 3,
+      "extracted_answer": 3,
+      "is_correct": true
+    },
+    {
+      "instance_id": 86,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_32",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 87,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_33",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 88,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_38",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    },
+    {
+      "instance_id": 89,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_40",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 90,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_42",
+      "ground_truth": 1,
+      "extracted_answer": 1,
+      "is_correct": true
+    },
+    {
+      "instance_id": 91,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_45",
+      "ground_truth": 35,
+      "extracted_answer": 35,
+      "is_correct": true
+    },
+    {
+      "instance_id": 92,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_46",
+      "ground_truth": 8,
+      "extracted_answer": 8,
+      "is_correct": true
+    },
+    {
+      "instance_id": 93,
+      "graph_id": "composite_flow_aware_local_clustering_among_cc_ud_w_sparsegraph_acy_48",
+      "ground_truth": 2,
+      "extracted_answer": 2,
+      "is_correct": true
+    }
+  ],
+  "statistics": {
+    "total_instances": 94,
+    "correct_count": 94,
+    "correct_rate": 1.0,
+    "error_count": 0
+  }
+}

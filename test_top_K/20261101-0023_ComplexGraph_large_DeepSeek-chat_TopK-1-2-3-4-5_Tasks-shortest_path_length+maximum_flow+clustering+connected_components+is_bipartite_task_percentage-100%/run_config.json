@@ -1,0 +1,32 @@
+{
+  "started_at": "2026-11-01T00:23:18+08:00",
+  "invocation_mode": "manual_function_call",
+  "arguments": {
+    "benchmark": "complexgraph",
+    "model": "deepseek-chat",
+    "dataset": "large",
+    "output_dir": null,
+    "max_correction_rounds": 3,
+    "max_instances": null,
+    "task_instance_percentage": 100,
+    "sampling_seed": 42,
+    "tasks": [
+      "shortest_path_length",
+      "maximum_flow",
+      "clustering",
+      "connected_components",
+      "is_bipartite"
+    ],
+    "top_k_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "skip_plots": false,
+    "composite_task": false
+  },
+  "archive_root": "/home/deng/GraphSkill/test_top_K",
+  "run_dir": "/home/deng/GraphSkill/test_top_K/20261101-0023_ComplexGraph_large_DeepSeek-chat_TopK-1-2-3-4-5_Tasks-shortest_path_length+maximum_flow+clustering+connected_components+is_bipartite_task_percentage-100%"
+}
